@@ -23,6 +23,7 @@ e grava o handoff com `node quality/delivery/handoff.mjs gravar <arquivo.md>` (r
 | break-ui | estressar a UI pronta com pior caso de dados |
 | busca-de-codigo | achar onde algo está ou o impacto de uma mudança — antes de Grep/Glob |
 | choreograph | vários elementos animam juntos (stagger, entrada de grupo, view swap, morfismo) |
+| cli-and-hub *(overlay)* | CLI Severin (apps/cli) e hub daemon (@cline/cline-hub / sdk/packages/core/src/hub) — rodar de fonte, credenci… |
 | documentar-entrega | concluir tarefa/entrega, `lembrar-documentacao` bloqueou |
 | emil-design-eng | acabamento/polimento de UI sem skill mais estreita: press/hover, popover origin, timing de tooltip, transições vs keyframes |
 | entrega-em-ciclo | iniciar/continuar entrega do `backlog.mjs` |
@@ -37,6 +38,7 @@ e grava o handoff com `node quality/delivery/handoff.mjs gravar <arquivo.md>` (r
 | interrupt-ui | animação salta/reinicia/ignora cliques quando interrompida |
 | learn-taste | fecho de sessão de UI, para consolidar correções feitas |
 | liberar-portas | porta ocupada, "address already in use", antes de subir serviço local |
+| llms-providers *(overlay)* | Como trabalhar com providers, modelos e catálogos em @cline/llms (sdk/packages/llms) — arquivos gerados, rege… |
 | mapear-testes | quais testes cobrem esta mudança, antes de refatorar, onde nasce um teste novo |
 | mobile-native | web app em celular parece site, não app (hover sticky, 100vh, zoom de input, safe areas) |
 | modo-conciso | "modo conciso"/"caveman"; "modo normal" desliga |
@@ -50,8 +52,10 @@ e grava o handoff com `node quality/delivery/handoff.mjs gravar <arquivo.md>` (r
 | review-animations | revisar motion existente de forma estrita (PR/diff) |
 | revisar-entrega | todas as tarefas `done`, antes de documentar |
 | rust-review | escrever/revisar/criticar Rust |
+| sdk-architecture *(overlay)* | Mapa de camadas, direção de dependência e comandos por pacote do monorepo Severin/Cline SDK. |
 | security-review | revisão de segurança, segredos, dependências, hooks, antes de release |
 | triage-bug | bug, erro, "não funciona", regressão após release |
+| vscode-extension *(overlay)* | Desenvolvimento na extensão VS Code do Severin (apps/vscode) — codegen de protos, build do webview e do bundl… |
 | write-swift | escrever/revisar/migrar Swift (iOS) |
 
 ## Agents — leia `.claude/agents/<papel>.md` antes de delegar/imitar o papel
