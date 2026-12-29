@@ -104,7 +104,7 @@ ElevenLabs exposes batch `scribe_v2` and live `scribe_v2_realtime` separately.
 
 ## SSH remote environments
 
-`RemoteEnvironmentService` (exported by `@severin/core` and `@cline/sdk`) owns SSH
+`RemoteEnvironmentService` (exported by `@severin/core` and `@severin/sdk`) owns SSH
 profiles, connection testing, helper installation, authenticated loopback tunnels,
 remote commands, status changes, and cleanup. It runs in the client's Node host;
 browser clients expose this API through their host transport. No desktop code is

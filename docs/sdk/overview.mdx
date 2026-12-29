@@ -11,10 +11,10 @@ Use the Cline SDK to run agents from CI/CD pipelines, create automations for end
 ## Install
 
 ```bash
-npm install @cline/sdk
+npm install @severin/sdk
 ```
 
-`@cline/sdk` exports all SDK packages: `@severin/core` for the full agent harness, `@severin/agents` for the stateless agent loop, `@severin/llms` for control over the model gateway, and `@severin/shared` for common utilities.
+`@severin/sdk` exports all SDK packages: `@severin/core` for the full agent harness, `@severin/agents` for the stateless agent loop, `@severin/llms` for control over the model gateway, and `@severin/shared` for common utilities.
 
 Requires Node.js 22 or later.
 
@@ -31,7 +31,7 @@ Prompt it to scaffold agents, create custom tools, wire up plugins, configure pr
 ## Your First Agent
 
 ```typescript
-import { Agent } from "@cline/sdk"
+import { Agent } from "@severin/sdk"
 
 const agent = new Agent({
   providerId: "anthropic",
@@ -57,7 +57,7 @@ const result = await agent.run("Explain what an SDK is in two sentences.")
 
 | Package | Purpose |
 |---------|---------|
-| `@cline/sdk` | Public SDK surface (re-exports `@severin/core`) |
+| `@severin/sdk` | Public SDK surface (re-exports `@severin/core`) |
 | `@severin/core` | Node runtime for sessions, built-in tools, persistence, hub support, automation |
 | `@severin/agents` | Browser-compatible stateless agent execution loop |
 | `@severin/llms` | Provider gateway and model catalogs |

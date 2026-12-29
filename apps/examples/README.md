@@ -55,10 +55,10 @@ Requires Node.js 22+.
 When building your own app, install the public SDK package:
 
 ```bash
-npm add @cline/sdk
+npm add @severin/sdk
 ```
 
-`@cline/sdk` re-exports everything from `@severin/core`. You only need `@severin/agents` or `@severin/llms` if you want lower-level control over the agent runtime or model gateway directly.
+`@severin/sdk` re-exports everything from `@severin/core`. You only need `@severin/agents` or `@severin/llms` if you want lower-level control over the agent runtime or model gateway directly.
 
 ## Learn more
 

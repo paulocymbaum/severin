@@ -1,5 +1,5 @@
 {
-	"name": "@cline/sdk",
+	"name": "@severin/sdk",
 	"description": "Cline SDK - user-facing alias for @severin/core",
 	"version": "0.0.92",
 	"repository": {
