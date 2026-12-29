@@ -88,7 +88,7 @@
   },
   "prompt": {
     "overlay": ".claude/PROJETO.md",
-    "domainSkills": [],
+    "domainSkills": ["sdk-architecture", "llms-providers", "vscode-extension", "cli-and-hub"],
     "domainRules": []
   },
   "tracker": {
