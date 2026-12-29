@@ -1,0 +1,24 @@
+# Chiros SWE Loop Harness — linha de base do `.gitignore` para um projeto que ainda não tem um.
+# O `chiros-swe-loop-harness init` nunca substitui o `.gitignore` do projeto: sem arquivo, usa este conteúdo;
+# com arquivo, só acrescenta num bloco marcado o que o harness gera (lista GERADOS em
+# quality/lib/gitignore.mjs). A política de IDE e de segredos de um projeto existente é dele.
+
+# Estado local dos hooks, caches de desempenho e relatórios gerados
+quality/.state/
+quality/reports/
+.claude/.state/
+.claude/settings.local.json
+
+# Segredos locais (linha de base; ajuste ao seu projeto)
+.env
+.env.*
+!.env.example
+
+# Dependências de qualquer subprojeto (inclusive as ferramentas do núcleo, em quality/tools)
+**/node_modules/
+
+# Grafo de conhecimento do graphify (link para o cache fora da árvore, ou grafo in-tree)
+graphify-out
+
+# Saída solta de processo em segundo plano
+nohup.out

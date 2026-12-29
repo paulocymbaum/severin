@@ -1,0 +1,247 @@
+{
+  "_comment": "Registro do plano dinâmico de ferramentas (quality/lib/tools-dinamicas.mjs): ferramenta → gates que a usam, stacks do perfil, gatilhos de arquivo no tree e instaladores ORDENADOS (o primeiro gerenciador disponível é o escolhido). Validado por schema antes de virar comando: uv/pip/cargo/go só instalam (argv sem fonte remota), npm só devDependency com versão EXATA (x.y.z — nunca @latest) pelo gerenciador JS do destino (lockfile); `manual` só instrui. O token $LIZARD_SPEC vira o pin exato de quality/config/tools.json. `gates` é só rótulo de exibição.",
+  "ferramentas": [
+    {
+      "id": "lizard",
+      "bin": "lizard",
+      "stacks": [
+        "dart",
+        "typescript",
+        "python"
+      ],
+      "gates": [
+        "complexidade",
+        "duplicacao",
+        "halstead-volume"
+      ],
+      "gatilhos": [
+        "**/*.dart",
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.py"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "uv",
+          "comando": [
+            "tool",
+            "install",
+            "$LIZARD_SPEC"
+          ]
+        },
+        {
+          "gerenciador": "pip",
+          "comando": [
+            "install",
+            "--user",
+            "$LIZARD_SPEC"
+          ]
+        },
+        {
+          "gerenciador": "manual",
+          "instrucao": "instale o lizard na versão exata de quality/config/tools.json (o ratchet compara medições entre dias)"
+        }
+      ]
+    },
+    {
+      "id": "pip-audit",
+      "bin": "pip-audit",
+      "stacks": [
+        "python"
+      ],
+      "gates": [
+        "pokayoke-g31"
+      ],
+      "gatilhos": [
+        "**/requirements*.txt",
+        "**/pyproject.toml"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "uv",
+          "comando": [
+            "tool",
+            "install",
+            "pip-audit==2.10.1"
+          ]
+        },
+        {
+          "gerenciador": "pip",
+          "comando": [
+            "install",
+            "--user",
+            "pip-audit==2.10.1"
+          ]
+        },
+        {
+          "gerenciador": "manual",
+          "instrucao": "pip-audit: https://pypi.org/project/pip-audit/"
+        }
+      ]
+    },
+    {
+      "id": "shellcheck",
+      "bin": "shellcheck",
+      "minVersion": "0.9",
+      "stacks": [
+        "shell"
+      ],
+      "gates": [],
+      "gatilhos": [
+        "**/*.sh",
+        ".github/workflows/**"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "uv",
+          "comando": [
+            "tool",
+            "install",
+            "shellcheck-py==0.12.0.1"
+          ]
+        },
+        {
+          "gerenciador": "npm",
+          "pacote": "shellcheck",
+          "versao": "4.1.0",
+          "escopo": "devDep"
+        },
+        {
+          "gerenciador": "pip",
+          "comando": [
+            "install",
+            "--user",
+            "shellcheck-py==0.12.0.1"
+          ]
+        },
+        {
+          "gerenciador": "manual",
+          "instrucao": "shellcheck: https://github.com/koalaman/shellcheck#installing"
+        }
+      ]
+    },
+    {
+      "id": "cargo-audit",
+      "bin": "cargo-audit",
+      "minVersion": "0.23",
+      "stacks": [
+        "rust"
+      ],
+      "gates": [
+        "pokayoke-g31"
+      ],
+      "gatilhos": [
+        "**/Cargo.toml"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "cargo",
+          "comando": [
+            "install",
+            "cargo-audit",
+            "--version",
+            "0.23.0",
+            "--locked"
+          ]
+        },
+        {
+          "gerenciador": "manual",
+          "instrucao": "cargo install cargo-audit --locked (precisa do toolchain Rust)"
+        }
+      ]
+    },
+    {
+      "id": "govulncheck",
+      "bin": "govulncheck",
+      "stacks": [
+        "go"
+      ],
+      "gates": [
+        "pokayoke-g31"
+      ],
+      "gatilhos": [
+        "**/go.mod"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "go",
+          "comando": [
+            "install",
+            "golang.org/x/vuln/cmd/govulncheck@v1.11.0"
+          ]
+        },
+        {
+          "gerenciador": "manual",
+          "instrucao": "go install golang.org/x/vuln/cmd/govulncheck@v1.11.0 (precisa do toolchain Go)"
+        }
+      ]
+    },
+    {
+      "id": "osv-scanner",
+      "bin": "osv-scanner",
+      "stacks": [
+        "*"
+      ],
+      "gates": [
+        "supply-chain (nível completo)"
+      ],
+      "gatilhos": [
+        "**/package-lock.json",
+        "**/pnpm-lock.yaml",
+        "**/pubspec.lock",
+        "**/Cargo.lock"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "go",
+          "comando": [
+            "install",
+            "github.com/google/osv-scanner/cmd/osv-scanner@v1.9.2"
+          ]
+        },
+        {
+          "gerenciador": "manual",
+          "instrucao": "binário oficial: https://google.github.io/osv-scanner/installation/"
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "bin": "dart",
+      "stacks": [
+        "flutter"
+      ],
+      "gates": [
+        "formato"
+      ],
+      "gatilhos": [
+        "**/pubspec.yaml"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "manual",
+          "instrucao": "SDK Flutter inclui o dart: https://docs.flutter.dev/get-started/install"
+        }
+      ]
+    },
+    {
+      "id": "dotnet",
+      "bin": "dotnet",
+      "stacks": [
+        "dotnet"
+      ],
+      "gates": [
+        "backend (rotina .NET)"
+      ],
+      "gatilhos": [
+        "**/*.csproj"
+      ],
+      "instaladores": [
+        {
+          "gerenciador": "manual",
+          "instrucao": "https://dotnet.microsoft.com/download"
+        }
+      ]
+    }
+  ]
+}

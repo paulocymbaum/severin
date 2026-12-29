@@ -1,34 +1,71 @@
-This is the **Cline** monorepo. Toolchain is **Bun 1.4.2** (package manager + task runner) with **Node >=22** as the runtime. Do not use npm/yarn/pnpm.
+# AGENTS.md — chiros-swe-loop-harness
 
-Don't add `.changeset/` files or other per-PR changelog entries; changesets aren't used here. Release notes are written into the relevant `CHANGELOG.md` at release time.
+Orientação núcleo para agentes de código que trabalham em um hospedeiro gerenciado pelo **chiros-swe-loop-harness**. Só o essencial que vale para **toda** tarefa mora aqui; o conhecimento de domínio fica no **perfil do hospedeiro** (`quality/profile/`, campo `prompt.overlay`) e nos módulos indicados no §7.
 
-## Cloud Agent Instructions
+O motor de qualidade é determinístico e o mesmo em qualquer IDE/agente: `node quality/run.mjs`. As regras vivem em gates testáveis (`quality/lib/gates/`), não em opinião. Contexto do workflow completo: `docs/harness/INDEX.md`.
 
-### Cline CLI
-- Run from source: `bun run cli` (interactive: `bun run cli -i`; one-shot: append a prompt). This resolves to `apps/cli` and **auto-spawns the `@cline/cline-hub` daemon** — you do not start the hub separately.
-- Inspect local health with `bun run cli doctor`; `bun run cli version` prints the version.
-- An actual agent turn requires an **LLM provider credential**. With no credentials the default `cline` provider fails fast with an `Unauthorized` error and the interactive TUI shows a provider sign-in screen. Configure via `cline auth` or provider env vars (e.g. `ANTHROPIC_API_KEY`, `CLINE_API_KEY`, `OPENROUTER_API_KEY`); see `apps/cli/README.md`.
+## 1. Princípios
 
-### Build / Lint / test
-- SDK packages (`@cline/shared|llms|agents|core|sdk`) resolve each other through compiled `dist/` (their `exports` point only at `dist/`, with no `development` source condition). You **must** run `bun run build:sdk` after changing SDK dependencies/source before running the CLI or SDK tests, otherwise imports fail with missing `@cline/*` / missing `dist/` errors. Running processes do **not** hot-reload SDK source changes — rebuild and restart.\
-- Known cloud-env test artifact: `@cline/core` test `src/services/workspace/workspace-manifest.test.ts > readGitWorkspaceState > prefers origin and returns the current branch` fails because cloud VMs configure git `insteadOf` rules that rewrite GitHub remotes to `https://x-access-token:...@github.com/...`. This is an environment artifact, not a code bug.
-- Some `@cline/cli` e2e assertions (`bun -F @cline/cli test:e2e`) may fail on exact tool-listing string formats; treat as pre-existing test drift, not an environment problem.
+1. Motor de qualidade antes de opinião: se um gate reprova, conserte a causa — nunca contorne com supressões (`biome-ignore`, `eslint-disable`, `--no-verify`).
+2. Conhecimento de domínio no perfil (o overlay que `prompt.overlay` indica, em `quality/profile/<nome>.json`), não espalhado em código.
+3. Mudanças incrementais: preservar comportamento existente, documentar o que alterar.
+4. Tipagem forte, organização por domínio, baixo acoplamento, legibilidade.
+5. Centralize regras e enums; evite hardcode espalhado.
+6. Nunca exponha dado sensível (CPF/CNPJ, token, credencial) em código, log, card ou commit.
+7. Documente decisões arquiteturais como ADR (`node quality/delivery/adr.mjs` → `docs/decisions/`) e o restante no doc do domínio (`docs/`).
 
-### GUI display
-- A virtual X display is live at **`DISPLAY=:1`** (the same desktop used for screenshots). GUI apps (VS Code, the Tauri desktop window) launched with `DISPLAY=:1` render there and can be screenshotted — no need to start your own `xvfb`. Prefer starting long-running GUI/dev processes in a `tmux` session (see the tmux guidance) so they survive.
+## 2. Estado atual
 
-### VS Code extension (`apps/vscode`, package `claude-dev`)
-Toolchain is pre-installed and persisted in the VM: generated gRPC/proto code, the bundled `ripgrep` binaries (`apps/vscode/bin/`), the built webview (`webview-ui/build`), the esbuild bundle (`dist/extension.js`), VS Code itself (`/usr/bin/code`), and the GUI system libraries its tests need.
-- **Codegen prerequisite:** `bun run protos` (from `apps/vscode`) regenerates `src/generated/*` and the webview grpc client. The `dev`, `build:webview`, and `check-types` scripts already run it, so proto changes are picked up by those commands; run it manually only if you edit `.proto` files without a full build.
-- **Build:** `bun run build:webview` (webview UI, ~15s) then `bun esbuild.mjs` (extension bundle). `bun run package` does the full production build.
-- **Run it (dev host):** `DISPLAY=:1 code --no-sandbox --user-data-dir=/tmp/vscode-userdata --extensionDevelopmentPath=/workspace/apps/vscode <some-folder>`, then click the Cline icon in the Activity Bar to open the webview. (`--no-sandbox` is required in this container.)
-- **Test:** `bun run test:unit` (bun-based, ~984 tests, no VS Code host needed). `bun run test:integration` (`@vscode/test-electron`, downloads a VS Code build, runs under the GUI libs) and `bun run test:e2e` (Playwright) exercise a real extension host — heavier, and the GUI libs for them are already installed.
-- One-time deps (already installed, listed here in case they must be recreated): ripgrep via `bun run download-ripgrep`; VS Code test GUI libs per `CONTRIBUTING.md` (`libnss3`, `libatk*`, `libgbm1`, `xvfb`, etc.).
+O estado vivo e a missão do produto ficam no perfil do hospedeiro: no começo da sessão, leia o overlay do projeto que o perfil indica (`quality/profile/<nome>.json`, campo `prompt.overlay`) — quando houver. O que está instalado e onde: `chiros-swe-loop-harness hosts` (`node bin/chiros-swe-loop-harness.mjs hosts` no repositório do harness; `npx chiros-swe-loop-harness hosts` num hospedeiro instalado).
 
-### Desktop app (`apps/examples/desktop-app`, package `@cline/code`)
-A Tauri v2 (Rust) shell + Next.js webview + a Bun "sidecar" backend. Rust and the Tauri Linux system libs are pre-installed and persisted.
-- **Headless (no Rust/window):** run the backend and UI separately — `bun run dev:sidecar` (Bun backend on `127.0.0.1:3126`, serves `ws://.../transport`) and `bun run dev:web` (Next.js UI on `http://localhost:3125`).
-- **Native window:** `bun run dev` (`tauri dev`) — its `beforeDevCommand` builds the sidecar binary and starts `dev:web` (`:3125`), then Rust `main.rs` spawns the sidecar; so free ports `3125`/`3126` first. Launch with `DISPLAY=:1` to see the window. A `libEGL: DRI3 error` warning is benign (software rendering) — the WebKitGTK window still renders.
-- **Rust version caveat:** the crate graph needs Cargo's `edition2024` feature, so **Rust ≥1.85** is required (the VM's base 1.83 fails with "feature `edition2024` is required"). The toolchain here was updated via `rustup default stable` (currently 1.97). First `cargo` build downloads/compiles the full Tauri crate graph (a few minutes); subsequent builds are cached.
-- **System libs (already installed):** `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxdo-dev`, `libssl-dev`, `build-essential`.
-- **Test/typecheck:** `bun run typecheck`, `bun run test:chat-ui` (Vitest). Both trigger `build:ui` first.
+## 3. Restrições
+
+Não faça sem justificativa formal registrada (commit ou doc):
+
+- apagar gates existentes para "simplificar";
+- importar código de `.claude/hooks/` ou `.clinerules/hooks/` dentro de `quality/` (o núcleo nunca depende de hook de host);
+- colocar dado pessoal (CPF/CNPJ, uid, e-mail, token) em card, commit, log ou título;
+- acoplar o núcleo a uma única ferramenta de mercado (o harness é agnóstico).
+
+## 4. Critérios de qualidade
+
+Toda implementação busca tipagem forte, organização por domínio, baixo acoplamento, componentes reutilizáveis, legibilidade, documentação suficiente e compatibilidade gradual.
+
+A qualidade é medida por gates determinísticos: rode `node quality/run.mjs --tier rapido` a cada edição e `--tier rotina` ao concluir. Nunca afirme que um gate passou se ele não rodou.
+
+## 5. Exemplo SaaS de trabalho
+
+1. Leia o perfil do hospedeiro (`quality/profile/<nome>.json`) e o overlay que ele indicar (`prompt.overlay`), e o índice do workflow (`docs/harness/INDEX.md`).
+2. Descubra o código com o grafo quando disponível (`graphify query "<Identificador>"`); leia só o trecho apontado.
+3. Implemente a menor mudança que fecha a tarefa; rode `node quality/run.mjs --tier rapido` após editar.
+4. Documente: doc do domínio em `docs/`, entrega em `docs/entregas/` quando aplicável.
+5. Commit na branch de trabalho correta (nunca direto em `main`/`release`/`develop`).
+
+## 6. Entregável de tarefa grande
+
+Ao final, informe: 1) arquivos criados; 2) arquivos alterados; 3) decisões principais; 4) pendências; 5) riscos; 6) próximos passos.
+
+## 7. Módulos
+
+> Índice completo: `docs/harness/INDEX.md` (um doc por workflow: hooks, gates, ciclo, tracker, release).
+
+- **Qualidade**: `QUALITY.md` e `node quality/run.mjs` — níveis rápido/rotina/completo.
+- **Gates**: `quality/lib/gates/` — uma regra testável por arquivo; registry e precedência em `quality/lib/`.
+- **Perfil do hospedeiro**: `quality/profile/` — identidade do projeto, ativos e prompt overlay.
+- **Hooks por agente**: Claude Code em `.claude/` (settings + hooks), Cline em `.clinerules/hooks/`, OpenCode em `.opencode/plugins/` (plugin na forma dupla V2/V1) — sempre ponte para o núcleo `quality/`. Codex, Kiro e VS Code já têm hooks de repositório, mas o harness ainda não tem adapter nativo para eles: vale o contrato abaixo (carrier + CLI). Adapter novo nasce do payload capturado com `quality/hooks/capturar-payload.mjs` (doc 11).
+- **Carriers de instruções**: VS Code/Copilot (`.github/copilot-instructions.md`), Antigravity (`.antigravity/rules/`), Kiro (`.kiro/steering/`), Cursor (`.cursor/rules/chiros-swe-loop-harness.mdc`), JetBrains (`.junie/guidelines.md` + Run Configurations em `.idea/runConfigurations/`) — apontam para este arquivo e são **gerados por máquina** com `node bin/chiros-swe-loop-harness.mjs init --hosts` (não vivem no tree; nesta instalação os hosts ativos são Claude Code, Cline e OpenCode). O Cursor ainda importa os hooks do Claude Code de `.claude/settings.json` (Third-Party Imports; ADR-0001).
+- **Skills**: `.claude/skills/<tema>/SKILL.md`. O Claude Code e o OpenCode as listam nativamente; nos demais hosts o índice gerado chega no carrier (ou no `.clinerules/80-skills-e-agentes.md` do Cline). Inclui o conjunto de frontend/UI-UX vendido de `emilkowalski/skills` (MIT, com a licença junto às skills). Matriz de decisão — quando abrir cada skill, igual em todas as IDEs: `docs/harness/11-agentes-e-skills.md`. Abra a skill antes de executar o que ela cobre.
+- **Docs vivos**: `docs/harness/` — cada workflow com doc próprio.
+- **Instalação/saúde**: `bin/chiros-swe-loop-harness.mjs` (`doctor`, `hosts`) — diagnostica o hospedeiro.
+
+Os papéis de `.claude/agents/` são subagentes **só no Claude Code** (o hook `SubagentStop` grava o handoff). Em qualquer outro host, a sessão principal executa o papel: leia o arquivo do papel, siga-o e grave o handoff com `node quality/delivery/handoff.mjs gravar <arquivo.md>`. Não delegue papel do ciclo a subagente genérico (`spawn_agent` do Cline CLI/Desktop, `subagent` do OpenCode): ele não tem o arquivo de papel, não dispara o hook de handoff e pode disparar novos subagentes.
+
+## 8. Busca, shell e resposta concisa (processo deste repo)
+
+1. **Buscar com o grafo antes de busca bruta**: `graphify query "<Identificador>"` (e `explain`, `path`, `affected`) antes de `Grep`/`rg`/`find`. Detalhe: `.claude/skills/busca-de-codigo/SKILL.md`.
+2. **Shell com `rtk`**: prefixe comandos ruidosos (`rtk git status`, `rtk test <cmd>`). O hook `quality/hooks/pre-bash-dispatch.mjs` dá dica sem bloquear — e o **Cline nunca cancela** a tarefa por causa dele.
+3. **Resposta concisa**: sem preâmbulo nem recap; termos técnicos exatos. Detalhe: `.claude/skills/modo-conciso/SKILL.md`.
+
+## 9. North Star
+
+O harness é infraestrutura neutra de qualidade e workflow para agentes de código: o mesmo motor, os mesmos gates e o mesmo contexto de sessão em qualquer IDE ou CLI — e o conhecimento do projeto em um perfil que o time edita sem tocar em código.

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "name": "severin",
+  "locale": "en",
+  "packs": [
+    "pii-br"
+  ],
+  "gitflow": {
+    "permanent": ["main"],
+    "parentOf": { "feat": "main", "fix": "main", "chore": "main", "hotfix": "main" },
+    "mergeOk": {
+      "main": ["feat", "fix", "chore", "hotfix"],
+      "feat": ["main"],
+      "fix": ["main"],
+      "chore": ["main"],
+      "hotfix": ["main"]
+    },
+    "mergeEmMain": true,
+    "pushMain": true
+  },
+  "prompt": {
+    "overlay": ".claude/PROJETO.md",
+    "domainSkills": [],
+    "domainRules": []
+  },
+  "tracker": {
+    "provider": "none"
+  }
+}

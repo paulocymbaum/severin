@@ -1,0 +1,24 @@
+{
+  "_comment": "Autocorreção e lint leves do arquivo recém-editado (hook post-edit). Código de gate, de teste e scripts do PACOTE (CLIs e os diretórios que o init instala em todo hospedeiro). Nunca scripts do projeto hospedeiro: glob genérico em scripts/ ou bin/ os alcançaria.",
+  "include": [
+    "quality/**/*.mjs",
+    ".claude/hooks/**/*.mjs",
+    "scripts/tracker/**/*.mjs",
+    "scripts/dev/**/*.mjs",
+    "scripts/harness-init.mjs",
+    "scripts/test-map.mjs",
+    "scripts/prova-dados.mjs",
+    "scripts/pokayoke-precision.mjs",
+    "bin/chiros-swe-loop-harness.mjs",
+    "quality/**/*.json",
+    "test/**/*_test.dart"
+  ],
+  "exclude": [
+    "quality/.state/**",
+    "quality/reports/**",
+    "quality/tools/node_modules/**",
+    "quality/tools/package-lock.json",
+    "quality/baseline.json"
+  ],
+  "maxConsecutiveFailures": 3
+}
