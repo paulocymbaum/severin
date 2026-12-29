@@ -6,7 +6,7 @@
 				"../sdk/packages/agents/src/*",
 				"../sdk/packages/agents/src/*/index.ts"
 			],
-			"@cline/cline-hub": ["./cline-hub/src/server.ts"],
+			"@severin/cline-hub": ["./cline-hub/src/server.ts"],
 			"@severin/core": ["../sdk/packages/core/src/index.ts"],
 			"@severin/core/hub/daemon-entry": [
 				"../sdk/packages/core/src/hub/daemon/entry.ts"

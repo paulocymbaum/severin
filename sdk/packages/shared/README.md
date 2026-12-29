@@ -31,7 +31,7 @@ It now also exports hook session context primitives used across agents/core/CLI:
 - `resolveHookLogPath(...)`
 
 It also exports cross-client runtime payload DTOs used by multiple hosts
-(`@cline/cli`, `@cline/code`) so request/response contracts are not duplicated
+(`@severin/cli`, `@severin/code`) so request/response contracts are not duplicated
 outside transport wiring:
 
 - chat runtime payloads (`ChatStartSessionRequest`, `ChatRunTurnRequest`, `ChatTurnResult`)

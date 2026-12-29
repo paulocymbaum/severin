@@ -1,5 +1,5 @@
 {
-	"name": "@cline/cli",
+	"name": "@severin/cli",
 	"displayName": "severin",
 	"version": "3.0.70",
 	"description": "Autonomous coding agent CLI - capable of creating/editing files, running commands, using the browser, and more",
@@ -78,7 +78,7 @@
 		"@chat-adapter/telegram": "^4.23.0",
 		"@chat-adapter/whatsapp": "^4.23.0",
 		"@clack/prompts": "^1.2.0",
-		"@cline/cline-hub": "workspace:*",
+		"@severin/cline-hub": "workspace:*",
 		"@gramio/format": "^0.7.0",
 		"@opentui-ui/dialog": "^0.1.2",
 		"@opentui/core": "0.4.3",
