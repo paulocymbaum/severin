@@ -109,6 +109,11 @@ export default {
 				vscode: {
 					colors: {
 						background: "",
+						primary: {
+							DEFAULT: "#0891b2",
+							foreground: "#f0fdff",
+						},
+						focus: "#22d3ee",
 					},
 				},
 			},

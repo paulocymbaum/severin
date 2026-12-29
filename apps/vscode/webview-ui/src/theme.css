@@ -1,6 +1,16 @@
 /* Editor theme mapping */
 @theme {
-	--color-cline: #9663f1;
+	/* ── Severin brand layer ─────────────────────────────────────────
+	 * Electric cyan→violet (bolt identity). Surfaces stay VS Code-anchored;
+	 * interactive elements (buttons, links, focus, primary accents) consume
+	 * the brand so the product reads as Severin in any editor theme. */
+	--color-brand: #0891b2;
+	--color-brand-bright: #22d3ee;
+	--color-brand-deep: #0e7490;
+	--color-brand-violet: #8b5cf6;
+	--color-brand-foreground: #05242b;
+	--color-brand-soft: color-mix(in srgb, #22d3ee 12%, transparent);
+
 	--color-background: var(--vscode-sideBar-background);
 	--color-border: var(--vscode-focusBorder);
 	--color-border-panel: var(--vscode-panel-border);
@@ -34,9 +44,9 @@
 	--color-selection: var(--vscode-list-activeSelectionBackground);
 	--color-selection-foreground: var(--vscode-list-activeSelectionForeground);
 	--color-selection-inactive: var(--vscode-editor-inactiveSelectionBackground);
-	--color-button-background: var(--vscode-button-background);
-	--color-button-hover: var(--vscode-button-hoverBackground);
-	--color-button-foreground: var(--vscode-button-foreground);
+	--color-button-background: var(--severin-accent);
+	--color-button-hover: var(--severin-accent-hover);
+	--color-button-foreground: var(--severin-accent-foreground);
 	--color-button-separator: var(--vscode-button-separator);
 	--color-text-separator: var(--vscode-textSeparator-foreground, #424242);
 	--color-button-secondary-background: var(--vscode-button-secondaryBackground);
@@ -49,8 +59,8 @@
 	--color-menu-border: var(--vscode-menu-border);
 	--color-menu-shadow: var(--vscode-menu-shadow);
 	--color-preformat: var(--vscode-textPreformat-foreground, #f78383);
-	--color-link: var(--vscode-textLink-foreground);
-	--color-link-hover: var(--vscode-textLink-activeForeground);
+	--color-link: var(--severin-accent);
+	--color-link-hover: var(--severin-accent-hover);
 	--color-list-hover: var(--vscode-list-hoverBackground);
 	--color-badge-foreground: var(--vscode-badge-foreground);
 	--color-badge-background: var(--vscode-badge-background);
@@ -193,15 +203,19 @@
 }
 
 :root {
-	--radius: 0.625rem;
+	--radius: 0.75rem;
+	/* Severin brand — light surfaces */
+	--severin-accent: #0891b2;
+	--severin-accent-hover: #0e7490;
+	--severin-accent-foreground: #f0fdff;
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.145 0 0);
 	--card: oklch(1 0 0);
 	--card-foreground: oklch(0.145 0 0);
 	--popover: oklch(1 0 0);
 	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.62 0.11 215);
+	--primary-foreground: oklch(0.98 0.02 220);
 	--secondary: oklch(0.97 0 0);
 	--secondary-foreground: oklch(0.205 0 0);
 	--muted: oklch(0.97 0 0);
@@ -211,7 +225,7 @@
 	--destructive: oklch(0.577 0.245 27.325);
 	--border: oklch(0.922 0 0);
 	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+	--ring: oklch(0.62 0.11 215);
 	--chart-1: oklch(0.646 0.222 41.116);
 	--chart-2: oklch(0.6 0.118 184.704);
 	--chart-3: oklch(0.398 0.07 227.392);
@@ -228,14 +242,17 @@
 }
 
 .dark {
+	--severin-accent: #22d3ee;
+	--severin-accent-hover: #67e8f9;
+	--severin-accent-foreground: #05242b;
 	--background: oklch(0.145 0 0);
 	--foreground: oklch(0.985 0 0);
 	--card: oklch(0.205 0 0);
 	--card-foreground: oklch(0.985 0 0);
 	--popover: oklch(0.205 0 0);
 	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
+	--primary: oklch(0.75 0.12 215);
+	--primary-foreground: oklch(0.18 0.05 220);
 	--secondary: oklch(0.269 0 0);
 	--secondary-foreground: oklch(0.985 0 0);
 	--muted: oklch(0.269 0 0);
@@ -245,7 +262,7 @@
 	--destructive: oklch(0.704 0.191 22.216);
 	--border: oklch(1 0 0 / 10%);
 	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
+	--ring: oklch(0.72 0.12 215);
 	--chart-1: oklch(0.488 0.243 264.376);
 	--chart-2: oklch(0.696 0.17 162.48);
 	--chart-3: oklch(0.769 0.188 70.08);
