@@ -1,4 +1,5 @@
 import { EmptyRequest } from "@shared/proto/cline/common"
+import { SeverinLogo } from "@/assets/SeverinLogo"
 import { UiServiceClient } from "@/services/grpc-client"
 
 interface HomeHeaderProps {
@@ -16,8 +17,9 @@ const HomeHeader = ({ shouldShowQuickWins = false }: HomeHeaderProps) => {
 
 	return (
 		<div className="flex flex-col items-center mb-5">
-			<div className="my-7 flex items-center justify-center select-none">
-				<span className="text-4xl font-bold tracking-tight">severin</span>
+			<div className="my-7 flex items-center justify-center gap-2 select-none">
+				<SeverinLogo className="size-8" />
+				<span className="wordmark-gradient text-4xl font-bold tracking-tight">severin</span>
 			</div>
 			<div className="text-center flex items-center justify-center px-4">
 				<h1 className="m-0 font-bold">What can Severin do for you?</h1>
