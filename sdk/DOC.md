@@ -9,9 +9,9 @@ Entries expire after five further model iterations without a cache read, across 
 
 ## Shared agent review UI
 
-`@cline/ui` exports presentation-only components for showing a session's changed
+`@severin/ui` exports presentation-only components for showing a session's changed
 files and pull-request status. Configure Tailwind v4 and a token entry point before
-importing `@cline/ui/components.css`, following the
+importing `@severin/ui/components.css`, following the
 [complete styling setup](./packages/ui/ADOPTION.md#option-2-tailwind-mappings-without-base-styles).
 Then import the components from the package root:
 
@@ -20,7 +20,7 @@ import {
   AgentChangedFile,
   AgentChangesPanel,
   AgentPullRequestBar,
-} from "@cline/ui";
+} from "@severin/ui";
 ```
 
 `AgentChangesPanel` owns the Changes header, count, close action, empty state,
@@ -243,7 +243,7 @@ capability overrides continue to take precedence after refreshes.
 
 ## Shared UI session rows
 
-`@cline/ui` exports `AgentSessionRow`, `AgentSessionRowEditor`, and
+`@severin/ui` exports `AgentSessionRow`, `AgentSessionRowEditor`, and
 `AgentSessionOverview`, together with their public props types. These are
 presentation primitives for session navigation, rename, and metadata content;
 the host retains session data, routing, menus, permissions, formatting, and
@@ -271,7 +271,7 @@ metadata rows; the host owns the hover-card lifecycle, positioning, and
 metadata formatting. See the [session-row adoption guide](./packages/ui/ADOPTION.md#session-rows)
 for the import, slot, and trigger/ref examples.
 
-## Shared context usage presentation (`@cline/ui`)
+## Shared context usage presentation (`@severin/ui`)
 
 `AgentContextUsage` exposes desktop's context ring and token breakdown through
 its `children` render callback. It adds no wrapper: the host receives
@@ -289,10 +289,10 @@ are part of input usage, not additional context consumption.
 `costLabel` is a separate host-formatted cost. Numeric zero is displayed;
 previously hidden falsy values remain omitted. Desktop retains its existing
 cost formatter and usage source. Import the component and all three public
-types from `@cline/ui`; see [UI adoption guidance](packages/ui/ADOPTION.md) for
+types from `@severin/ui`; see [UI adoption guidance](packages/ui/ADOPTION.md) for
 theme setup, styling, and composition examples.
 
-## Shared command output and image presentation (`@cline/ui`)
+## Shared command output and image presentation (`@severin/ui`)
 
 `AgentCommandOutput` renders `output` with a running cursor controlled by
 `isRunning`. Optional `children` let the host retain ANSI rendering or normalize

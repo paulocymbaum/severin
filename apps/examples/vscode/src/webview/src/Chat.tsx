@@ -1,7 +1,7 @@
 "use client";
 
 import type { GeneratedMedia } from "@severin/shared/browser";
-import { GeneratedMediaContent } from "@cline/ui";
+import { GeneratedMediaContent } from "@severin/ui";
 import { GitBranchIcon, Loader2Icon, PlusIcon, Trash2Icon } from "lucide-react";
 import { nanoid } from "nanoid";
 import {

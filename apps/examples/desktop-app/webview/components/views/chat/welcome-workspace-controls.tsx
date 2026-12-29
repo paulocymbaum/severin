@@ -1,7 +1,7 @@
 "use client";
 
 import { isChatWorkspacePath } from "@severin/shared/browser";
-import { Switch } from "@cline/ui";
+import { Switch } from "@severin/ui";
 import {
 	Check,
 	FilePlus2,

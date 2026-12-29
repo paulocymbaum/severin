@@ -1,13 +1,13 @@
 "use client";
 
-import { GeneratedMediaContent } from "@cline/ui";
+import { GeneratedMediaContent } from "@severin/ui";
 import {
 	Message as AgentMessage,
 	type AgentMessageRole,
 	MessageAction,
 	MessageActions,
 	MessageContent,
-} from "@cline/ui/components/agent-chat";
+} from "@severin/ui/components/agent-chat";
 import {
 	Check,
 	Copy,

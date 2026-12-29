@@ -1,4 +1,4 @@
-# `@cline/ui` adoption primer
+# `@severin/ui` adoption primer
 
 This guide is for Cline engineering teams that want a web application to share
 the Cline visual language and agent-chat presentation without copying desktop
@@ -6,7 +6,7 @@ styles or adopting desktop product structure.
 
 ## The short version
 
-`@cline/ui` has two opt-in layers:
+`@severin/ui` has two opt-in layers:
 
 1. A shared CSS theme built around standard shadcn/Tailwind semantic names.
 2. Reusable React presentation primitives for common agent-chat interfaces.
@@ -44,21 +44,21 @@ Each application continues to own:
 - Product-specific animation and deliberate visual overrides
 
 This boundary gives Cline products a shared visual and interaction language
-without turning `@cline/ui` into a second agent runtime.
+without turning `@severin/ui` into a second agent runtime.
 
 The boundary is about runtime coupling, not about keeping the package small.
 When more than one product needs the same presentation behavior, the goal is
 to extract it here as a shared module rather than let each app grow its own
-copy — that is the direction `@cline/ui` is headed, and more shared modules
+copy — that is the direction `@severin/ui` is headed, and more shared modules
 are expected over time. Two exist today:
 
-- `@cline/ui/components/agent-chat/tool-summary` — pure, framework-free
+- `@severin/ui/components/agent-chat/tool-summary` — pure, framework-free
   functions (`buildToolSummary`, `buildGroupedToolLabel`, and the underlying
   parsers) that turn a raw `{ toolName, input, result }` payload into the
   labels, per-item details, diff counts, and before/after texts every surface
   should show. `unknown` in, data out — no React, no icons, no dependency on
   `@cline/core` or transport events.
-- `@cline/ui/components/agent-chat/tool-diff` — `ToolFileDiff`, a thin
+- `@severin/ui/components/agent-chat/tool-diff` — `ToolFileDiff`, a thin
   wrapper over [`@pierre/diffs`](https://github.com/pierrecomputer/pierre)
   (optional peer dependency) that renders a tool-summary file item as a
   syntax-highlighted, theme-aware diff with consistent defaults.
@@ -77,18 +77,18 @@ change collector, workspace paths, and conversation focus restoration.
 presentation. Hosts provide normalized data, refresh/navigation callbacks,
 and their accessible checks popover through `renderChecks`. Fetching, polling,
 authentication, and telemetry stay in the host. Import these components from
-`@cline/ui` and their styles through the existing `@cline/ui/components.css`.
+`@severin/ui` and their styles through the existing `@severin/ui/components.css`.
 
 `AgentCommandOutput` shares the desktop terminal frame and follow-output scrolling.
 Pass ANSI-rendered or normalized output as children; transport and output limits
 stay in the host. `AgentImageLightboxContent` shares the expanded image, backdrop
 close action, and close control; hosts retain their dialog, focus, keyboard, and
-image navigation. Import both from `@cline/ui` with `@cline/ui/components.css`.
+image navigation. Import both from `@severin/ui` with `@severin/ui/components.css`.
 
 ## Current status
 
-`@cline/ui` is configured for public npm publication with its own version and
-manual release workflow. Check availability with `npm view @cline/ui version`;
+`@severin/ui` is configured for public npm publication with its own version and
+manual release workflow. Check availability with `npm view @severin/ui version`;
 an `E404` means the first release is still pending. The API is pre-stable, so
 production consumers should pin exact versions and review compatibility notes
 when updating.
@@ -102,16 +102,16 @@ pass once their runtime and Markdown adapters are mapped explicitly.
 
 | Goal | Import | Tailwind required | React required |
 | --- | --- | --- | --- |
-| Use only light/dark CSS variables | `@cline/ui/theme/tokens.css` | No | No |
-| Render shared root React primitives without host resets | `scoped-tokens.css`, `components.css`, and `@cline/ui` | Tailwind v4 | React 18.3 or 19 |
+| Use only light/dark CSS variables | `@severin/ui/theme/tokens.css` | No | No |
+| Render shared root React primitives without host resets | `scoped-tokens.css`, `components.css`, and `@severin/ui` | Tailwind v4 | React 18.3 or 19 |
 | Use tokens through Tailwind utilities | `tokens.css` then `theme.css` | Tailwind v4 | No |
-| Use the complete theme and shared base behavior | `@cline/ui/theme/index.css` | Tailwind v4 | No |
-| Compose shared agent-chat presentation | `@cline/ui/components/agent-chat` plus its CSS | No, if tokens are mapped in plain CSS | React 18.3 or 19 |
+| Use the complete theme and shared base behavior | `@severin/ui/theme/index.css` | Tailwind v4 | No |
+| Compose shared agent-chat presentation | `@severin/ui/components/agent-chat` plus its CSS | No, if tokens are mapped in plain CSS | React 18.3 or 19 |
 
 The package exports `base.css` separately for consumers that want its global,
 Markdown, scrollbar, selection, cursor, and native `color-scheme` behavior.
 
-There is no `@cline/ui/theme` shorthand. Use the explicit paths documented here
+There is no `@severin/ui/theme` shorthand. Use the explicit paths documented here
 so dependencies remain visible.
 
 ## Install inside the Cline monorepo
@@ -121,7 +121,7 @@ Add the workspace dependency:
 ```json
 {
   "dependencies": {
-    "@cline/ui": "workspace:*"
+    "@severin/ui": "workspace:*"
   }
 }
 ```
@@ -135,7 +135,7 @@ After the initial release is available, install the latest production UI
 release. The `--exact` flag records the resolved version instead of a range:
 
 ```bash
-bun add --exact @cline/ui
+bun add --exact @severin/ui
 ```
 
 The package is ESM. Its React entry point targets browser applications. Install
@@ -158,13 +158,13 @@ resolved version. Use the package manager's update command when the team
 intentionally wants to move to a newer release:
 
 ```bash
-bun update @cline/ui
+bun update @severin/ui
 ```
 
 For deliberate previews, UI releases can publish an unstable `next` npm tag:
 
 ```bash
-bun add --exact @cline/ui@next
+bun add --exact @severin/ui@next
 ```
 
 Do not use `next` for production applications. UI versions move independently
@@ -178,7 +178,7 @@ Import fonts and Tailwind before the complete theme:
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist-mono";
 @import "tailwindcss";
-@import "@cline/ui/theme/index.css";
+@import "@severin/ui/theme/index.css";
 ```
 
 This supplies:
@@ -202,16 +202,16 @@ owns document, Markdown, scrollbar, or cursor behavior:
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist-mono";
 @import "tailwindcss";
-@import "@cline/ui/theme/tokens.css";
-@import "@cline/ui/theme/theme.css";
+@import "@severin/ui/theme/tokens.css";
+@import "@severin/ui/theme/theme.css";
 ```
 
 For an existing Tailwind v4 surface that must preserve its host shell, keep
 Tailwind setup host-owned and add the scoped Cline imports:
 
 ```css
-@import "@cline/ui/theme/scoped-tokens.css";
-@import "@cline/ui/components.css";
+@import "@severin/ui/theme/scoped-tokens.css";
+@import "@severin/ui/components.css";
 ```
 
 Render shared components inside `.cline-ui-theme`. Dark values activate when
@@ -237,7 +237,7 @@ behavior, switch to the complete theme setup in Option 1.
 Applications without Tailwind can import only the variables:
 
 ```css
-@import "@cline/ui/theme/tokens.css";
+@import "@severin/ui/theme/tokens.css";
 ```
 
 Token-only consumers must provide:
@@ -262,11 +262,11 @@ For native controls that should follow the selected theme:
 
 ## Switch
 
-Import `Switch` from `@cline/ui` after setting up the theme and
-`@cline/ui/components.css`.
+Import `Switch` from `@severin/ui` after setting up the theme and
+`@severin/ui/components.css`.
 
 ```tsx
-import { Switch } from "@cline/ui";
+import { Switch } from "@severin/ui";
 
 <div className="flex items-center gap-2">
   <Switch id="notifications" name="notifications" defaultChecked />
@@ -323,8 +323,8 @@ checkbox behavior.
 With the complete Tailwind theme, import the component styles afterward:
 
 ```css
-@import "@cline/ui/theme/index.css";
-@import "@cline/ui/components/agent-chat.css";
+@import "@severin/ui/theme/index.css";
+@import "@severin/ui/components/agent-chat.css";
 ```
 
 Without Tailwind, import the framework-neutral tokens and component styles,
@@ -332,8 +332,8 @@ then apply the shared font family at an app or chat root (tokens define font
 values but do not apply document typography):
 
 ```css
-@import "@cline/ui/theme/tokens.css";
-@import "@cline/ui/components/agent-chat.css";
+@import "@severin/ui/theme/tokens.css";
+@import "@severin/ui/components/agent-chat.css";
 
 .agent-chat-root {
   font-family: var(--font-sans);
@@ -360,7 +360,7 @@ import {
   ToolActivity,
   ToolActivityContent,
   ToolActivityTrigger,
-} from "@cline/ui/components/agent-chat";
+} from "@severin/ui/components/agent-chat";
 
 type ProductMessage = {
   id: string;
@@ -459,7 +459,7 @@ events.
 From the Cline repository root:
 
 ```bash
-bun -F @cline/ui storybook
+bun -F @severin/ui storybook
 ```
 
 Open `http://localhost:6006`. The toolbar switches light/dark mode and offers
@@ -475,13 +475,13 @@ representative chat and mobile viewports. Stories cover:
 In the repository's agent sandbox, bind to a forwarded host and unused port:
 
 ```bash
-bun -F @cline/ui storybook -- --host 0.0.0.0 --port 3490 --exact-port
+bun -F @severin/ui storybook -- --host 0.0.0.0 --port 3490 --exact-port
 ```
 
 Build the production Storybook bundle with:
 
 ```bash
-bun -F @cline/ui build-storybook
+bun -F @severin/ui build-storybook
 ```
 
 Storybook is the isolated component reference. Real application builds remain
@@ -537,7 +537,7 @@ resolve to the same radius values. Keep structural shapes such as
 Import the package first, then override standard semantic values:
 
 ```css
-@import "@cline/ui/theme/index.css";
+@import "@severin/ui/theme/index.css";
 
 :root {
   --primary: /* product-specific value */;
@@ -554,7 +554,7 @@ package upgrades.
 
 ## Consumer-owned behavior
 
-Keep the following outside `@cline/ui`:
+Keep the following outside `@severin/ui`:
 
 - Next, Tauri, VS Code, and runtime-specific behavior
 - `#__next`, viewport locking, and shell layout
@@ -660,7 +660,7 @@ editing, menus, native title-bar behavior, and all event handlers.
 settings primitives preserve the desktop composer's welcome/conversation
 presentation. They render the original native elements without extra wrappers;
 refs and native event/ARIA props forward to those elements. Import
-`@cline/ui/components.css` and the shared tokens as described above.
+`@severin/ui/components.css` and the shared tokens as described above.
 
 Compose the host's PR bar before `AgentComposerBody`. Inside the body, render
 `AgentPromptQueue`, the host's suggestion positioning wrapper and
@@ -681,7 +681,7 @@ presentation API, not a runtime composer or a form with implicit submission.
 ## Session rows
 
 `AgentSessionRow`, `AgentSessionRowEditor`, and `AgentSessionOverview` are
-exported from `@cline/ui`. Import `components.css` with the shared theme (or
+exported from `@severin/ui`. Import `components.css` with the shared theme (or
 scoped tokens inside `.cline-ui-theme`) as for the other root components.
 
 The row owns the desktop row geometry, selected/hover appearance, timestamp
@@ -734,7 +734,7 @@ tokens as usual. When the context limit or token usage is unavailable, it render
 nothing and does not invoke the child callback.
 
 ```tsx
-import { AgentContextUsage } from "@cline/ui";
+import { AgentContextUsage } from "@severin/ui";
 
 <AgentContextUsage
   usage={{ tokensIn: 1200, tokensOut: 300, cacheReadTokens: 400, contextWindow: 200000 }}
@@ -762,11 +762,11 @@ host responsibilities.
 
 ## Message scroller
 
-Use `@cline/ui/components/message-scroller` with React 19 for transcripts that
+Use `@severin/ui/components/message-scroller` with React 19 for transcripts that
 anchor new user turns and preserve the reader's position during streaming.
 The behavior comes from `@shadcn/react`; the shared wrapper adds Cline styles.
-Import `@cline/ui/components.css`, or import
-`@cline/ui/components/message-scroller.css` with theme tokens for a plain CSS
+Import `@severin/ui/components.css`, or import
+`@severin/ui/components/message-scroller.css` with theme tokens for a plain CSS
 host. Place the scroller in a parent with a constrained height.
 
 ```tsx
@@ -779,7 +779,7 @@ import {
   MessageScrollerViewport,
   useMessageScroller,
   useMessageScrollerVisibility,
-} from "@cline/ui/components/message-scroller";
+} from "@severin/ui/components/message-scroller";
 
 function Transcript({ messages }) {
   return (

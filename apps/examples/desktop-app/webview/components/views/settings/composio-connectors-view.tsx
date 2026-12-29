@@ -1,6 +1,6 @@
 "use client";
 
-import { GitHubIcon } from "@cline/ui";
+import { GitHubIcon } from "@severin/ui";
 import {
 	CalendarDays,
 	Check,

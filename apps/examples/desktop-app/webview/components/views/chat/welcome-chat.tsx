@@ -7,7 +7,7 @@ import {
 	type AgentQuickAction,
 	AgentQuickActions,
 	AgentWelcomeHero,
-} from "@cline/ui";
+} from "@severin/ui";
 import { Cloud } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

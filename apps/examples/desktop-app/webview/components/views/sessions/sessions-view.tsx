@@ -1,6 +1,6 @@
 "use client";
 
-import { SessionStatus } from "@cline/ui";
+import { SessionStatus } from "@severin/ui";
 import {
 	ArrowUpDown,
 	Check,

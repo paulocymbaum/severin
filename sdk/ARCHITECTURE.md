@@ -279,7 +279,7 @@ Generated media crosses package boundaries as follows:
 4. `@cline/core` projects live media as `content_end(media)`. The hub publishes
    `assistant.media`, preserving the same media ID, and clients deduplicate live
    and hydrated content by that ID.
-5. Web clients share `GeneratedMediaContent` from `@cline/ui` for image, audio,
+5. Web clients share `GeneratedMediaContent` from `@severin/ui` for image, audio,
    video, file, and unavailable-source rendering. Inline bytes are exposed only
    through short-lived browser-owned object URLs; remote and artifact sources
    require a client-owned trusted resolver. CLI and ACP clients provide
