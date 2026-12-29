@@ -33,12 +33,12 @@ const npmTag = values.tag ?? "latest";
 const wrapperPackageName = "cline";
 
 const expectedPlatformPackages = [
-	"@cline/cli-darwin-arm64",
-	"@cline/cli-darwin-x64",
-	"@cline/cli-linux-arm64",
-	"@cline/cli-linux-x64",
-	"@cline/cli-windows-arm64",
-	"@cline/cli-windows-x64",
+	"@severin/cli-darwin-arm64",
+	"@severin/cli-darwin-x64",
+	"@severin/cli-linux-arm64",
+	"@severin/cli-linux-x64",
+	"@severin/cli-windows-arm64",
+	"@severin/cli-windows-x64",
 ] as const;
 
 const hostSdkPackages = [

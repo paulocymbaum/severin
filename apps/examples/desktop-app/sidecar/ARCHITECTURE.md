@@ -1,4 +1,4 @@
-# Sidecar Architecture — @cline/code
+# Sidecar Architecture — @severin/code
 
 ## Overview
 

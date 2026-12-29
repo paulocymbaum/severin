@@ -79,7 +79,7 @@ bun -F @severin/shared test
 bun -F @severin/llms test
 bun -F @severin/agents test
 bun -F @severin/core test:unit
-bun -F @cline/cli test:unit
+bun -F @severin/cli test:unit
 ```
 
 If a focused test command fails with a missing `@cline/*` export or missing `dist/` file, build the relevant dependency package or run `bun run build:sdk`, then rerun the same test command. Treat that as a workspace setup issue, not as evidence of a source-code bug.
