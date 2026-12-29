@@ -45,7 +45,7 @@ const hostSdkPackages = [
 	{ name: "@cline/sdk", directory: "sdk" },
 	{ name: "@cline/core", directory: "core" },
 	{ name: "@cline/agents", directory: "agents" },
-	{ name: "@cline/llms", directory: "llms" },
+	{ name: "@severin/llms", directory: "llms" },
 	{ name: "@severin/shared", directory: "shared" },
 ] as const;
 

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs"
 import path from "node:path"
 import type { ClineCoreListHistoryOptions, SessionHistoryRecord } from "@cline/core"
-import type { MessageWithMetadata as SdkMessage } from "@cline/llms"
+import type { MessageWithMetadata as SdkMessage } from "@severin/llms"
 import { formatDisplayUserInput, parseUserInputMode } from "@severin/shared"
 import { resolveSessionDataDir } from "@severin/shared/storage"
 import type { ClineMessage } from "@shared/ExtensionMessage"

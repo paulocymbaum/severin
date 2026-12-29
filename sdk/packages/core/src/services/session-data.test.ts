@@ -1,4 +1,4 @@
-import type { MessageWithMetadata } from "@cline/llms";
+import type { MessageWithMetadata } from "@severin/llms";
 import type { AgentResult } from "@severin/shared";
 import { formatModeSwitchNotice, formatUserInputBlock } from "@severin/shared";
 import { describe, expect, it } from "vitest";

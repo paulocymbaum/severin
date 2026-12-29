@@ -17,7 +17,7 @@
 	},
 	"dependencies": {
 		"@cline/core": "workspace:*",
-		"@cline/llms": "workspace:*",
+		"@severin/llms": "workspace:*",
 		"@severin/shared": "workspace:*"
 	}
 }

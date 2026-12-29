@@ -1,4 +1,4 @@
-import * as Llms from "@cline/llms";
+import * as Llms from "@severin/llms";
 import { ReasoningLevelSchema } from "@severin/shared";
 import { z } from "zod";
 import {

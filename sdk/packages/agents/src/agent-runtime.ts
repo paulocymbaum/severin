@@ -3,7 +3,7 @@ import {
 	createGateway,
 	type GatewayProviderSettings,
 	isRetryableProviderError,
-} from "@cline/llms";
+} from "@severin/llms";
 import type {
 	AgentAfterToolResult,
 	AgentBeforeModelResult,
@@ -155,7 +155,7 @@ export interface AgentRuntimeConfigWithModel extends BaseAgentRuntimeConfig {
 
 /**
  * Friendly form: caller supplies provider/model IDs and credentials, and the
- * runtime builds an `AgentModel` internally via `@cline/llms`. This is the
+ * runtime builds an `AgentModel` internally via `@severin/llms`. This is the
  * entry point most standalone users want.
  */
 export interface AgentRuntimeConfigWithProvider
@@ -178,7 +178,7 @@ export interface AgentRuntimeConfigWithProvider
  * Config accepted by `new AgentRuntime(...)` / `createAgentRuntime(...)` /
  * `new Agent(...)` / `createAgent(...)`. Either supply a pre-built `model`
  * (advanced) or `providerId` + `modelId` (+ credentials) and the runtime will
- * construct the model itself via `@cline/llms`.
+ * construct the model itself via `@severin/llms`.
  */
 export type AgentRuntimeConfig =
 	| AgentRuntimeConfigWithModel

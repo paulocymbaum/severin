@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@cline/llms";
+import { normalizeProviderId } from "@severin/llms";
 import type {
 	ChatRunTurnRequest,
 	ChatStartSessionRequest,

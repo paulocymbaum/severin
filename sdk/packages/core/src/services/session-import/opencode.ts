@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import { loadSqliteDb, type SqliteDb } from "@severin/shared/db";
 import { nanoid } from "nanoid";
 import { opencodeDataDir } from "./paths";

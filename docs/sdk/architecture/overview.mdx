@@ -18,7 +18,7 @@ Sessions, storage, built-in tools, hub, automation, telemetry
           ├── @cline/agents
           │   Browser-compatible AgentRuntime / Agent loop
           │
-          ├── @cline/llms
+          ├── @severin/llms
           │   Provider handlers, gateway, model catalogs
           │
           └── @severin/shared
@@ -54,7 +54,7 @@ Capabilities include:
 - plugin/extension loading
 - team/sub-agent tools
 
-Depends on: `@severin/shared`, `@cline/llms`, `@cline/agents`.
+Depends on: `@severin/shared`, `@severin/llms`, `@cline/agents`.
 
 ### @cline/agents
 
@@ -73,9 +73,9 @@ Key exports include:
 
 Methods on `AgentRuntime` include `run`, `continue`, `abort`, `subscribe`, `restore`, and `snapshot`.
 
-Depends on: `@severin/shared`, `@cline/llms`.
+Depends on: `@severin/shared`, `@severin/llms`.
 
-### @cline/llms
+### @severin/llms
 
 Provider and model layer.
 
@@ -116,7 +116,7 @@ No higher-layer dependencies.
 npm install @cline/sdk
 ```
 
-`@cline/sdk` re-exports everything from `@cline/core`. Install `@cline/agents` or `@cline/llms` directly only if you need lower-level control.
+`@cline/sdk` re-exports everything from `@cline/core`. Install `@cline/agents` or `@severin/llms` directly only if you need lower-level control.
 
 ## Design Principles
 

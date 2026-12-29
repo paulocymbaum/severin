@@ -45,7 +45,7 @@
 			"@cline/core/telemetry": [
 				"../packages/core/src/services/telemetry/index.ts"
 			],
-			"@cline/llms": ["../packages/llms/src/index.ts"],
+			"@severin/llms": ["../packages/llms/src/index.ts"],
 			"@severin/shared": ["../packages/shared/src/index.ts"],
 			"@severin/shared/storage": ["../packages/shared/src/storage/index.ts"],
 			"@severin/shared/db": ["../packages/shared/src/db/index.ts"],

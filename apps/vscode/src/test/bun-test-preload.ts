@@ -17,7 +17,7 @@
 // host/builtin-like and `@cline/core` is a symlinked workspace package — both
 // resolve below the JS plugin resolver). `mock.module()` is what works: it
 // registers an in-memory override that takes precedence for the whole test
-// process. (Other workspace packages — @cline/llms, @severin/shared,
+// process. (Other workspace packages — @severin/llms, @severin/shared,
 // @severin/shared/storage — and the tsconfig `paths` aliases resolve on their own.)
 //
 // bun's ESM linker statically validates every named import against the names on
@@ -34,7 +34,7 @@
 // its export *names*, never its behavior (the mock shadows it everywhere tests look).
 import { beforeEach as bunBeforeEach, vi as bunVi, mock } from "bun:test"
 import * as realClineCore from "@cline/core"
-import * as LlmsModels from "@cline/llms"
+import * as LlmsModels from "@severin/llms"
 import * as clineCoreStub from "./cline-core-vitest-stub"
 import * as vscodeStub from "./vscode-vitest-stub"
 
@@ -47,7 +47,7 @@ Object.assign(clineCoreNamespace, clineCoreStub)
 bunBeforeEach(() => {
 	clineCoreStub.resetModelsFileState()
 	// The stub's syncStoredProviderRegistration mutates the real shared
-	// @cline/llms registry; reset it so registrations never leak across tests.
+	// @severin/llms registry; reset it so registrations never leak across tests.
 	LlmsModels.resetRegistry()
 })
 

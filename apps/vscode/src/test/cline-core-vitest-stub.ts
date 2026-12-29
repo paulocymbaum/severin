@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
-import { getGeneratedModelsForProvider, MODEL_COLLECTIONS_BY_PROVIDER_ID } from "@cline/llms"
+import { getGeneratedModelsForProvider, MODEL_COLLECTIONS_BY_PROVIDER_ID } from "@severin/llms"
 import type { CoreSpawnReason } from "@severin/shared"
 import { createFileReadExecutor } from "../../../../sdk/packages/core/src/extensions/tools/executors/file-read"
 
@@ -61,7 +61,7 @@ export { toClineCoreStartInput } from "../../../../sdk/packages/core/src/cline-c
 export { isPrivateModelCatalogProvider } from "../../../../sdk/packages/core/src/services/llms/provider-defaults"
 // Real implementation re-exported from the sdk source (same pattern as the
 // apply-patch executors below) so store writes are reflected in the live
-// @cline/llms registry exactly as in production. Tests that touch it must
+// @severin/llms registry exactly as in production. Tests that touch it must
 // reset the registry (LlmsModels.resetRegistry()) between tests.
 export {
 	StoredModelEntrySchema,

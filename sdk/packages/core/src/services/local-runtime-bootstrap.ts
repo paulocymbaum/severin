@@ -1,4 +1,4 @@
-import { resolveProviderRequestHeaders } from "@cline/llms";
+import { resolveProviderRequestHeaders } from "@severin/llms";
 import type {
 	AgentConfig,
 	AgentEvent,

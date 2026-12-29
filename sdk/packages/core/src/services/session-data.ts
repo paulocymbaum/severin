@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import type { AgentConfig, AgentEvent, AgentResult } from "@severin/shared";
 import { normalizeUserInput, stripModeNotices } from "@severin/shared";
 import { nanoid } from "nanoid";

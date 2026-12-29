@@ -7,7 +7,7 @@ import {
 } from "node:fs";
 import { readFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import type { BasicLogger } from "@severin/shared";
 import { ensureHookLogDir } from "@severin/shared/storage";
 import { nowIso, SessionArtifacts } from "../../services/session-artifacts";

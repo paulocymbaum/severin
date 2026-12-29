@@ -255,7 +255,7 @@ Module.prototype.require = function (id) {
 		}
 	}
 
-	if (id === "@cline/llms") {
+	if (id === "@severin/llms") {
 		return {
 			getAllProviders: async () => [],
 			getGeneratedModelsForProvider: () => ({}),

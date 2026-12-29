@@ -1,4 +1,4 @@
-import type { ModelInfo, ToolResultContent } from "@cline/llms";
+import type { ModelInfo, ToolResultContent } from "@severin/llms";
 import {
 	CHARS_PER_TOKEN,
 	estimateTokens,

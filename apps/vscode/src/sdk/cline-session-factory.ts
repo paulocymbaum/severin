@@ -18,14 +18,14 @@ import {
 	resolveProviderApiKeyFromSettings,
 	type StartSessionResult,
 } from "@cline/core"
-import type { ProviderApiLine, ModelInfo as SdkModelInfo } from "@cline/llms"
+import type { ProviderApiLine, ModelInfo as SdkModelInfo } from "@severin/llms"
 import {
 	getGeneratedModelsForProvider,
 	getModelsForProvider,
 	isProviderApiLine,
 	MODEL_COLLECTIONS_BY_PROVIDER_ID,
 	OLLAMA_DEFAULT_CONTEXT_WINDOW,
-} from "@cline/llms"
+} from "@severin/llms"
 import { buildClineSystemPrompt, isClineProvider } from "@severin/shared"
 import type { ApiConfiguration } from "@shared/api"
 import { ClineClient } from "@shared/cline"
@@ -1054,7 +1054,7 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 	let knownModels: Awaited<ReturnType<typeof getModelsForProvider>> | undefined
 	try {
 		// Constructing the settings manager loads providers.json and models.json into
-		// the @cline/llms registry. Reading models from that registry ensures custom
+		// the @severin/llms registry. Reading models from that registry ensures custom
 		// model overrides are included in the inference provider config, not just in
 		// the webview/display path.
 		getProviderSettingsManager(resolveDataDir())

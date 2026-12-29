@@ -3,7 +3,7 @@ import {
 	GENERATED_CLINE_RECOMMENDED_MODELS,
 	getGeneratedProviderModels,
 	VERCEL_OPENROUTER_MODEL_ID_ALIAS_RULES,
-} from "@cline/llms";
+} from "@severin/llms";
 import {
 	getClineEnvironmentConfig,
 	type ProviderModel,

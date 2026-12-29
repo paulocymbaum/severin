@@ -30,7 +30,7 @@ import {
 import {
 	getGeneratedModelsForRuntimeProvider,
 	type MessageWithMetadata,
-} from "@cline/llms";
+} from "@severin/llms";
 import {
 	buildClineSystemPrompt,
 	type ConsecutiveMistakeLimitContext,

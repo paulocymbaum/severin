@@ -1,5 +1,5 @@
 {
-	"name": "@cline/llms",
+	"name": "@severin/llms",
 	"version": "0.0.92",
 	"description": "Config-driven SDK for selecting, extending, and instantiating LLM providers and models",
 	"repository": {

@@ -1,4 +1,4 @@
-import type { MessageWithMetadata } from "@cline/llms";
+import type { MessageWithMetadata } from "@severin/llms";
 import type {
 	AgentConfig,
 	AutomationEventEnvelope,

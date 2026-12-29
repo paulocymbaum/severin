@@ -4,7 +4,7 @@ import {
 	type SessionRecord,
 	SessionSource,
 } from "@cline/core";
-import type { MessageWithMetadata } from "@cline/llms";
+import type { MessageWithMetadata } from "@severin/llms";
 import type { WebviewConfig, WebviewReasonLevel } from "../webview-protocol";
 import { rejectPendingApprovalsForSession } from "./approvals";
 import { providerSettingsManager, workspaceRoot } from "./deps";

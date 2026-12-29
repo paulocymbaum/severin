@@ -1,5 +1,5 @@
 import { listLocalProviders, type ModelCatalogConfig, resolveProviderConfig } from "@cline/core"
-import { type ProviderConfig, resolveProviderUsageCostDisplay } from "@cline/llms"
+import { type ProviderConfig, resolveProviderUsageCostDisplay } from "@severin/llms"
 import { type ProviderListItem } from "@severin/shared"
 import { getProviderSettingsManager } from "../provider-migration"
 import type {

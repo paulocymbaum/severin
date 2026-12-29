@@ -100,7 +100,7 @@ vi.mock("@cline/core", () => ({
 	writeModelsFileSync: vi.fn((_filePath: string, state: ReturnType<typeof mocks.getModelsFile>) => mocks.setModelsFile(state)),
 }))
 
-vi.mock("@cline/llms", () => ({
+vi.mock("@severin/llms", () => ({
 	getGeneratedModelsForProvider: vi.fn((providerId: string) => mocks.getGeneratedModels(providerId)),
 	MODEL_COLLECTIONS_BY_PROVIDER_ID: {},
 }))

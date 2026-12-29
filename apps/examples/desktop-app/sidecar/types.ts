@@ -9,7 +9,7 @@ import type {
 	RemoteEnvironmentService,
 	ToolApprovalResult,
 } from "@cline/core";
-import type { MessageWithMetadata } from "@cline/llms";
+import type { MessageWithMetadata } from "@severin/llms";
 import type { UserContext } from "@severin/shared";
 
 export const LOCAL_ENVIRONMENT_ID = "local";

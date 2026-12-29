@@ -6,7 +6,7 @@ import {
 	normalizeProviderId,
 	resolveGatewayProviderRegistrationSync,
 	toGatewayModelCapabilities,
-} from "@cline/llms";
+} from "@severin/llms";
 import type {
 	AgentConfig,
 	AgentModel,

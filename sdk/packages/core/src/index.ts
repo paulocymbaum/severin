@@ -4,7 +4,7 @@
  * Core contracts, shared state utilities, and Node runtime services.
  */
 
-export * as Llms from "@cline/llms";
+export * as Llms from "@severin/llms";
 export {
 	buildClineClientHeaders,
 	ClineFreeModelLimitError,
@@ -25,7 +25,7 @@ export {
 	isClineOrgIndividualInferenceSubscriptionMessage,
 	isClinePassLimitError,
 	isClinePassLimitMessage,
-} from "@cline/llms";
+} from "@severin/llms";
 // Shared contracts and path helpers re-exported for app consumers.
 export type {
 	AddProviderActionRequest,
