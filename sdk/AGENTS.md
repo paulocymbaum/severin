@@ -20,14 +20,14 @@ Run SDK commands from `sdk/`, not from the legacy repository root. Do not run di
 
 - `@severin/shared`: shared contracts, schemas, path helpers, hook engine, extension registry, low-level utilities
 - `@severin/llms`: provider settings/config, model catalogs, provider manifests, gateway contracts, handler creation
-- `@cline/agents`: stateless agent loop, tool orchestration, hook/extension runtime, event streaming
+- `@severin/agents`: stateless agent loop, tool orchestration, hook/extension runtime, event streaming
 - `@cline/core`: stateful orchestration, session lifecycle, storage, config watching, plugin loading, default tools, telemetry. Exposes `@cline/core/hub` for discovery, the detached daemon entry, WebSocket clients, and session/UI client adapters, plus `@cline/core/hub/daemon-entry` for launching the shared daemon
 
 ### Dependency Direction
 
 ```mermaid
 flowchart TD
-  shared["@severin/shared"] --> llms["@severin/llms"] & agents["@cline/agents"] & core["@cline/core"]
+  shared["@severin/shared"] --> llms["@severin/llms"] & agents["@severin/agents"] & core["@cline/core"]
   llms --> agents & core
   agents --> core
   core --> apps["CLI / VS Code / Desktop App"]
@@ -44,7 +44,7 @@ Rules:
 Route changes to the package that owns the concern:
 
 - model/provider schemas or handler behavior: `@severin/llms`
-- stateless loop, tool orchestration, streaming, hook/extension runtime: `@cline/agents`
+- stateless loop, tool orchestration, streaming, hook/extension runtime: `@severin/agents`
 - session lifecycle, storage, config watching, default tools, plugin loading, telemetry, hub runtime services, hub discovery, hub daemon spawn, and session-oriented client helpers (`HubSessionClient`, `HubUIClient`, `connectToHub`): `@cline/core` (hub pieces live under `src/hub/`)
 - remote-config schemas, managed instruction materialization, blob upload metadata, and OpenTelemetry config normalization: `@severin/shared/src/remote-config`
 - host-specific UX or shell behavior: app package
@@ -77,7 +77,7 @@ For focused verification, prefer workspace package scripts from the SDK root:
 ```sh
 bun -F @severin/shared test
 bun -F @severin/llms test
-bun -F @cline/agents test
+bun -F @severin/agents test
 bun -F @cline/core test:unit
 bun -F @cline/cli test:unit
 ```

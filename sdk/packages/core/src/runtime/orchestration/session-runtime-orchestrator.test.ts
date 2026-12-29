@@ -18,7 +18,7 @@ import {
 	type AgentRuntime,
 	type AgentRuntimeConfig,
 	createAgentRuntime,
-} from "@cline/agents";
+} from "@severin/agents";
 import {
 	type AgentConfig,
 	type AgentEvent,

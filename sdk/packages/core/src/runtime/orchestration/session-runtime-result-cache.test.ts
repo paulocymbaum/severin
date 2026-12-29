@@ -1,4 +1,4 @@
-import { createAgentRuntime } from "@cline/agents";
+import { createAgentRuntime } from "@severin/agents";
 import type {
 	AgentConfig,
 	AgentMessage,

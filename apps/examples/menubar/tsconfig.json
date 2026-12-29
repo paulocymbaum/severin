@@ -6,8 +6,8 @@
 		"moduleResolution": "Bundler",
 		"target": "ESNext",
 		"paths": {
-			"@cline/agents": ["../../../sdk/packages/agents/src/index.ts"],
-			"@cline/agents/*": [
+			"@severin/agents": ["../../../sdk/packages/agents/src/index.ts"],
+			"@severin/agents/*": [
 				"../../../sdk/packages/agents/src/*",
 				"../../../sdk/packages/agents/src/*/index.ts"
 			],

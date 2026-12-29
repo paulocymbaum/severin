@@ -1,6 +1,6 @@
-# [experimental] @cline/agents
+# [experimental] @severin/agents
 
-`@cline/agents` is the runtime-agnostic agent loop package in the Cline SDK.
+`@severin/agents` is the runtime-agnostic agent loop package in the Cline SDK.
 It gives you the core primitives for building tool-using LLM agents without
 bringing in session storage, hub transport, or host-specific default tools.
 
@@ -17,7 +17,7 @@ bringing in session storage, hub transport, or host-specific default tools.
 
 ## What This Package Does Not Include
 
-`@cline/agents` does not ship a full application runtime by itself.
+`@severin/agents` does not ship a full application runtime by itself.
 
 - Default host tools like filesystem access, shell execution, or web fetching live in `@cline/core`
 - Session persistence and stateful orchestration live in `@cline/core`
@@ -30,13 +30,13 @@ environments where you want to supply your own tools and runtime policy.
 ## Installation
 
 ```bash
-npm install @cline/agents @severin/shared @severin/llms
+npm install @severin/agents @severin/shared @severin/llms
 ```
 
 ## Quick Start
 
 ```ts
-import { Agent } from "@cline/agents";
+import { Agent } from "@severin/agents";
 import type { AgentTool } from "@severin/shared";
 
 const getWeather: AgentTool<{ city: string }, { forecast: string }> = {
@@ -291,7 +291,7 @@ mailboxes, task management, and outcome convergence.
 
 ## Entry Point
 
-- `@cline/agents` — the single package entrypoint. The `package.json`
+- `@severin/agents` — the single package entrypoint. The `package.json`
   `exports` map automatically serves a browser-safe bundle when bundlers
   resolve the `browser` condition.
 

@@ -12,7 +12,7 @@ const WORKSPACE_ROOT = resolve(MODULE_DIR, "..", "..", "..", "..", "..");
 const WORKSPACE_ALIASES = collectWorkspaceAliases(WORKSPACE_ROOT);
 const HOST_PROVIDED_SDK_SPECIFIERS = [
 	"@cline/sdk",
-	"@cline/agents",
+	"@severin/agents",
 	"@cline/core",
 	"@cline/core/hub",
 	"@cline/core/hub/daemon-entry",
@@ -46,7 +46,7 @@ function collectWorkspaceAliases(root: string): Record<string, string> {
 	const aliases: Record<string, string> = {};
 	const candidates: Record<string, string> = {
 		"@cline/sdk": resolve(root, "packages/sdk/src/index.ts"),
-		"@cline/agents": resolve(root, "packages/agents/src/index.ts"),
+		"@severin/agents": resolve(root, "packages/agents/src/index.ts"),
 		"@cline/core": resolve(root, "packages/core/src/index.ts"),
 		"@severin/llms": resolve(root, "packages/llms/src/index.ts"),
 		"@severin/shared": resolve(root, "packages/shared/src/index.ts"),

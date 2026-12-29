@@ -248,7 +248,7 @@ The SDK is a layered stack. Use as much or as little as you need:
 |---------|-------------|
 | `@cline/sdk` | Everything you need -- install this one |
 | `@cline/core` | Sessions, persistence, built-in tools, config discovery, RPC |
-| `@cline/agents` | Stateless agent loop with tool execution and streaming |
+| `@severin/agents` | Stateless agent loop with tool execution and streaming |
 | `@severin/llms` | LLM provider gateway (Anthropic, OpenAI, Google, Bedrock, Mistral, and more) |
 | `@severin/shared` | Types, tool creation helpers, hook engine |
 
