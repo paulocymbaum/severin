@@ -4,7 +4,7 @@ import {
 	type GeneratedMedia,
 	USER_REJECTED_TOOL_REASON,
 } from "@severin/shared/browser";
-import { GeneratedMediaContent } from "@cline/ui";
+import { GeneratedMediaContent } from "@severin/ui";
 import {
 	CheckIcon,
 	GitBranchIcon,

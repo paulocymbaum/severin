@@ -4,7 +4,7 @@ import {
 	AgentSessionOverview,
 	AgentSessionRow,
 	AgentSessionRowEditor,
-} from "@cline/ui";
+} from "@severin/ui";
 
 import {
 	ArrowLeft,

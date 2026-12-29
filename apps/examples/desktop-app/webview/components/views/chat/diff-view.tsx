@@ -1,7 +1,7 @@
 "use client";
 
-import { AgentChangedFile, AgentChangesPanel } from "@cline/ui";
-import { ToolFileDiff } from "@cline/ui/components/agent-chat/tool-diff";
+import { AgentChangedFile, AgentChangesPanel } from "@severin/ui";
+import { ToolFileDiff } from "@severin/ui/components/agent-chat/tool-diff";
 import { AppWindow, ExternalLink } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {

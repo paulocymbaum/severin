@@ -101,7 +101,7 @@
 - Traces no longer lose Langfuse user and session attribution. A dedicated span processor preserves those attributes through the OTLP pipeline
 - Login-shell PATH probing gets a larger budget, from 2 seconds to 5 seconds per shell. nvm-style profiles regularly need more than 2 seconds on older machines, and a failed probe cascades into missing runtimes for everything the host spawns afterwards
 - The hub client and run handlers now keep cloud-run state coherent across delayed snapshots and teardown: a settled run is not reopened by late-arriving running metadata regardless of publication order, while genuine queued submissions still restore live running state after prompt deduplication
-- `agent-ask-question` in `@cline/ui` submits a single-choice question as soon as an option is picked, instead of requiring a separate Submit step, and gains a free-text input for answers the model did not offer. Multiple-choice questions keep the explicit Submit flow
+- `agent-ask-question` in `@severin/ui` submits a single-choice question as soon as an option is picked, instead of requiring a separate Submit step, and gains a free-text input for answers the model did not offer. Multiple-choice questions keep the explicit Submit flow
 - CoreWeave replaces the Weights & Biases branding, description, and docs link on the `wandb` provider. The persisted provider ID and stored credentials are unchanged, so existing configurations keep working
 - Refreshed the model catalog, from 203 to 209 providers and 6,079 to 6,188 models. Kimi For Coding splits into separate kimi.com and kimi.ai providers, replacing the single `kimi-for-coding` entry; `standardcompute` is gone; and AI21 Labs, ainetcafe, Inco, OCI Generative AI, Tempr, and Vispark are new. The resolved default model also changes for 29 providers that do not pin one in `builtins.ts` — eight land on DeepSeek V4.1 Flash (Alibaba CN and its token plan, Nebius, Neuralwatt, SCNet, Synthetic, TensorX, Vancine) and six on GLM 5.3 Flash or FlashX (iteracompute, Privatemode AI, SiliconFlow, Volcengine, ZenMux, Zhipu AI), while GitHub Copilot moves from GPT-6 Astra to Grok 4.7 and StepFun to Step 5 Preview. If you use one of those providers without pinning a model, expect a different default
 
@@ -139,7 +139,7 @@
 - The OpenAI Codex (ChatGPT subscription) model list no longer gets overwritten with the full OpenAI API catalog by hosts that query provider models, which also lost the Codex context caps. The Codex backend's 400K/272K/128K budget is now clamped onto every Codex model rather than just one, so newer models no longer inherit the API catalog's 1M limits and produce over-long requests and wrong context math. Retired ChatGPT-account models were dropped from eligibility and the default moved to `gpt-5.6-terra`
 - Live model catalogs now refresh for every shared-catalog provider, not just Cline and Cline Pass — other providers' lists were whatever was bundled at build time, so newly published models never appeared without a package update. The catalog fetch and the model-source fetch are both bounded by timeouts, so a hung models endpoint can no longer stall the provider list indefinitely
 - Providers are now reported as configured based on the provider their credentials are stored under. Cline Pass signs in as Cline and never writes its own entry, so a new Cline Pass user saw only one configured provider despite one sign-in configuring both. The "(free)" suffix now also applies to free-tier models whose ids come from upstream rather than Cline's own namespace
-- `@cline/ui` gains a shared `Switch` built on a native checkbox, and `SearchCombobox` keeps section headers visible while searching and can refresh its options each time it opens. Migrators should note the `Switch` has no `data-state`/`asChild` hooks and tests must read the native `checked` property rather than `aria-checked`
+- `@severin/ui` gains a shared `Switch` built on a native checkbox, and `SearchCombobox` keeps section headers visible while searching and can refresh its options each time it opens. Migrators should note the `Switch` has no `data-state`/`asChild` hooks and tests must read the native `checked` property rather than `aria-checked`
 - Cline Pass now defaults to a subscribed-tier model. Its provider list mixes subscribed (`cline-pass/*`) and free models, and the default was simply the first entry in a release-date-ordered list, so it drifted onto whichever free model had shipped most recently — a subscriber who never picked a model was put on the free tier rather than the one they pay for. The default is now restricted to `cline-pass/*` ids
 - Refreshed the model catalog. Adds four providers (Infer by Flow7, Melious, NaN, and Wallaby) and takes the bundled catalog from 5,788 to 6,079 models. This is a wide refresh: the resolved default model changes for 44 providers, most of them landing on DeepSeek V4.1 Flash — among them Hugging Face, Fireworks, Requesty, Nebius, Cortecs, CrossModel, DigitalOcean, Eden AI, and OpenCode Go. Gemini and Vertex now resolve to Gemini 3.8 Flash, GitHub Copilot and Vivgrid to GPT-6 Astra, and NVIDIA to GLM 5.3 Flash. If you use any provider without pinning a model, expect a different default
 
@@ -340,7 +340,7 @@
 - Headless scheduled routines default to auto-approve and no longer ask questions no one can answer
 - Telemetry: task lifecycle events, auth event metadata and request IDs, and correct host identity (`host_plugin_version`, platform) on SDK-pipeline events
 - Removed the never-invoked `onRetryAttempt` callback from `ApiHandlerOptions` and provider config
-- `@cline/ui`: host-safe theme contract and Markdown exports
+- `@severin/ui`: host-safe theme contract and Markdown exports
 - Updated the bundled model catalog
 
 ## 0.0.65
@@ -351,7 +351,7 @@
 - Team runs: the spawn tool is no longer exposed to teammate agents
 - Team runs: errored teammate runs now report as failed instead of completed
 - Improved shell-command parsing to fix a Windows shell mismatch
-- New `@cline/ui` agent chat components with Storybook and npm packaging
+- New `@severin/ui` agent chat components with Storybook and npm packaging
 - Updated the bundled model catalog
 
 ## 0.0.64
@@ -379,7 +379,7 @@
 - VS Code terminal reliability improvements (OSC 633 parsing, exit codes, timeout handling)
 - Provider-specific request headers are now centralized in the LLM layer
 - Telemetry now attaches organization context when identifying with cached credentials
-- Added a shared `@cline/ui` theme package
+- Added a shared `@severin/ui` theme package
 
 ## 0.0.60
 

@@ -1,4 +1,4 @@
-import { Switch } from "@cline/ui";
+import { Switch } from "@severin/ui";
 import { Download, Minus, Plus, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

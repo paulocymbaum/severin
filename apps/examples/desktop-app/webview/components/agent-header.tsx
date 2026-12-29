@@ -1,6 +1,6 @@
 "use client";
 
-import { AgentConversationHeader, SessionStatus } from "@cline/ui";
+import { AgentConversationHeader, SessionStatus } from "@severin/ui";
 import {
 	AlertCircle,
 	Bot,

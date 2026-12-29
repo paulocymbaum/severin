@@ -18,7 +18,7 @@ import {
 	AgentComposerTextarea,
 	AgentPromptQueue,
 	SearchCombobox,
-} from "@cline/ui";
+} from "@severin/ui";
 import {
 	ArrowUp,
 	Brain,

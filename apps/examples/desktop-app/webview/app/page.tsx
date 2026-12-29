@@ -4,7 +4,7 @@ import {
 	CLINE_DEFAULT_MODEL_ID,
 	type ProviderAuthInfo,
 } from "@severin/shared/browser";
-import { AttachmentDropZone } from "@cline/ui";
+import { AttachmentDropZone } from "@severin/ui";
 import { Loader2, LoaderCircle } from "lucide-react";
 import dynamic from "next/dynamic";
 import {

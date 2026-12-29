@@ -1,6 +1,6 @@
 "use client";
 
-import type { SearchComboboxOption, SearchComboboxSection } from "@cline/ui";
+import type { SearchComboboxOption, SearchComboboxSection } from "@severin/ui";
 import type {
 	ProviderModel,
 	ProviderModelFeaturedTier,
