@@ -5,6 +5,74 @@
   "packs": [
     "pii-br"
   ],
+  "layers": [
+    { "id": "shared", "nome": "Shared contracts", "stack": "typescript", "globs": ["sdk/packages/shared/src/**"] },
+    { "id": "llms", "nome": "LLM providers", "stack": "typescript", "globs": ["sdk/packages/llms/src/**"] },
+    { "id": "agents", "nome": "Agent loop", "stack": "typescript", "globs": ["sdk/packages/agents/src/**"] },
+    { "id": "core", "nome": "Core runtime + hub", "stack": "typescript", "globs": ["sdk/packages/core/src/**"] },
+    { "id": "ui", "nome": "Shared UI components", "stack": "typescript", "globs": ["sdk/packages/ui/**"] },
+    { "id": "apps", "nome": "Host apps", "stack": "typescript", "globs": ["apps/cli/**", "apps/vscode/src/**", "apps/cline-hub/**", "apps/examples/**"] }
+  ],
+  "generatedGlobs": [
+    "**/*.g.dart", "**/*.freezed.dart", "**/*.mocks.dart", "**/*.gr.dart", "**/Migrations/**",
+    "**/node_modules/**", "**/dist/**", "**/build/**", "**/*.lock", "**/package-lock.json",
+    "**/pnpm-lock.yaml", "**/pubspec.lock", "**/*.min.js", "quality/.state/**", "quality/reports/**",
+    "**/.cursor/skills/**", "**/.claude/skills/**",
+    "sdk/packages/llms/src/providers/providers.generated.ts",
+    "sdk/packages/llms/src/catalog/catalog.generated.ts",
+    "apps/vscode/src/generated/**",
+    "apps/vscode/src/shared/storage/__tests__/*.ts"
+  ],
+  "featureMatchers": [
+    { "id": "ocrPackage", "re": "^sdk/packages/([^/]+)/", "group": 1 }
+  ],
+  "runnerTs": {
+    "workspaces": [
+      {
+        "root": "sdk/packages",
+        "label": "SDK",
+        "build": { "tool": "bun", "args": ["run", "build:sdk"], "cwd": "." },
+        "vitestHint": "bun -F @cline/<pkg> test"
+      }
+    ]
+  },
+  "boundaries": [
+    {
+      "rule": "rule.layerShared",
+      "dart": false,
+      "applies": "^sdk/packages/shared/src/",
+      "bad": ["^@cline/(llms|agents|core|ui)(/|$)"],
+      "internalBad": ["(^|/)packages/(llms|agents|core|ui)/"]
+    },
+    {
+      "rule": "rule.layerLlms",
+      "dart": false,
+      "applies": "^sdk/packages/llms/src/",
+      "bad": ["^@cline/(agents|core|ui)(/|$)"],
+      "internalBad": ["(^|/)packages/(agents|core|ui)/"]
+    },
+    {
+      "rule": "rule.layerAgents",
+      "dart": false,
+      "applies": "^sdk/packages/agents/src/",
+      "bad": ["^@cline/(core|ui)(/|$)"],
+      "internalBad": ["(^|/)packages/(core|ui)/"]
+    },
+    {
+      "rule": "rule.layerCore",
+      "dart": false,
+      "applies": "^sdk/packages/core/src/",
+      "bad": ["^@cline/ui(/|$)"],
+      "internalBad": ["(^|/)packages/ui/"]
+    },
+    {
+      "rule": "rule.layerUi",
+      "dart": false,
+      "applies": "^sdk/packages/ui/",
+      "bad": ["^@cline/(llms|agents|core)(/|$)"],
+      "internalBad": ["(^|/)packages/(llms|agents|core)/"]
+    }
+  ],
   "gitflow": {
     "permanent": ["main"],
     "parentOf": { "feat": "main", "fix": "main", "chore": "main", "hotfix": "main" },

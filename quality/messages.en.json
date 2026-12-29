@@ -54,6 +54,11 @@
   "rule.sharedFeatures": "shared/core cannot import features",
   "rule.routerThin": "the OCR router must stay lean (ARCHITECTURE.md: no ocr/scraper/structurer/heavy SDKs)",
   "rule.adminFirestore": "admin-web does not read Firestore directly (admin-web/README.md)",
+  "rule.layerShared": "sdk shared cannot import llms, agents, core or ui (direction: shared <- llms <- agents <- core <- apps)",
+  "rule.layerLlms": "sdk llms cannot import agents, core or ui (direction: llms -> shared only)",
+  "rule.layerAgents": "sdk agents cannot import core or ui (direction: agents -> shared, llms only)",
+  "rule.layerCore": "sdk core cannot import ui (direction: core -> shared, llms, agents only)",
+  "rule.layerUi": "sdk ui cannot import llms, agents or core (direction: ui -> shared only)",
 
   "suppress.pass": "no new lint/coverage suppression.",
   "suppress.warn": "{value} new suppression(s) ({kinds}). Justify in the report or remove.",
