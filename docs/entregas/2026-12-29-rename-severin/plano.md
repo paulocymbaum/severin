@@ -1,6 +1,6 @@
 # Epic: rename `@cline/*` → `@severin/*` — plano de execução
 
-Status: **PRONTO — aguarda aprovação do dono** (nada executado) · Atualizado: 2026-12-29 · Origem: onboarding §7 · Medição: censos rg de 2026-12-29 (excl. `*.generated.ts`, locks, `quality/reports`, `graphify-out`)
+Status: **CONCLUÍDO** (dono aprovou execução completa em 2026-12-29; etapas 1–8 mergeadas em main e publicadas) · Atualizado: 2026-12-29 · Origem: onboarding §7 · Medição: censos rg de 2026-12-29 (excl. `*.generated.ts`, locks, `quality/reports`, `graphify-out`)
 
 ## Escopo
 
@@ -59,4 +59,4 @@ Nomes já trocados upstream: `apps/vscode` → `severin`. Restam: `@cline/packag
 
 ## Aprovação
 
-O dono aprova: (a) este plano; (b) início da etapa 1; (c) a cada merge, o resultado. Edição dos workflows de CI continua bloqueada até decisão própria.
+Aprovado pelo dono (2026-12-29, execução completa). Etapas 1–8 executadas com gates verdes entre merges. **Decisão de comportamento registrada**: prefixo de SDK fornecido pelo host (`plugin-install.ts`) e filtros de bundling (`bun.mts` de cli/llms, `plugin-module-import.ts`) agora apontam para `@severin/` (antes `@cline/`) — plugins do escopo `@cline/` passam a ser tratados como dependência externa comum. Histórico preservado sem rename: `quality/onboarding/`, este plano, `docs/harness/`, `.github/workflows/` (8, intocados por política), locks gerados.
