@@ -119,6 +119,7 @@
   "sintaxe.fail": "syntax error ({erro}) — Node cannot load this file; fix it before proceeding.",
   "sintaxe.unmeasured": "`node --check` did not finish in {seconds}s — syntax NOT verified; run the tier again.",
   "duplicacao.pass": "{funcoes} functions/methods and {tipos} types analyzed — no structural duplication in the batch.",
+  "duplicacao.legadoCarregado": "{contagem} failing finding(s) already existed in HEAD (legacy, carried by the ratchet) — fix them outside mechanical sweeps.",
   "duplicacao.cloneCorpo": "identical copy of function {funcao} from {origem} (line {origemLinha}) — extract it into a common module; literal copies drift over time.",
   "duplicacao.cloneTipo": "identical copy of type {tipo} from {origem} (line {origemLinha}) — keep a single source or make the difference explicit.",
   "duplicacao.nomeRepetido": "{funcao} defined in {contagem} files ({arquivos}) — same-named surface spread around; unify or rename by the real domain.",

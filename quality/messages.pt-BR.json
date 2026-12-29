@@ -119,6 +119,7 @@
   "sintaxe.fail": "erro de sintaxe ({erro}) — o Node não carrega este arquivo; corrija antes de seguir.",
   "sintaxe.unmeasured": "`node --check` não terminou em {seconds}s — sintaxe NÃO verificada; rode o nível de novo.",
   "duplicacao.pass": "{funcoes} funções/métodos e {tipos} tipos analisados — sem duplicação estrutural no lote.",
+  "duplicacao.legadoCarregado": "{contagem} achado(s) que reprovariam já existiam no HEAD (legado, carregado pelo ratchet) — conserte fora de varreduras mecânicas.",
   "duplicacao.cloneCorpo": "cópia idêntica da função {funcao} de {origem} (linha {origemLinha}) — extraia para um módulo comum; cópia literal diverge com o tempo.",
   "duplicacao.cloneTipo": "cópia idêntica do tipo {tipo} de {origem} (linha {origemLinha}) — mantenha uma única fonte ou faça a diferença explícita.",
   "duplicacao.nomeRepetido": "{funcao} definido em {contagem} arquivos ({arquivos}) — superfície com o mesmo nome espalhada; unifique ou renomeie pelo domínio real.",
