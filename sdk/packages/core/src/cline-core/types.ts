@@ -257,7 +257,7 @@ export interface ClineCoreOptions {
 	 * to-local auto mode). For hub and remote runtimes the HTTP call happens
 	 * inside the process that owns the gateway, so configure `fetch` there:
 	 *   - `startHubServer({ fetch })` / `ensureHubServer({ fetch })` from
-	 *     `@cline/hub`
+	 *     `@severin/hub`
 	 *   - `createLocalHubScheduleRuntimeHandlers({ fetch })` from
 	 *     `@severin/core/hub` for the scheduler
 	 */
