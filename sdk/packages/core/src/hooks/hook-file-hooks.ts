@@ -11,9 +11,9 @@ import type {
 	HookControl,
 	HookSessionContext,
 	WorkspaceInfo,
-} from "@cline/shared";
-import { augmentNodeCommandForDebug } from "@cline/shared";
-import { ensureHookLogDir } from "@cline/shared/storage";
+} from "@severin/shared";
+import { augmentNodeCommandForDebug } from "@severin/shared";
+import { ensureHookLogDir } from "@severin/shared/storage";
 import { createAgentHooksExtension } from "./hook-extension";
 import { listHookConfigFiles } from "./hook-file-config";
 import {

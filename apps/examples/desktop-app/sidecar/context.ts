@@ -19,7 +19,7 @@ import {
 	type AgentEvent,
 	HUB_CLIENT_TOOL_APPROVAL_CAPABILITY,
 	isGeneratedMedia,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	discardAllTrackedAttachments,
 	flushConsumedAttachments,

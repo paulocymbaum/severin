@@ -1,4 +1,4 @@
-import type { Message } from "@cline/shared";
+import type { Message } from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import { deriveForkSessionTitle } from "./title";
 

@@ -11,10 +11,10 @@
  *   - `AgentRuntimeConfig` and its two variants (`AgentRuntimeConfigWithModel`,
  *     `AgentRuntimeConfigWithProvider`) — the discriminated config union.
  *   - `AgentRunInput` / `AgentEventListener` — convenience type aliases.
- *   - `createTool` — re-exported from `@cline/shared` for authoring tools.
+ *   - `createTool` — re-exported from `@severin/shared` for authoring tools.
  *
  * Shared types (`AgentMessage`, `AgentRunResult`, etc.) should be imported
- * directly from `@cline/shared`.
+ * directly from `@severin/shared`.
  */
 
 export type {
@@ -39,8 +39,8 @@ export type {
 	AgentUsage,
 	ToolApprovalResult,
 	ToolPolicy,
-} from "@cline/shared";
-export { createTool } from "@cline/shared";
+} from "@severin/shared";
+export { createTool } from "@severin/shared";
 export type {
 	AgentEventListener,
 	AgentRunInput,

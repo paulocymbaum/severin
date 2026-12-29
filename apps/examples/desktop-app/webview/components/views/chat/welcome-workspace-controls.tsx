@@ -1,6 +1,6 @@
 "use client";
 
-import { isChatWorkspacePath } from "@cline/shared/browser";
+import { isChatWorkspacePath } from "@severin/shared/browser";
 import { Switch } from "@cline/ui";
 import {
 	Check,

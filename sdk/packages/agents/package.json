@@ -9,7 +9,7 @@
 	"main": "dist/index.js",
 	"dependencies": {
 		"@cline/llms": "workspace:*",
-		"@cline/shared": "workspace:*",
+		"@severin/shared": "workspace:*",
 		"nanoid": "^5.1.7"
 	},
 	"exports": {

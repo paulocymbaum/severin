@@ -7,8 +7,8 @@ import {
 	type HubCompatibilityResult,
 	type HubProtocolMetadata,
 	isHubProtocolCompatible,
-} from "@cline/shared";
-import { resolveClineDataDir, resolveClineDir } from "@cline/shared/storage";
+} from "@severin/shared";
+import { resolveClineDataDir, resolveClineDir } from "@severin/shared/storage";
 import corePackage from "../../../package.json";
 
 declare const __CLINE_CORE_RUNTIME_BUILD_ID__: string | undefined;

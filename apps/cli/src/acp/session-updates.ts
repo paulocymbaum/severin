@@ -4,8 +4,8 @@ import type {
 	SessionUpdate,
 } from "@agentclientprotocol/sdk";
 import type { AgentEvent } from "@cline/core";
-import type { GeneratedMedia } from "@cline/shared";
-import { getErrorMessage } from "@cline/shared";
+import type { GeneratedMedia } from "@severin/shared";
+import { getErrorMessage } from "@severin/shared";
 import { buildToolTitle, mapToolKind } from "./tool-utils";
 
 /**

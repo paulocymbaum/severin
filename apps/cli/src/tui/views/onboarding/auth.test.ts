@@ -17,7 +17,7 @@ vi.mock("@cline/core", () => ({
 	ProviderSettingsManager: class {},
 }));
 
-vi.mock("@cline/shared", () => ({
+vi.mock("@severin/shared", () => ({
 	getClineEnvironmentConfig: () => ({ apiBaseUrl: "https://api.example" }),
 }));
 

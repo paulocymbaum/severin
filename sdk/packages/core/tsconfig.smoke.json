@@ -10,8 +10,8 @@
 			"@cline/agents": ["../agents/src/index.ts"],
 			"@cline/agents/*": ["../agents/src/*", "../agents/src/*/index.ts"],
 			"@cline/llms": ["../llms/src/index.ts"],
-			"@cline/shared": ["../shared/src/index.ts"],
-			"@cline/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]
+			"@severin/shared": ["../shared/src/index.ts"],
+			"@severin/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]
 		}
 	},
 	"include": ["scripts/**/*", "src/**/*"]

@@ -1,7 +1,7 @@
 import {
 	CLINE_CONNECTOR_CLI_LAUNCH_ENV,
 	readConnectorCliLaunchSpec,
-} from "@cline/shared";
+} from "@severin/shared";
 import { afterEach, describe, expect, it } from "vitest";
 import { __test__, configureConnectorCliLaunch } from "./connectors";
 

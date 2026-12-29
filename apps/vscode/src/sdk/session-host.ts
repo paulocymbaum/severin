@@ -20,7 +20,7 @@ import type {
 	StartSessionInput,
 	StartSessionResult,
 } from "@cline/core"
-import type { AgentResult } from "@cline/shared"
+import type { AgentResult } from "@severin/shared"
 
 export interface SdkSessionHost {
 	readonly runtimeAddress: string | undefined

@@ -3,7 +3,7 @@ import {
 	formatMessagesForAiSdk,
 	type Message,
 	type ToolResultContent,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import {
 	agentMessagesToMessages,

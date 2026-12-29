@@ -9,8 +9,8 @@ import type {
 	ITelemetryService,
 	JsonValue,
 	SessionParticipant,
-} from "@cline/shared";
-import { createSessionId } from "@cline/shared";
+} from "@severin/shared";
+import { createSessionId } from "@severin/shared";
 import type {
 	CommandExecutionRuntimeService,
 	PendingPromptsRuntimeService,

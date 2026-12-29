@@ -46,7 +46,7 @@ const hostSdkPackages = [
 	{ name: "@cline/core", directory: "core" },
 	{ name: "@cline/agents", directory: "agents" },
 	{ name: "@cline/llms", directory: "llms" },
-	{ name: "@cline/shared", directory: "shared" },
+	{ name: "@severin/shared", directory: "shared" },
 ] as const;
 
 interface PlatformPackageManifest {

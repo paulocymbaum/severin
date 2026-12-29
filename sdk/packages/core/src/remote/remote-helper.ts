@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
-import { claimHubDaemonProcess } from "@cline/shared";
-import { setHomeDirIfUnset } from "@cline/shared/storage";
+import { claimHubDaemonProcess } from "@severin/shared";
+import { setHomeDirIfUnset } from "@severin/shared/storage";
 import { requestHubShutdown } from "../hub/client";
 import { ensureDetachedHubServer } from "../hub/daemon";
 import { clearHubDiscoveryIfOwned, readHubDiscovery } from "../hub/discovery";

@@ -3,7 +3,7 @@ import {
 	type ToolApprovalRequest,
 	type ToolApprovalResult,
 	USER_REJECTED_TOOL_REASON,
-} from "@cline/shared";
+} from "@severin/shared";
 import { truncate } from "./helpers";
 import { c, getActiveCliSession, write } from "./output";
 

@@ -3,7 +3,7 @@ import {
 	CHARS_PER_TOKEN,
 	estimateTokens,
 	type MessageWithMetadata,
-} from "@cline/shared";
+} from "@severin/shared";
 
 export { CHARS_PER_TOKEN, estimateTokens };
 

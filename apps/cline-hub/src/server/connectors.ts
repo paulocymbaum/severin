@@ -9,7 +9,7 @@ import {
 	listConnectorCatalog,
 	setConnectorCliLaunchSpec,
 	withResolvedClineBuildEnv,
-} from "@cline/shared";
+} from "@severin/shared";
 import type {
 	WebviewConnectorChannel,
 	WebviewConnectorChannelsResponse,

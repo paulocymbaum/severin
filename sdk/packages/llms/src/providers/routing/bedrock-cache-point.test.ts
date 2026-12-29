@@ -2,7 +2,7 @@ import type {
 	GatewayProviderContext,
 	GatewayProviderManifest,
 	GatewayStreamRequest,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import {
 	applyBedrockCachePointToLastUserMessage,

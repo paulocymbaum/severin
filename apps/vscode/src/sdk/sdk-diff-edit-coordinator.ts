@@ -8,7 +8,7 @@ import {
 	type EditorExecutor,
 	PatchActionType,
 } from "@cline/core"
-import type { AgentToolContext } from "@cline/shared"
+import type { AgentToolContext } from "@severin/shared"
 import * as fs from "fs/promises"
 import * as path from "path"
 import { HostProvider } from "@/hosts/host-provider"

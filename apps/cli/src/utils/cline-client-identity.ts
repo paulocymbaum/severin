@@ -1,4 +1,4 @@
-import { setClineClientIdentity } from "@cline/shared";
+import { setClineClientIdentity } from "@severin/shared";
 import { getCliBuildInfo } from "./common";
 
 export function registerClineClientIdentity(name: string): void {

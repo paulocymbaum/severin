@@ -11,13 +11,13 @@ import type {
 	ProviderModel,
 	SaveProviderSettingsActionRequest,
 	VoiceInputSelection,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	isTranscriptionModel,
 	MODEL_TOOL_NAMES,
 	resolveProviderApiKeyOptional,
 	resolveProviderLocalCli,
-} from "@cline/shared";
+} from "@severin/shared";
 import { createOAuthClientCallbacks } from "../../auth/client";
 import {
 	getProviderAuthHandler,

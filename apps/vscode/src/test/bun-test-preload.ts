@@ -17,8 +17,8 @@
 // host/builtin-like and `@cline/core` is a symlinked workspace package — both
 // resolve below the JS plugin resolver). `mock.module()` is what works: it
 // registers an in-memory override that takes precedence for the whole test
-// process. (Other workspace packages — @cline/llms, @cline/shared,
-// @cline/shared/storage — and the tsconfig `paths` aliases resolve on their own.)
+// process. (Other workspace packages — @cline/llms, @severin/shared,
+// @severin/shared/storage — and the tsconfig `paths` aliases resolve on their own.)
 //
 // bun's ESM linker statically validates every named import against the names on
 // the mock namespace. The stub only implements the @cline/core exports these

@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { basename, join } from "node:path";
 import { resolveClineDataDir } from "@cline/core";
-import { isSupervisedConnectorProcess } from "@cline/shared";
+import { isSupervisedConnectorProcess } from "@severin/shared";
 import { Command, CommanderError } from "commander";
 import {
 	CONNECT_ALREADY_RUNNING_EXIT_CODE,

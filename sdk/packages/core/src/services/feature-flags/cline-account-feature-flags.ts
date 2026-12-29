@@ -1,4 +1,4 @@
-import type { FeatureFlag, FeatureFlagsContext } from "@cline/shared";
+import type { FeatureFlag, FeatureFlagsContext } from "@severin/shared";
 import { ProviderSettingsManager } from "../storage/provider-settings-manager";
 import { FeatureFlagsService } from "./FeatureFlagsService";
 

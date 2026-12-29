@@ -3,7 +3,7 @@ import {
 	HubTransportError,
 	type NodeHubClient,
 } from "@cline/core";
-import type { HubEventEnvelope } from "@cline/shared";
+import type { HubEventEnvelope } from "@severin/shared";
 import { describe, expect, it, vi } from "vitest";
 import {
 	CloudSessionApi,

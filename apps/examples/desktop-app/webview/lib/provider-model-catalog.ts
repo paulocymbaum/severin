@@ -5,7 +5,7 @@ import {
 	isChatCompatibleModel,
 	isTranscriptionModel,
 	type ProviderAuthInfo,
-} from "@cline/shared/browser";
+} from "@severin/shared/browser";
 import { desktopClient } from "@/lib/desktop-client";
 import { isProviderConnected } from "@/lib/provider-connection";
 import type {

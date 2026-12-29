@@ -13,12 +13,12 @@ import {
 import { cp, mkdir, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { toPosixSeparators } from "@cline/shared";
+import { toPosixSeparators } from "@severin/shared";
 import {
 	isPluginModulePath,
 	resolveClineDir,
 	resolvePluginModuleEntries,
-} from "@cline/shared/storage";
+} from "@severin/shared/storage";
 import {
 	type McpServerRegistration,
 	resolveDefaultMcpSettingsPath,

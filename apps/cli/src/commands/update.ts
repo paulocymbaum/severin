@@ -7,7 +7,7 @@ import {
 	resolveProductionHubOwnerContext,
 	resolveSharedHubOwnerContext,
 } from "@cline/core";
-import { resolveClineBuildEnv } from "@cline/shared";
+import { resolveClineBuildEnv } from "@severin/shared";
 import { version } from "../../package.json";
 import { c, writeErr, writeln } from "../utils/output";
 import {

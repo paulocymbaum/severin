@@ -2,7 +2,7 @@ import {
 	isChatCompatibleModel,
 	ModelInfoSchema,
 	type ModelModalities,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import {
 	builtinProviderSupportsModelOperation,

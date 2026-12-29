@@ -23,7 +23,7 @@ import {
 	type ModelCapability,
 	ModelCapabilitySchema,
 	modelSupportsToolCalling,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import {
 	BUILTIN_PROVIDER_COLLECTIONS_BY_ID,

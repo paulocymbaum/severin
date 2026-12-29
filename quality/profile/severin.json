@@ -42,35 +42,35 @@
       "rule": "rule.layerShared",
       "dart": false,
       "applies": "^sdk/packages/shared/src/",
-      "bad": ["^@cline/(llms|agents|core|ui)(/|$)"],
+      "bad": ["^@(cline|severin)/(llms|agents|core|ui)(/|$)"],
       "internalBad": ["(^|/)packages/(llms|agents|core|ui)/"]
     },
     {
       "rule": "rule.layerLlms",
       "dart": false,
       "applies": "^sdk/packages/llms/src/",
-      "bad": ["^@cline/(agents|core|ui)(/|$)"],
+      "bad": ["^@(cline|severin)/(agents|core|ui)(/|$)"],
       "internalBad": ["(^|/)packages/(agents|core|ui)/"]
     },
     {
       "rule": "rule.layerAgents",
       "dart": false,
       "applies": "^sdk/packages/agents/src/",
-      "bad": ["^@cline/(core|ui)(/|$)"],
+      "bad": ["^@(cline|severin)/(core|ui)(/|$)"],
       "internalBad": ["(^|/)packages/(core|ui)/"]
     },
     {
       "rule": "rule.layerCore",
       "dart": false,
       "applies": "^sdk/packages/core/src/",
-      "bad": ["^@cline/ui(/|$)"],
+      "bad": ["^@(cline|severin)/ui(/|$)"],
       "internalBad": ["(^|/)packages/ui/"]
     },
     {
       "rule": "rule.layerUi",
       "dart": false,
       "applies": "^sdk/packages/ui/",
-      "bad": ["^@cline/(llms|agents|core)(/|$)"],
+      "bad": ["^@(cline|severin)/(llms|agents|core)(/|$)"],
       "internalBad": ["(^|/)packages/(llms|agents|core)/"]
     }
   ],

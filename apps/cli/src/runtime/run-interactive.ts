@@ -7,7 +7,7 @@ import {
 	setToolAutoApproveGlobally,
 	type UserInstructionConfigService,
 } from "@cline/core";
-import { formatModeSwitchNotice } from "@cline/shared";
+import { formatModeSwitchNotice } from "@severin/shared";
 import type { CliMigrationNotice } from "../kanban-migration/notice";
 import { logCliError } from "../logging/errors";
 import { exportHistorySession } from "../session/history-export";

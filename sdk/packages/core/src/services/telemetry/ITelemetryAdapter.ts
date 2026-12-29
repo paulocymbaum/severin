@@ -7,7 +7,7 @@
  * backend without pulling in the full extension runtime.
  */
 
-import type { TelemetryProperties } from "@cline/shared";
+import type { TelemetryProperties } from "@severin/shared";
 
 export type {
 	TelemetryArray,
@@ -16,7 +16,7 @@ export type {
 	TelemetryPrimitive,
 	TelemetryProperties,
 	TelemetryValue,
-} from "@cline/shared";
+} from "@severin/shared";
 
 // ---------------------------------------------------------------------------
 // Adapter interface

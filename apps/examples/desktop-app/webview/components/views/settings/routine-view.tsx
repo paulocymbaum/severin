@@ -4,7 +4,7 @@ import {
 	CLINE_DEFAULT_MODEL_ID,
 	ONE_TIME_SCHEDULE_CRON_PATTERN,
 	ONE_TIME_SCHEDULE_RUN_AT_METADATA_KEY,
-} from "@cline/shared/browser";
+} from "@severin/shared/browser";
 import { Switch } from "@cline/ui";
 import {
 	CheckCircle2,

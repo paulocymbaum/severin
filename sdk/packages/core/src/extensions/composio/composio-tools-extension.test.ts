@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { AgentRuntime } from "@cline/agents";
-import type { AgentModel, AgentTool, ITelemetryService } from "@cline/shared";
+import type { AgentModel, AgentTool, ITelemetryService } from "@severin/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RuntimeEventAdapter } from "../../runtime/orchestration/runtime-event-adapter";
 import {

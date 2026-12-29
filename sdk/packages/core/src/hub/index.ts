@@ -1,4 +1,4 @@
-export type { ITelemetryService } from "@cline/shared";
+export type { ITelemetryService } from "@severin/shared";
 export { HubScheduleCommandService } from "../cron/service/schedule-command-service";
 export { HubScheduleService } from "../cron/service/schedule-service";
 export {

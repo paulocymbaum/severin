@@ -7,7 +7,7 @@ import {
 	ProviderSettingsManager,
 	setSdkLogger,
 } from "@cline/core";
-import type { UserContext } from "@cline/shared";
+import type { UserContext } from "@severin/shared";
 import {
 	DESKTOP_TELEMETRY_METADATA,
 	resolveDesktopTelemetryUser,

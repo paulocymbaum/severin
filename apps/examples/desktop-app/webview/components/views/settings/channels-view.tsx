@@ -5,7 +5,7 @@ import {
 	type ConnectorChannel,
 	type ConnectorChannelsResponse,
 	shouldIncludeConnectorField,
-} from "@cline/shared/browser";
+} from "@severin/shared/browser";
 import { Switch } from "@cline/ui";
 import { Circle, Eye, EyeOff, RefreshCw, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";

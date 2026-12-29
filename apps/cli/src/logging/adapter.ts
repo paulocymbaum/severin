@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { dirname } from "node:path";
 import type { BasicLogger, RuntimeLoggerConfig } from "@cline/core";
-import { registerDisposable } from "@cline/shared";
+import { registerDisposable } from "@severin/shared";
 import pino, {
 	type DestinationStream,
 	type LevelWithSilent,

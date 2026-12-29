@@ -7,8 +7,8 @@ import {
 	type ConfigurableModelToolName,
 	type ITelemetryService,
 	type ModelToolSettings,
-} from "@cline/shared";
-import { resolveGlobalSettingsPath } from "@cline/shared/storage";
+} from "@severin/shared";
+import { resolveGlobalSettingsPath } from "@severin/shared/storage";
 import { z } from "zod";
 import { captureTelemetryOptOut } from "./telemetry/core-events";
 

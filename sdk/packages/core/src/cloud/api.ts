@@ -3,7 +3,7 @@ import {
 	type AgentMode,
 	decodeJwtPayload,
 	type MessageWithMetadata,
-} from "@cline/shared";
+} from "@severin/shared";
 import type {
 	CloudBranchListOptions,
 	CloudBranchListResult,

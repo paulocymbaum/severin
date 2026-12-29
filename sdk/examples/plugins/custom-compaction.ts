@@ -16,7 +16,7 @@
  */
 
 import type { AgentPlugin, Message, ToolResultContent } from "@cline/core";
-import { estimateTokens as estimateTokensFromChars } from "@cline/shared";
+import { estimateTokens as estimateTokensFromChars } from "@severin/shared";
 
 const MAX_INPUT_TOKENS = 120_000;
 const COMPACT_AT_RATIO = 0.75;

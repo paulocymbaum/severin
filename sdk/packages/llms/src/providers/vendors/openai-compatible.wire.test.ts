@@ -19,7 +19,7 @@ import type {
 	GatewayStreamRequest,
 	ModelInfo,
 	ModelReasoningOption,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import { createGateway } from "../gateway";
 

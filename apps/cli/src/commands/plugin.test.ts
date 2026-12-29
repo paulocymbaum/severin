@@ -14,7 +14,7 @@ import {
 	resolvePluginConfigSearchPaths,
 	setClineDir,
 	setHomeDir,
-} from "@cline/shared/storage";
+} from "@severin/shared/storage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	collectPluginMcpOAuthCandidates,
@@ -437,11 +437,11 @@ describe("plugin install command", () => {
 						yaml: "^2.8.1",
 					},
 					peerDependencies: {
-						"@cline/shared": "*",
+						"@severin/shared": "*",
 						bun: ">=1.0.0",
 					},
 					peerDependenciesMeta: {
-						"@cline/shared": {
+						"@severin/shared": {
 							optional: true,
 						},
 					},

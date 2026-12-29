@@ -1,5 +1,5 @@
 import type { AgentEvent, TeamEvent } from "@cline/core";
-import { formatDisplayUserInput } from "@cline/shared";
+import { formatDisplayUserInput } from "@severin/shared";
 import { useCallback, useRef } from "react";
 import type {
 	PendingPromptSnapshot,

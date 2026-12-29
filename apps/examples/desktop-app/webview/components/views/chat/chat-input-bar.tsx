@@ -3,7 +3,7 @@
 import {
 	CLINE_DEFAULT_MODEL_ID,
 	formatDisplayUserInput,
-} from "@cline/shared/browser";
+} from "@severin/shared/browser";
 import {
 	AgentComposer,
 	AgentComposerActions,

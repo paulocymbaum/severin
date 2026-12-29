@@ -9,7 +9,7 @@ import {
 	ensureLoopbackProxyBypass,
 	initVcr,
 	setConnectorCliLaunchSpec,
-} from "@cline/shared";
+} from "@severin/shared";
 import { logCliProcessError } from "./logging/errors";
 import {
 	abortActiveRuntime,

@@ -1,11 +1,11 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { Llms } from "@cline/core";
-import { type ProviderLocalCli, resolveProviderLocalCli } from "@cline/shared";
+import { type ProviderLocalCli, resolveProviderLocalCli } from "@severin/shared";
 
 const execFileAsync = promisify(execFile);
 
-export type { ProviderLocalCli } from "@cline/shared";
+export type { ProviderLocalCli } from "@severin/shared";
 
 export type LocalCliStatus =
 	| {

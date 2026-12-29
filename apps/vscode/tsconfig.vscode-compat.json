@@ -63,10 +63,10 @@
 				"../../sdk/packages/llms/src/*",
 				"../../sdk/packages/llms/src/*/index.ts"
 			],
-			"@cline/shared": [
+			"@severin/shared": [
 				"../../sdk/packages/shared/src/index.ts"
 			],
-			"@cline/shared/*": [
+			"@severin/shared/*": [
 				"../../sdk/packages/shared/src/*",
 				"../../sdk/packages/shared/src/*/index.ts"
 			]

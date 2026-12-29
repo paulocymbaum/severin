@@ -5,8 +5,8 @@
 		"rootDir": "..",
 		"paths": {
 			"@cline/agents": ["../agents/src/index.ts"],
-			"@cline/shared": ["../shared/src/index.ts"],
-			"@cline/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]
+			"@severin/shared": ["../shared/src/index.ts"],
+			"@severin/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]
 		}
 	}
 }

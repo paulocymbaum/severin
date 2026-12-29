@@ -4,7 +4,7 @@ import type {
 	HandlerModelInfo,
 	Message,
 } from "@cline/llms";
-import type { AgentModelEvent, AgentModelRequest } from "@cline/shared";
+import type { AgentModelEvent, AgentModelRequest } from "@severin/shared";
 import { describe, expect, it, vi } from "vitest";
 import { createAgentModelFromApiHandler } from "./apihandler-agent-model-adapter";
 

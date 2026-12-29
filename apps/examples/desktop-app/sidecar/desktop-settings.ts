@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { resolveClineDataDir } from "@cline/shared/storage";
+import { resolveClineDataDir } from "@severin/shared/storage";
 
 /** Desktop-only preferences kept separate from strict shared global settings. */
 export type DesktopSettings = {

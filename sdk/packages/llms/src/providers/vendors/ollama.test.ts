@@ -1,7 +1,7 @@
 import type {
 	GatewayProviderContext,
 	GatewayResolvedProviderConfig,
-} from "@cline/shared";
+} from "@severin/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	createOllamaProviderModule,

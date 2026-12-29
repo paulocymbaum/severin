@@ -39,7 +39,7 @@ import {
 	type ToolApprovalRequest,
 	type ToolApprovalResult,
 	type ToolPolicy,
-} from "@cline/shared"
+} from "@severin/shared"
 import { StateManager } from "@/core/storage/StateManager"
 import type { VscodeTerminalManager } from "@/hosts/vscode/terminal/VscodeTerminalManager"
 import { getDistinctId } from "@/services/logging/distinctId"

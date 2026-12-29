@@ -5,8 +5,8 @@ import {
 	ProviderSettingsManager,
 	RuntimeOAuthTokenManager,
 } from "@cline/core";
-import type { BasicLogger, ITelemetryService } from "@cline/shared";
-import { getClineEnvironmentConfig } from "@cline/shared";
+import type { BasicLogger, ITelemetryService } from "@severin/shared";
+import { getClineEnvironmentConfig } from "@severin/shared";
 
 /**
  * Shared Cline-account auth for the sidecar: one refresh-aware OAuth manager

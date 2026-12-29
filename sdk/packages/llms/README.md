@@ -63,7 +63,7 @@ Use `@cline/llms/providers` for:
 
 Built-in providers are routed through the internal gateway registry and backed by
 AI SDK provider implementations. Shared gateway contracts are exported from both
-`@cline/llms` and `@cline/shared`.
+`@cline/llms` and `@severin/shared`.
 
 ### Models
 

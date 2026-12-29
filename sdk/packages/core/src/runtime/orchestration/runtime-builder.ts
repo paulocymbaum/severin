@@ -6,11 +6,11 @@ import type {
 	ModelTool,
 	RuntimeConfigExtensionKind,
 	TeamTeammateSpec,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	hasRuntimeConfigExtension,
 	resolveMcpTimeoutSeconds,
-} from "@cline/shared";
+} from "@severin/shared";
 import { nanoid } from "nanoid";
 import type { AgentPluginPackageMcpServer } from "../../extensions/agent-plugin";
 import {

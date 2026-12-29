@@ -22,7 +22,7 @@ import type {
 import type {
 	GatewayProviderContext,
 	GatewayResolvedProviderConfig,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import { createOllamaProviderModule } from "./ollama";
 

@@ -1,4 +1,4 @@
-import type { ModelModality, ModelOperation } from "@cline/shared";
+import type { ModelModality, ModelOperation } from "@severin/shared";
 
 export interface ProviderModel {
 	id: string;

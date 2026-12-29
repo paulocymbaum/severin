@@ -5,7 +5,7 @@ import type {
 	ExtensionContext,
 	TelemetryMetadata,
 	UserContext,
-} from "@cline/shared";
+} from "@severin/shared";
 import { version } from "../package.json";
 
 /** Shared identity for request headers, Hub attribution, and telemetry. */

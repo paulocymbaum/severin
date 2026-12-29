@@ -30,14 +30,14 @@ environments where you want to supply your own tools and runtime policy.
 ## Installation
 
 ```bash
-npm install @cline/agents @cline/shared @cline/llms
+npm install @cline/agents @severin/shared @cline/llms
 ```
 
 ## Quick Start
 
 ```ts
 import { Agent } from "@cline/agents";
-import type { AgentTool } from "@cline/shared";
+import type { AgentTool } from "@severin/shared";
 
 const getWeather: AgentTool<{ city: string }, { forecast: string }> = {
 	name: "get_weather",
@@ -102,11 +102,11 @@ new Agent({
 ### Tools
 
 Tools conform to the `AgentTool<TInput, TOutput>` interface from
-`@cline/shared`. Each tool has a JSON Schema `inputSchema` and an
+`@severin/shared`. Each tool has a JSON Schema `inputSchema` and an
 `execute(input, context)` function that returns the tool output directly:
 
 ```ts
-import type { AgentTool } from "@cline/shared";
+import type { AgentTool } from "@severin/shared";
 
 const summarize: AgentTool<{ text: string }, { summary: string }> = {
 	name: "summarize_text",
@@ -155,7 +155,7 @@ new Agent({
 
 `AgentRuntimeEvent` covers run/turn boundaries, assistant text and reasoning
 deltas, tool lifecycle, usage updates, and run completion/failure. See
-`AgentRuntimeEvent` in `@cline/shared` for the full union.
+`AgentRuntimeEvent` in `@severin/shared` for the full union.
 
 ### Conversation Control
 
@@ -249,7 +249,7 @@ before a message enters the transcript.
 Plugins can contribute tools and hooks at setup time:
 
 ```ts
-import type { AgentRuntimePlugin } from "@cline/shared";
+import type { AgentRuntimePlugin } from "@severin/shared";
 
 const loggingPlugin: AgentRuntimePlugin = {
 	name: "logging",
@@ -297,7 +297,7 @@ mailboxes, task management, and outcome convergence.
 
 ## Related Packages
 
-- `@cline/shared`: shared types (`AgentTool`, `AgentMessage`,
+- `@severin/shared`: shared types (`AgentTool`, `AgentMessage`,
   `AgentRuntimeEvent`, `AgentRuntimeHooks`, etc.)
 - `@cline/llms`: provider settings, model catalogs, and gateway/handler
   creation

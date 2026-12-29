@@ -4,7 +4,7 @@ import {
 	createUserInstructionConfigService,
 	HubSessionClient,
 } from "@cline/core";
-import type { ConnectSlackOptions, SlackConnectorState } from "@cline/shared";
+import type { ConnectSlackOptions, SlackConnectorState } from "@severin/shared";
 import {
 	type Adapter,
 	Chat,

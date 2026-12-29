@@ -2,8 +2,12 @@
 // quase-clone (Jaccard) e nome repetido (≥ N arquivos) → ALERTA. Tipos só com corpo
 // idêntico. Reusa a medição lizard do lote de complexidade (zero spawn extra) e analisa
 // apenas o texto dos arquivos do escopo — determinístico e leve. Mensagens no catálogo pt-BR.
+// Ratchet sobre HEAD (varreduras mecânicas grandes, ex.: rename de scope): clone/tipo que
+// JÁ existia no HEAD nos mesmos arquivos é dívida legada — vira aviso, não reprova. Novidade
+// do diff reprova como antes. Sem texto/medição do HEAD, nada é abatido (falha aberta).
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { loadConfig, repoRoot } from '../util.mjs';
 import { isGenerated, isSource, isTest, languageOf } from '../layers.mjs';
 import { lizardBatch, lizardCommand } from '../tools.mjs';
@@ -48,6 +52,40 @@ function resultadoDe(a) {
   return [result('duplicacao', status, key, params)];
 }
 
+// ---------------------------------------------------------------- ratchet sobre HEAD
+const KINDS_QUE_REPROVAM = new Set(['clone', 'tipo']);
+
+/** Identidade de um achado reprovável: kind + função + par de arquivos (conteúdo pode ter
+ * mudado junto nos dois lados — ex.: rename de scope — e continua sendo a mesma dívida). */
+const chaveDe = (a) => `${a.kind}|${a.funcao}|${a.origem.arquivo}|${(a.destino || a.origem).arquivo}`;
+
+/** Texto do arquivo no HEAD. Arquivo novo ou git indisponível → null (nada é abatido). */
+function textoHead(caminho) {
+  try {
+    return execFileSync('git', ['show', `HEAD:${caminho}`], { maxBuffer: 32 * 1024 * 1024 }).toString('utf8');
+  } catch { return null; }
+}
+
+/** Chaves dos clones/tipos que o HEAD JÁ tinha entre os arquivos implicados em falhas atuais.
+ * Só medi o necessário (arquivos citados em achados que reprovariam), não o lote inteiro.
+ * `textoHeadFn` injetável nos testes; retorno null = sem abate (falha aberta). */
+function clonesLegado(achados, cfg, textoHeadFn) {
+  const falhas = achados.filter((a) => KINDS_QUE_REPROVAM.has(a.kind));
+  if (falhas.length === 0) return new Set();
+  const caminhos = [...new Set(falhas.flatMap((a) => [a.origem.arquivo, (a.destino || a.origem).arquivo]))];
+  const textos = [];
+  for (const p of caminhos) {
+    const t = textoHeadFn(p);
+    if (t != null) textos.push({ path: p, text: t });
+  }
+  if (textos.length === 0) return new Set();
+  const medidas = lizardBatch(textos, languageOf);
+  if (medidas == null) return new Set();
+  const antigos = textos.map((t) => ({ path: t.path, lang: languageOf(t.path), texto: t.text, funcoes: medidas.get(t.path) || [] }));
+  const antes = analisaLote(antigos, cfg);
+  return new Set(antes.achados.filter((a) => KINDS_QUE_REPROVAM.has(a.kind)).map(chaveDe));
+}
+
 /**
  * Gate em LOTE dos arquivos alvo. `funcoesPorArquivo` (Map path → funções do lizard)
  * pode vir da medição de complexidade para não duplicar spawns; sem ele, mede aqui.
@@ -62,8 +100,9 @@ export function duplicacaoGateLote(alvo, funcoesPorArquivo) {
   return julgaLote(vivos, medidas);
 }
 
-/** Veredito com as funções já medidas (sem spawn). Exportado como seam de teste. */
-export function julgaLote(vivos, medidas) {
+/** Veredito com as funções já medidas (sem spawn). Exportado como seam de teste.
+ * `textoHeadFn` injetável nos testes (padrão: git show HEAD:<caminho>). */
+export function julgaLote(vivos, medidas, textoHeadFn) {
   const arquivos = [];
   let completo = true;
   for (const e of vivos) {
@@ -74,7 +113,14 @@ export function julgaLote(vivos, medidas) {
   const cfg = cfgDe();
   const r = analisaLote(arquivos, cfg);
   const achados = [...r.achados, ...residuosDe(arquivos, r.definicoes, cfg, verificadorUsoExterno())];
-  const out = achados.flatMap(resultadoDe);
+  const legado = clonesLegado(achados, cfg, textoHeadFn || textoHead);
+  const carregadas = achados.filter((a) => legado.has(chaveDe(a)));
+  const out = achados
+    .filter((a) => !legado.has(chaveDe(a)))
+    .flatMap(resultadoDe);
+  if (carregadas.length > 0) {
+    out.push(result('duplicacao', 'warn', 'duplicacao.legadoCarregado', { contagem: carregadas.length }));
+  }
   if (out.length === 0 && completo && r.funcoes > 0) {
     out.push(result('duplicacao', 'pass', 'duplicacao.pass', { funcoes: r.funcoes, tipos: r.tipos }));
   }

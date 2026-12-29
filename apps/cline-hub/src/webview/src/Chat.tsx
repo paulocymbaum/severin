@@ -3,7 +3,7 @@
 import {
 	type GeneratedMedia,
 	USER_REJECTED_TOOL_REASON,
-} from "@cline/shared/browser";
+} from "@severin/shared/browser";
 import { GeneratedMediaContent } from "@cline/ui";
 import {
 	CheckIcon,

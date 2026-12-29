@@ -14,7 +14,7 @@ import {
 	type ITelemetryService,
 	validateWithZod,
 	zodToJsonSchema,
-} from "@cline/shared";
+} from "@severin/shared";
 import { captureRunCommandsTimeout } from "../../services/telemetry/core-events";
 import { CommandExitError, CommandTerminationError } from "./executors/bash";
 import {

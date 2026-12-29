@@ -4,7 +4,7 @@ import {
 	parseMcpServerRegistration,
 	updateMcpSettingsFileSync,
 } from "@cline/core";
-import { resolveMcpSettingsPath } from "@cline/shared/storage";
+import { resolveMcpSettingsPath } from "@severin/shared/storage";
 import type { JsonRecord } from "./types";
 
 export function shouldProbeMcpServerAfterUpsert(options: {

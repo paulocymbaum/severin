@@ -20,7 +20,7 @@ From `apps/examples/desktop-app/`:
 
 ### Checking webview changes
 
-Run `bun run build:web` from this directory when changing webview imports or shared browser APIs. Type checking and Vitest do not check the production browser bundle: a valid TypeScript import can still pull Node-only modules into a client chunk. Use `@cline/shared/browser` for runtime imports in the webview; the bare `@cline/shared` source alias points to the Node entry point.
+Run `bun run build:web` from this directory when changing webview imports or shared browser APIs. Type checking and Vitest do not check the production browser bundle: a valid TypeScript import can still pull Node-only modules into a client chunk. Use `@severin/shared/browser` for runtime imports in the webview; the bare `@severin/shared` source alias points to the Node entry point.
 
 ## Pull Requests
 

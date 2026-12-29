@@ -25,7 +25,7 @@ The workspace is organized as a layered runtime stack.
 
 ```mermaid
 flowchart LR
-  shared["@cline/shared"]
+  shared["@severin/shared"]
   llms["@cline/llms"]
   agents["@cline/agents"]
   core["@cline/core"]
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Package Responsibilities
 
-### `@cline/shared`
+### `@severin/shared`
 
 Owns reusable low-level contracts and infrastructure:
 
@@ -399,7 +399,7 @@ Cache eviction releases cache-owned text only; original output remains under ord
 
 ### Connector Persistence and Recovery
 
-1. `@cline/shared/db` owns the low-level SQLite connector store and the one-time legacy JSON import.
+1. `@severin/shared/db` owns the low-level SQLite connector store and the one-time legacy JSON import.
 2. Dashboard configuration and CLI connection state are recorded separately. Configuration edits replace only dashboard-owned connector and security flags in stored reconnect arguments, preserving CLI-only runtime options, and refresh arguments only for connectors that have previously started successfully.
 3. `@cline/core` owns connector autostart persistence and reconnect orchestration. The detached hub daemon is the sole startup reconnect owner, preventing dashboard startup from racing it and launching duplicate processes.
 4. Detached connector starts are persisted only after a child process is created. Internal detached children preserve that state when they exit, while a clean user-interactive exit disables autostart.
@@ -409,7 +409,7 @@ Cache eviction releases cache-owned text only; original output remains under ord
 ### Remote-Config Managed Runtime
 
 1. A host or core wrapper fetches a normalized `RemoteConfigBundle`.
-2. `@cline/shared/remote-config` caches the bundle when configured.
+2. `@severin/shared/remote-config` caches the bundle when configured.
 3. Shared remote-config materializes managed rules/workflows/skills under workspace-local `.cline/<plugin>/`.
 4. Shared remote-config derives generic OpenTelemetry config and session blob upload metadata from the bundle.
 5. `@cline/core` exposes the app-facing integration wrapper that applies extensions, telemetry, and session metadata to `StartSessionInput`.
@@ -521,7 +521,7 @@ Design implication:
 
 ### 6. Logging
 
-Cross-package logging uses a small injected interface exported from `@cline/shared`:
+Cross-package logging uses a small injected interface exported from `@severin/shared`:
 
 - **`BasicLogger`** — required `debug` and `log`; optional `error`. Hosts map these to their backend (Pino, VS Code `OutputChannel`, etc.). Many runtime options take `logger?: BasicLogger`; when omitted, components skip logging or use `noopBasicLogger` where a full object is required.
 - **`BasicLogMetadata`** — optional structured fields (`sessionId`, `runId`, `providerId`, `toolName`, `durationMs`, …) plus `severity` on `log` when a single method must represent both informational and warning-style messages (for example the CLI Pino bridge maps `severity: "warn"` to Pino `warn`).
@@ -648,7 +648,7 @@ Do not move these concerns into `@cline/agents`:
 
 Do not make `@cline/core` organization- or provider-specific.
 
-If a capability is truly generic and app-facing, add a generic core seam. Reusable remote-config parsing, materialization, and upload primitives belong in `@cline/shared/remote-config`.
+If a capability is truly generic and app-facing, add a generic core seam. Reusable remote-config parsing, materialization, and upload primitives belong in `@severin/shared/remote-config`.
 
 ### Use One-Way Optional Layers
 
@@ -793,7 +793,7 @@ orchestrator used by core and hub layers.
 
 1. **Spec parser** (`cron/specs/cron-spec-parser.ts`): parses YAML frontmatter + body
    into a `CronSpec` discriminated union (`one_off | schedule | event`).
-   Types live in `@cline/shared` under `src/cron/cron-spec-types.ts`
+   Types live in `@severin/shared` under `src/cron/cron-spec-types.ts`
    so other packages can consume them without the YAML parser. Schedule
    expressions and timezones are validated before a spec can become
    runnable.
@@ -950,7 +950,7 @@ Architectural consequence:
 
 The following packages are published to npm:
 
-- `@cline/shared` — shared types, contracts, and low-level utilities
+- `@severin/shared` — shared types, contracts, and low-level utilities
 - `@cline/llms` — provider integrations and model manifests
 - `@cline/agents` — the agent loop and tool orchestration
 - `@cline/core` — the main SDK with session management, hub, and configuration

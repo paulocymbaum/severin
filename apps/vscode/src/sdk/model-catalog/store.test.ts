@@ -1200,7 +1200,7 @@ describe("createProviderConfigStore", () => {
 	// every SDK capability through, and a fully-populated stored entry must
 	// parse under the schema `writeModelsFileSync` enforces in production.
 	it("round-trips every SDK model capability and a full override set under the real stored-entry schema", async () => {
-		const { ModelCapabilitySchema } = await import("@cline/shared")
+		const { ModelCapabilitySchema } = await import("@severin/shared")
 		// vi.importActual bypasses the @cline/core mock above and resolves via
 		// the vitest alias to the stub, which re-exports the real schema.
 		const { StoredModelEntrySchema } = (await vi.importActual("@cline/core")) as {

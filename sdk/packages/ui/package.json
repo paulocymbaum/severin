@@ -202,7 +202,7 @@
 		"vitest": "^4.0.18"
 	},
 	"dependencies": {
-		"@cline/shared": "workspace:*",
+		"@severin/shared": "workspace:*",
 		"@radix-ui/react-slot": "1.2.4",
 		"@shadcn/react": "0.3.1",
 		"class-variance-authority": "^0.7.1",

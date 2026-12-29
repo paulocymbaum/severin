@@ -100,7 +100,7 @@
 	},
 	"devDependencies": {
 		"@cline/core": "workspace:*",
-		"@cline/shared": "workspace:*",
+		"@severin/shared": "workspace:*",
 		"@microsoft/tui-test": "^0.0.2",
 		"@types/bun": "^1.4.2",
 		"@types/react": "19.2.14",

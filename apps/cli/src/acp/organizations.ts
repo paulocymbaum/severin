@@ -6,7 +6,7 @@ import {
 	type ProviderSettingsManager,
 	RuntimeOAuthTokenManager,
 } from "@cline/core";
-import { getClineEnvironmentConfig } from "@cline/shared";
+import { getClineEnvironmentConfig } from "@severin/shared";
 
 export const PERSONAL_ACCOUNT_VALUE = "personal";
 

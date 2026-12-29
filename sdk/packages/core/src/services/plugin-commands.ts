@@ -6,7 +6,7 @@ import {
 	type BasicLogger,
 	createContributionRegistry,
 	type Message,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	resolveAgentPluginPaths,
 	resolveAndLoadAgentPlugins,

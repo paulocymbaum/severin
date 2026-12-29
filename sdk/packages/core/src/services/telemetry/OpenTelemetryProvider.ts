@@ -5,8 +5,8 @@ import type {
 	OpenTelemetryClientConfig,
 	TelemetryMetadata,
 	TelemetryProperties,
-} from "@cline/shared";
-import { markOtlpTraceRelayProvider } from "@cline/shared";
+} from "@severin/shared";
+import { markOtlpTraceRelayProvider } from "@severin/shared";
 import { metrics, type Tracer, trace } from "@opentelemetry/api";
 import { logs } from "@opentelemetry/api-logs";
 import { OTLPLogExporter as OTLPLogExporterHttp } from "@opentelemetry/exporter-logs-otlp-http";

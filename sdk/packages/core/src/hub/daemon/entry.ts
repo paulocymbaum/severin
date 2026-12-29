@@ -4,7 +4,7 @@ import {
 	ensureLoopbackProxyBypass,
 	initVcr,
 	resolveClineBuildEnv,
-} from "@cline/shared";
+} from "@severin/shared";
 import { cleanupConnectorInstanceViaCli } from "../../services/connectors/connector-cleanup";
 import {
 	ConnectorSupervisor,

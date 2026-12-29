@@ -6,8 +6,8 @@ import {
 	SessionSource,
 	type UserInstructionConfigService,
 } from "@cline/core";
-import type { ConsecutiveMistakeLimitContext } from "@cline/shared";
-import { createSessionId } from "@cline/shared";
+import type { ConsecutiveMistakeLimitContext } from "@severin/shared";
+import { createSessionId } from "@severin/shared";
 import { logCliError } from "../logging/errors";
 import { createCliCore } from "../session/session";
 import { resolveClineWelcomeLine } from "../tui/interactive-welcome";

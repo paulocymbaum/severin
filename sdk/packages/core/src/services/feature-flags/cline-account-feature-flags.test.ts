@@ -1,4 +1,4 @@
-import { FeatureFlag } from "@cline/shared";
+import { FeatureFlag } from "@severin/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({

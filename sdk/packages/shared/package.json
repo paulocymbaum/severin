@@ -1,5 +1,5 @@
 {
-	"name": "@cline/shared",
+	"name": "@severin/shared",
 	"version": "0.0.92",
 	"description": "Shared utilities, types, and schemas for Cline packages",
 	"repository": {

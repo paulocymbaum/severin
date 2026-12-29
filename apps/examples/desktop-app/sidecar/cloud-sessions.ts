@@ -7,7 +7,7 @@ import {
 	type CloudSessionEvent,
 	type CreateCloudSessionInput,
 } from "@cline/core/cloud";
-import { getClineEnvironmentConfig } from "@cline/shared";
+import { getClineEnvironmentConfig } from "@severin/shared";
 import { resolveFreshClineAuthToken } from "./cline-auth";
 import {
 	getEnvironmentContext,

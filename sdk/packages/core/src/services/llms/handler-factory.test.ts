@@ -1,4 +1,4 @@
-import type { AgentConfig, AgentModel, ITelemetryService } from "@cline/shared";
+import type { AgentConfig, AgentModel, ITelemetryService } from "@severin/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const gatewayMock = vi.hoisted(() => {
@@ -776,7 +776,7 @@ describe("createAgentModelFromConfig", () => {
 			expect(result).toBe(model);
 			expect(gatewayMock.registerProvider).toHaveBeenCalledTimes(1);
 			const registration = gatewayMock.registerProvider.mock
-				.calls[0][0] as import("@cline/shared").GatewayProviderRegistration;
+				.calls[0][0] as import("@severin/shared").GatewayProviderRegistration;
 			expect(registration.manifest.id).toBe("seloratest");
 			expect(registration.manifest.models.map((m) => m.id)).toContain(
 				"gpt-6-astra",

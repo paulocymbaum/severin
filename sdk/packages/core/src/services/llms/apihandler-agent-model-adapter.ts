@@ -23,7 +23,7 @@ import type {
 	AgentModelEvent,
 	AgentModelFinishReason,
 	AgentModelRequest,
-} from "@cline/shared";
+} from "@severin/shared";
 import { agentMessagesToMessages } from "../../runtime/config/agent-message-codec";
 
 type ApiStreamDoneChunk = Extract<ApiStreamChunk, { type: "done" }>;

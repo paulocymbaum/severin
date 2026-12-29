@@ -1,6 +1,6 @@
-import { resolveGlobalRulesConfigPaths, resolveWorkspaceRulesConfigPaths } from "@cline/shared/storage"
 import { combineRuleToggles, synchronizeRuleToggles } from "@core/context/instructions/user-instructions/rule-helpers"
 import { ensureRulesDirectoryExists } from "@core/storage/disk"
+import { resolveGlobalRulesConfigPaths, resolveWorkspaceRulesConfigPaths } from "@severin/shared/storage"
 import { ClineRulesToggles } from "@shared/cline-rules"
 import { Controller } from "@/core/controller"
 

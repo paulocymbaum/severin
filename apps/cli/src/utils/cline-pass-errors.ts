@@ -14,7 +14,7 @@ import {
 	isClinePassLimitMessage,
 } from "@cline/core";
 
-import { getClineEnvironmentConfig } from "@cline/shared";
+import { getClineEnvironmentConfig } from "@severin/shared";
 
 export { getClineOrgIndividualInferenceSubscriptionMessage };
 

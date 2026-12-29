@@ -2,7 +2,7 @@ import type {
 	ChatModelModalities,
 	ModelModality,
 	ModelOperation,
-} from "@cline/shared";
+} from "@severin/shared";
 import { isChatProviderModel } from "../../../utils/chat-models";
 import type {
 	LocalCliStatus,

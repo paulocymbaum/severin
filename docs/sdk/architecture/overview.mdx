@@ -21,7 +21,7 @@ Sessions, storage, built-in tools, hub, automation, telemetry
           ├── @cline/llms
           │   Provider handlers, gateway, model catalogs
           │
-          └── @cline/shared
+          └── @severin/shared
               Types, schemas, tools, hooks, extension contracts
 ```
 
@@ -54,7 +54,7 @@ Capabilities include:
 - plugin/extension loading
 - team/sub-agent tools
 
-Depends on: `@cline/shared`, `@cline/llms`, `@cline/agents`.
+Depends on: `@severin/shared`, `@cline/llms`, `@cline/agents`.
 
 ### @cline/agents
 
@@ -69,11 +69,11 @@ Key exports include:
 | `createAgentRuntime`, `createAgent` | Factory functions |
 | `AgentRuntimeConfig` | Constructor config union |
 | `AgentRunInput`, `AgentEventListener` | Runtime helper types |
-| `createTool` | Re-export from `@cline/shared` |
+| `createTool` | Re-export from `@severin/shared` |
 
 Methods on `AgentRuntime` include `run`, `continue`, `abort`, `subscribe`, `restore`, and `snapshot`.
 
-Depends on: `@cline/shared`, `@cline/llms`.
+Depends on: `@severin/shared`, `@cline/llms`.
 
 ### @cline/llms
 
@@ -89,9 +89,9 @@ Key exports include:
 | `registerProvider`, `registerModel` | Runtime registry extension |
 | `ModelInfo`, `ProviderInfo` | Provider/model metadata |
 
-Depends on: `@cline/shared`.
+Depends on: `@severin/shared`.
 
-### @cline/shared
+### @severin/shared
 
 Foundation package for shared contracts and utilities.
 

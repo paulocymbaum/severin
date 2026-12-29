@@ -3,7 +3,7 @@ import {
 	type GeneratedMedia,
 	isGeneratedMedia,
 	type ProviderAuthInfo,
-} from "@cline/shared/browser";
+} from "@severin/shared/browser";
 import type {
 	ChatMessage,
 	ChatSessionConfig,

@@ -3,7 +3,7 @@ import {
 	createUserInstructionConfigService,
 	HubSessionClient,
 } from "@cline/core";
-import type { ConnectLinearOptions, LinearConnectorState } from "@cline/shared";
+import type { ConnectLinearOptions, LinearConnectorState } from "@severin/shared";
 import { type Adapter, Chat, ConsoleLogger, type Thread } from "chat";
 import type { Command } from "commander";
 import type { CliLoggerAdapter } from "../../logging/adapter";
