@@ -197,197 +197,53 @@ import type {
 } from "./types";
 import { LOCAL_ENVIRONMENT_ID } from "./types";
 import { pickWorkspaceDirectory } from "./workspace-picker";
+import {
+	sanitizeDiagnosticUrl,
+	sanitizeDiagnosticFailure,
+	emitDesktopDebugLog,
+} from "./commands-diagnostics";
+import {
+	withRemoteEnvironmentTransition,
+	activeRemoteEnvironmentState,
+	broadcastLocalEnvironment,
+	getRemoteEnvironmentService,
+	requestedEnvironmentId,
+	getCommandRuntimeBinding,
+	getCommandSessionBinding,
+} from "./commands-remote-env";
+import {
+	syncAccountContextFromResult,
+	syncAccountContextFromSettings,
+	syncSignedOutAccountContext,
+	getSessionFromSidecarManager,
+	isSidebarSessionWithPrompt,
+} from "./commands-account";
+import {
+	withSearchDeadline,
+	metadataSessionSearchHits,
+	searchRemoteWorkspaceFiles,
+	listWorkspaceDirectories,
+} from "./commands-search";
+import {
+	currentGitBranch,
+	listGitBranches,
+	taskWorktreesRoot,
+	createGitWorktree,
+	isTaskWorktreePath,
+	removeTaskWorktree,
+} from "./commands-git";
+import {
+	openUrlInDefaultBrowser,
+	openFileInEditor,
+	listAvailableCodeEditors,
+	openFileInCodeEditor,
+} from "./commands-native-os";
 
 // All child processes in this module run asynchronously: the sidecar is a
 // single event loop shared by every UI command and streaming chat session, so
 // a synchronous exec (git, folder picker, editor discovery) freezes the whole
 // app until the child exits.
 const execFileAsync = promisify(execFile);
-type DesktopDebugLogLevel = "debug" | "info" | "error";
-
-function sanitizeDiagnosticUrl(value: string | undefined): string | undefined {
-	if (!value) return undefined;
-	try {
-		const url = new URL(value);
-		url.username = "";
-		url.password = "";
-		url.search = "";
-		url.hash = "";
-		return url.toString();
-	} catch {
-		return "[invalid URL]";
-	}
-}
-
-function sanitizeDiagnosticFailure(
-	error: unknown,
-	providerConfig: ProviderConfig | undefined,
-): string {
-	let message = error instanceof Error ? error.message : String(error);
-	const sanitizedBaseUrl = sanitizeDiagnosticUrl(providerConfig?.baseUrl);
-	if (providerConfig?.baseUrl && sanitizedBaseUrl) {
-		message = message.replaceAll(providerConfig.baseUrl, sanitizedBaseUrl);
-	}
-	const secrets = [
-		providerConfig?.apiKey,
-		providerConfig?.accessToken,
-		...Object.values(providerConfig?.headers ?? {}),
-	];
-	for (const secret of secrets) {
-		const value = secret?.trim();
-		if (value) {
-			message = message.replaceAll(value, "[redacted]");
-		}
-	}
-	return message;
-}
-
-function emitDesktopDebugLog(
-	ctx: SidecarContext,
-	level: DesktopDebugLogLevel,
-	message: string,
-	metadata?: Record<string, unknown>,
-): void {
-	if (level === "error") {
-		ctx.logger?.error?.(message, metadata);
-	} else if (level === "info") {
-		ctx.logger?.log(message, metadata);
-	} else {
-		ctx.logger?.debug(message, metadata);
-	}
-	broadcastEvent(ctx, "desktop_debug_log", {
-		scope: "voice-input",
-		level,
-		message,
-		timestamp: new Date().toISOString(),
-		metadata,
-	});
-}
-const remoteEnvironmentTransitionTails = new WeakMap<
-	SidecarContext,
-	Promise<void>
->();
-
-function withRemoteEnvironmentTransition<T>(
-	ctx: SidecarContext,
-	operation: () => Promise<T>,
-): Promise<T> {
-	const previous =
-		remoteEnvironmentTransitionTails.get(ctx) ?? Promise.resolve();
-	const result = previous.then(operation, operation);
-	const tail = result.then(
-		() => undefined,
-		() => undefined,
-	);
-	remoteEnvironmentTransitionTails.set(ctx, tail);
-	void tail.finally(() => {
-		if (remoteEnvironmentTransitionTails.get(ctx) === tail) {
-			remoteEnvironmentTransitionTails.delete(ctx);
-		}
-	});
-	return result;
-}
-
-function activeRemoteEnvironmentState(ctx: SidecarContext): {
-	activeEnvironmentId: string;
-	activeProfileId: string | null;
-} {
-	const binding = ctx.runtimeBindings.get(ctx.activeEnvironmentId);
-	if (binding?.kind === "ssh") {
-		return {
-			activeEnvironmentId: binding.environmentId,
-			activeProfileId: binding.environmentId,
-		};
-	}
-	return {
-		activeEnvironmentId: LOCAL_ENVIRONMENT_ID,
-		activeProfileId: null,
-	};
-}
-
-function broadcastLocalEnvironment(
-	ctx: SidecarContext,
-	details: { reason?: string; message?: string } = {},
-): void {
-	broadcastEvent(ctx, "remote_environment_changed", {
-		status: "disconnected",
-		activeProfileId: null,
-		activeEnvironmentId: LOCAL_ENVIRONMENT_ID,
-		environmentId: LOCAL_ENVIRONMENT_ID,
-		workspaceRoot: ctx.localWorkspaceRoot,
-		...details,
-	});
-}
-
-function getRemoteEnvironmentService(
-	ctx: SidecarContext,
-): RemoteEnvironmentService {
-	if (!ctx.remoteEnvironments) {
-		ctx.remoteEnvironments = new RemoteEnvironmentService({
-			dependencies: {
-				resolveHelperBinary: async (target) =>
-					resolveDesktopRemoteHelper(target),
-			},
-			onStatusChange: (status) => {
-				broadcastEvent(ctx, "remote_environment_status", status);
-			},
-			onConnectionLost: (status) => {
-				const binding = ctx.runtimeBindings.get(status.profileId);
-				if (binding?.kind !== "ssh") return;
-				const wasActive = ctx.activeEnvironmentId === status.profileId;
-				void disconnectRemoteSessionRuntime(ctx, status.profileId)
-					.catch((error) => {
-						ctx.logger?.log("Failed to dispose dead SSH runtime", {
-							error,
-							environmentId: status.profileId,
-							severity: "warn",
-						});
-					})
-					.finally(() => {
-						if (
-							!wasActive ||
-							ctx.activeEnvironmentId !== LOCAL_ENVIRONMENT_ID
-						) {
-							return;
-						}
-						broadcastLocalEnvironment(ctx, {
-							reason: "tunnel_error",
-							message: status.message,
-						});
-					});
-			},
-		});
-	}
-	return ctx.remoteEnvironments;
-}
-
-function requestedEnvironmentId(
-	args: Record<string, unknown> | undefined,
-): string | undefined {
-	if (typeof args?.environmentId !== "string") return undefined;
-	const environmentId = args.environmentId.trim();
-	return environmentId || undefined;
-}
-
-function getCommandRuntimeBinding(
-	ctx: SidecarContext,
-	args: Record<string, unknown> | undefined,
-) {
-	const environmentId = requestedEnvironmentId(args) ?? ctx.activeEnvironmentId;
-	return getRuntimeBinding(ctx, environmentId);
-}
-
-async function getCommandSessionBinding(
-	ctx: SidecarContext,
-	sessionId: string,
-	args: Record<string, unknown> | undefined,
-) {
-	const environmentId = requestedEnvironmentId(args);
-	return environmentId
-		? getRuntimeBinding(ctx, environmentId)
-		: await findSessionRuntimeBinding(ctx, sessionId);
-}
-
 // Strict allowlist: the opener hands the URL to the OS protocol handler, so
 // anything broader (file:, custom app schemes) would let webview content
 // launch arbitrary local handlers.
@@ -395,51 +251,6 @@ const OPENABLE_URL_PROTOCOLS = new Set(["https:", "http:", "mailto:", "tel:"]);
 
 // Fall back to cached rows rather than stall the sidebar on the cloud API.
 const CLOUD_DISCOVERY_BUDGET_MS = 2_000;
-
-function openUrlInDefaultBrowser(url: string): Promise<void> {
-	const platform = process.platform;
-	// On Windows the URL must not pass through cmd.exe: `cmd /c start <url>`
-	// re-parses metacharacters (&, ^, |) that are valid inside http(s) URLs,
-	// turning a crafted URL into command execution. rundll32 hands the URL
-	// straight to the protocol handler with no shell parsing.
-	const spawned =
-		platform === "darwin"
-			? spawn("open", [url], { stdio: "ignore", detached: true })
-			: platform === "win32"
-				? spawn("rundll32", ["url.dll,FileProtocolHandler", url], {
-						stdio: "ignore",
-						detached: true,
-					})
-				: spawn("xdg-open", [url], {
-						stdio: "ignore",
-						detached: true,
-					});
-	// A missing opener binary emits an async "error" event; without a listener
-	// it becomes an uncaught exception that kills the sidecar. Launchers hand
-	// off to the browser and exit quickly, so a fast non-zero exit means the
-	// handoff failed (xdg-open exits 3 when no handler is available; rundll32
-	// exits 0 even on failure, so Windows stays best-effort). If the launcher
-	// is still running after the grace window, assume the handoff worked
-	// rather than blocking on a launcher that lingers.
-	return new Promise((resolve, reject) => {
-		const graceTimer = setTimeout(resolve, 2_000);
-		spawned.once("spawn", () => {
-			spawned.unref();
-		});
-		spawned.once("error", (error) => {
-			clearTimeout(graceTimer);
-			reject(new Error(`could not open browser: ${error.message}`));
-		});
-		spawned.once("exit", (code) => {
-			clearTimeout(graceTimer);
-			if (code === 0 || code === null) {
-				resolve();
-			} else {
-				reject(new Error(`browser opener exited with code ${code}`));
-			}
-		});
-	});
-}
 
 function readProviderSettingsUpdate(
 	args: Record<string, unknown> | undefined,
@@ -485,7 +296,7 @@ function mcpTransportIdentity(name: string, record: JsonRecord): string {
 	return `${normalizedType}\u0000${url}`;
 }
 
-function removePathIfExists(
+export function removePathIfExists(
 	path: string,
 	options?: { recursive?: boolean },
 ): boolean {
@@ -497,163 +308,6 @@ function removePathIfExists(
 		recursive: options?.recursive === true,
 	});
 	return true;
-}
-
-function syncAccountContextFromResult(
-	ctx: SidecarContext,
-	manager: ProviderSettingsManager,
-	operation: string,
-	result: unknown,
-): void {
-	if (operation === "fetchMe") {
-		const user = result as ClineAccountUser | undefined;
-		if (user?.id) {
-			const identity = resolveClineAccountTelemetryIdentity(user);
-			ctx.telemetryUser = resolveDesktopTelemetryUser({
-				accountId: identity.id,
-				email: identity.email,
-				organizationId: identity.organizationId,
-			});
-			identifyAccount(ctx.telemetry, identity);
-			persistClineAccountTelemetryIdentity(manager, identity);
-			void identifyDesktopFeatureFlagsAccount(
-				{ id: user.id, email: user.email },
-				{ logger: ctx.logger, telemetry: ctx.telemetry },
-			);
-		}
-		return;
-	}
-}
-
-function syncAccountContextFromSettings(
-	ctx: SidecarContext,
-	manager: ProviderSettingsManager,
-): void {
-	const auth = manager.getProviderSettings("cline")?.auth;
-	const accountId = auth?.accountId?.trim();
-	if (!auth || !accountId) {
-		syncSignedOutAccountContext(ctx);
-		return;
-	}
-	ctx.telemetryUser = resolveDesktopTelemetryUser({
-		accountId,
-		organizationId: auth.organizationId,
-	});
-	identifyAccount(ctx.telemetry, {
-		id: accountId,
-		provider: "cline",
-		organizationId: auth.organizationId,
-		organizationName: auth.organizationName,
-		memberId: auth.memberId,
-	});
-	void identifyDesktopFeatureFlagsAccount(
-		{ id: accountId },
-		{ logger: ctx.logger, telemetry: ctx.telemetry },
-	);
-}
-
-function syncSignedOutAccountContext(ctx: SidecarContext): void {
-	const telemetryUser = resolveDesktopTelemetryUser();
-	ctx.telemetryUser = telemetryUser;
-	clearAccountTelemetryIdentity(ctx.telemetry, telemetryUser.distinctId);
-	void identifyDesktopFeatureFlagsAccount(
-		{},
-		{ logger: ctx.logger, telemetry: ctx.telemetry },
-	);
-}
-
-function mergePersistedSessionRecord(
-	sessionId: string,
-	record: JsonRecord,
-	persisted?: JsonRecord,
-): JsonRecord {
-	const metadata =
-		record.metadata && typeof record.metadata === "object"
-			? (record.metadata as JsonRecord)
-			: undefined;
-	return {
-		...(persisted ?? {}),
-		...record,
-		sessionId,
-		provider: record.provider ?? persisted?.provider ?? "",
-		model: record.model ?? persisted?.model ?? "",
-		cwd: record.cwd ?? persisted?.cwd ?? "",
-		workspaceRoot:
-			record.workspaceRoot ?? persisted?.workspaceRoot ?? persisted?.cwd ?? "",
-		prompt: record.prompt ?? persisted?.prompt ?? metadata?.prompt,
-		parentSessionId:
-			record.parentSessionId ??
-			persisted?.parentSessionId ??
-			metadata?.parentSessionId,
-		parentAgentId:
-			record.parentAgentId ??
-			persisted?.parentAgentId ??
-			metadata?.parentAgentId,
-		agentId: record.agentId ?? persisted?.agentId ?? metadata?.agentId,
-		conversationId:
-			record.conversationId ??
-			persisted?.conversationId ??
-			metadata?.conversationId,
-		isSubagent: record.isSubagent ?? persisted?.isSubagent ?? false,
-		startedAt: record.startedAt ?? persisted?.startedAt ?? record.createdAt,
-		updatedAt: record.updatedAt ?? persisted?.updatedAt,
-		metadata: {
-			...((persisted?.metadata && typeof persisted.metadata === "object"
-				? persisted.metadata
-				: {}) as JsonRecord),
-			...(metadata ?? {}),
-		},
-	};
-}
-
-async function getSessionFromSidecarManager(
-	ctx: SidecarContext,
-	sessionId: string,
-	environmentId?: string,
-): Promise<JsonRecord | undefined> {
-	const store = new SqliteSessionStore();
-	const binding = environmentId
-		? getRuntimeBinding(ctx, environmentId)
-		: await findSessionRuntimeBinding(ctx, sessionId);
-	if (binding) {
-		const session = await binding.sessionManager.get(sessionId);
-		if (session) {
-			const merged = mergePersistedSessionRecord(
-				sessionId,
-				session as unknown as JsonRecord,
-				binding.kind === "local"
-					? (store.get(sessionId) as unknown as JsonRecord | undefined)
-					: undefined,
-			);
-			return {
-				...merged,
-				environmentId: binding.environmentId,
-				remoteEnvironment:
-					binding.kind === "ssh"
-						? {
-								id: binding.environmentId,
-								name: binding.remote?.profile.name,
-								host: binding.remote?.profile.host,
-							}
-						: undefined,
-			};
-		}
-	}
-
-	const persisted =
-		!environmentId || environmentId === LOCAL_ENVIRONMENT_ID
-			? (store.get(sessionId) as unknown as JsonRecord | undefined)
-			: undefined;
-	return persisted
-		? {
-				...mergePersistedSessionRecord(sessionId, persisted, persisted),
-				environmentId: LOCAL_ENVIRONMENT_ID,
-			}
-		: undefined;
-}
-
-function isSidebarSessionWithPrompt(session: JsonRecord): boolean {
-	return typeof session.prompt === "string" && Boolean(session.prompt.trim());
 }
 
 async function listSessionsFromSidecarManager(
@@ -783,388 +437,6 @@ async function listSessionsFromSidecarManager(
 		})
 		.slice(0, max);
 }
-
-async function withSearchDeadline<T>(
-	promise: Promise<T>,
-	timeoutMs: number,
-): Promise<T> {
-	let timer: ReturnType<typeof setTimeout> | undefined;
-	try {
-		return await Promise.race([
-			promise,
-			new Promise<never>((_, reject) => {
-				timer = setTimeout(
-					() => reject(new Error("Session search timed out")),
-					timeoutMs,
-				);
-			}),
-		]);
-	} finally {
-		if (timer) clearTimeout(timer);
-	}
-}
-
-function metadataSessionSearchHits(
-	value: unknown,
-	query: string,
-): JsonRecord[] {
-	if (!Array.isArray(value)) return [];
-	const normalizedQuery = query.toLocaleLowerCase();
-	return value.flatMap((item) => {
-		if (!item || typeof item !== "object") return [];
-		const session = item as JsonRecord;
-		const metadata =
-			session.metadata && typeof session.metadata === "object"
-				? (session.metadata as JsonRecord)
-				: {};
-		const sessionId = String(session.sessionId ?? "").trim();
-		if (!sessionId) return [];
-		const rawTitle = String(
-			metadata.title ?? session.title ?? session.prompt ?? sessionId,
-		).trim();
-		const prompt = String(session.prompt ?? metadata.prompt ?? "");
-		const title = formatSessionSearchTitle(rawTitle) || sessionId;
-		const workspaceRoot = String(session.workspaceRoot ?? session.cwd ?? "");
-		const searchable = [rawTitle, prompt, workspaceRoot, session.model]
-			.join("\n")
-			.toLocaleLowerCase();
-		if (!searchable.includes(normalizedQuery)) return [];
-		return [
-			{
-				sessionId,
-				documentId: `${sessionId}:metadata`,
-				ordinal: -1,
-				role: "session",
-				startedAt: String(session.startedAt ?? session.createdAt ?? ""),
-				workspaceRoot,
-				title,
-				snippet: formatSessionSearchPreview("session", prompt || title),
-				score: 0,
-			},
-		];
-	});
-}
-
-// ---------------------------------------------------------------------------
-// Git helpers
-// ---------------------------------------------------------------------------
-
-// Resolves to git's stdout, or undefined when the command fails (e.g. the
-// workspace is not a repository). Over SSH each call is its own ssh session.
-async function runGit(
-	ctx: SidecarContext,
-	binding: ReturnType<typeof getRuntimeBinding>,
-	cwd: string,
-	args: string[],
-): Promise<string | undefined> {
-	if (binding.kind === "ssh") {
-		const remote = ctx.remoteEnvironments;
-		if (!remote) throw new Error("Remote environment service is unavailable");
-		const result = await remote
-			.run(binding.environmentId, { command: "git", args, cwd })
-			.catch(() => undefined);
-		return result?.stdout;
-	}
-	const result = await execFileAsync("git", args, {
-		cwd,
-		encoding: "utf8",
-	}).catch(() => undefined);
-	return result?.stdout;
-}
-
-async function currentGitBranch(
-	ctx: SidecarContext,
-	binding: ReturnType<typeof getRuntimeBinding>,
-	cwd?: string,
-): Promise<string | undefined> {
-	const targetCwd = cwd?.trim() || binding.workspaceRoot;
-	const current = await runGit(ctx, binding, targetCwd, [
-		"branch",
-		"--show-current",
-	]);
-	return current?.trim() || undefined;
-}
-
-async function listGitBranches(
-	ctx: SidecarContext,
-	binding: ReturnType<typeof getRuntimeBinding>,
-	cwd?: string,
-): Promise<{ current?: string; branches?: string[] }> {
-	const targetCwd = cwd?.trim() || binding.workspaceRoot;
-	const [current, branchesOutput] = await Promise.all([
-		currentGitBranch(ctx, binding, targetCwd),
-		runGit(ctx, binding, targetCwd, [
-			"for-each-ref",
-			"--format=%(refname:short)",
-			"refs/heads",
-		]),
-	]);
-	const branches = (branchesOutput ?? "")
-		.split("\n")
-		.map((value) => value.trim())
-		.filter(Boolean);
-	return { current, branches };
-}
-
-/** Where task worktrees live; honors `CLINE_DIR` like the rest of the Cline dir. */
-function taskWorktreesRoot(): string {
-	return join(resolveClineDir(), "worktrees");
-}
-
-/**
- * Creates a git worktree for the repo containing `cwd` and checks out a fresh
- * branch in it, so a task can run isolated from the user's working tree.
- * Mirrors the CLI's `--worktree` layout: `~/.cline/worktrees/<id>/<repo>`.
- */
-async function createGitWorktree(
-	cwd: string,
-): Promise<{ path: string; branch: string }> {
-	const { stdout } = await execFileAsync(
-		"git",
-		["rev-parse", "--show-toplevel"],
-		{ cwd, encoding: "utf8" },
-	).catch(() => {
-		throw new Error(`Not a git repository: ${cwd}`);
-	});
-	const repoRoot = stdout.trim();
-	const id = randomUUID().replaceAll("-", "").slice(0, 5);
-	const branch = `cline/${id}`;
-	const worktreePath = join(
-		taskWorktreesRoot(),
-		id,
-		basename(repoRoot) || "workspace",
-	);
-	mkdirSync(dirname(worktreePath), { recursive: true });
-	await execFileAsync(
-		"git",
-		["-C", repoRoot, "worktree", "add", "-b", branch, worktreePath, "HEAD"],
-		{ encoding: "utf8" },
-	);
-	return { path: worktreePath, branch };
-}
-
-/** True for paths of the exact `~/.cline/worktrees/<id>/<repo>` shape. */
-function isTaskWorktreePath(path: string): boolean {
-	return path.length > 0 && dirname(dirname(path)) === taskWorktreesRoot();
-}
-
-/**
- * Removes a worktree created by `createGitWorktree`, discarding any
- * uncommitted work in it, and deletes its `cline/<id>` branch. Only that
- * generated branch is deleted: if the task switched the worktree to another
- * branch, that branch (and its commits) is kept. Paths outside
- * `~/.cline/worktrees` are left alone. Best-effort: failures are logged.
- */
-async function removeTaskWorktree(
-	ctx: SidecarContext,
-	worktreePath: string,
-): Promise<{ path: string; repoRoot?: string }> {
-	const git = (args: string[]) =>
-		execFileAsync("git", ["-C", worktreePath, ...args], {
-			encoding: "utf8",
-		}).then((result) => result.stdout.trim());
-	const branch = `cline/${basename(dirname(worktreePath))}`;
-	let repoRoot: string | undefined;
-	try {
-		const commonDir = await git([
-			"rev-parse",
-			"--path-format=absolute",
-			"--git-common-dir",
-		]);
-		repoRoot = dirname(commonDir);
-		await git(["worktree", "remove", "--force", worktreePath]);
-		await execFileAsync("git", ["-C", repoRoot, "branch", "-D", branch], {
-			encoding: "utf8",
-		}).catch(() => undefined);
-	} catch (error) {
-		ctx.logger?.error?.("Failed to remove task worktree", {
-			worktreePath,
-			error,
-		});
-	}
-	// The `<id>` directory that held the worktree.
-	removePathIfExists(dirname(worktreePath), { recursive: true });
-	return { path: worktreePath, repoRoot };
-}
-
-const REMOTE_FILE_SEARCH_OUTPUT_LIMIT_BYTES = 256 * 1024;
-const REMOTE_FILE_SEARCH_SCRIPT =
-	"if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then " +
-	"git -c core.quotePath=false ls-files --cached --others --exclude-standard; " +
-	"else find . -type d '(' -name .git -o -name node_modules ')' -prune -o -type f -print; fi | " +
-	`head -c ${REMOTE_FILE_SEARCH_OUTPUT_LIMIT_BYTES}`;
-
-async function searchRemoteWorkspaceFiles(
-	ctx: SidecarContext,
-	binding: ReturnType<typeof getRuntimeBinding>,
-	args?: Record<string, unknown>,
-): Promise<string[]> {
-	if (binding.kind !== "ssh" || !ctx.remoteEnvironments) {
-		return await searchWorkspaceFiles(
-			{ localWorkspaceRoot: binding.workspaceRoot },
-			args,
-		);
-	}
-	const root =
-		typeof args?.workspaceRoot === "string" && args.workspaceRoot.trim()
-			? args.workspaceRoot.trim()
-			: binding.workspaceRoot;
-	const query =
-		typeof args?.query === "string" ? args.query.trim().toLowerCase() : "";
-	const limit =
-		typeof args?.limit === "number" && Number.isFinite(args.limit)
-			? Math.max(1, Math.min(50, Math.trunc(args.limit)))
-			: 10;
-	const result = await ctx.remoteEnvironments.run(binding.environmentId, {
-		command: "sh",
-		args: ["-c", REMOTE_FILE_SEARCH_SCRIPT],
-		cwd: root,
-	});
-	// A byte cap can split a path. Discard the incomplete final record.
-	const output = result.stdout.slice(0, result.stdout.lastIndexOf("\n") + 1);
-	const rank = (path: string): number => {
-		if (!query) return 3;
-		const lower = path.toLowerCase();
-		if (lower.startsWith(query)) return 0;
-		if (lower.includes(`/${query}`)) return 1;
-		if (lower.includes(query)) return 2;
-		return Number.POSITIVE_INFINITY;
-	};
-	return output
-		.split("\n")
-		.map((path) => path.trim().replace(/^\.\//, ""))
-		.filter(Boolean)
-		.map((path) => ({ path, rank: rank(path) }))
-		.filter((entry) => Number.isFinite(entry.rank))
-		.sort((left, right) =>
-			left.rank === right.rank
-				? left.path.localeCompare(right.path)
-				: left.rank - right.rank,
-		)
-		.slice(0, limit)
-		.map((entry) => entry.path);
-}
-
-// Directory browsing is intentionally bounded at both the entry and transport
-// levels. Remote directory names are NUL-delimited so whitespace and shell
-// metacharacters remain data, and the selected path is passed as a positional
-// argument through RemoteEnvironmentService.run rather than interpolated into
-// the static shell program.
-const WORKSPACE_DIRECTORY_ENTRY_LIMIT = 200;
-const REMOTE_DIRECTORY_OUTPUT_LIMIT_BYTES = 256 * 1024;
-const REMOTE_DIRECTORY_LIST_SCRIPT =
-	`find -L "$1" -mindepth 1 -maxdepth 1 -type d -print0 | ` +
-	`head -c ${REMOTE_DIRECTORY_OUTPUT_LIMIT_BYTES}`;
-
-type WorkspaceDirectoryListResult = {
-	environmentId: string;
-	currentPath: string;
-	parentPath: string | null;
-	entries: Array<{ name: string; path: string }>;
-	truncated: boolean;
-};
-
-function parentLocalPath(path: string): string | null {
-	const parent = dirname(path);
-	return parent === path ? null : parent;
-}
-
-function parentRemotePath(path: string): string | null {
-	const parent = posix.dirname(path);
-	return parent === path ? null : parent;
-}
-
-async function listWorkspaceDirectories(
-	ctx: SidecarContext,
-	environmentId: string,
-	path?: string,
-): Promise<WorkspaceDirectoryListResult> {
-	const binding = getRuntimeBinding(ctx, environmentId);
-	const requestedPath = path && path.trim().length > 0 ? path : undefined;
-	if (binding.kind === "local") {
-		const currentPath = realpathSync(requestedPath || homedir());
-		if (!statSync(currentPath).isDirectory()) {
-			throw new Error(`Workspace path is not a directory: ${currentPath}`);
-		}
-		const directories = readdirSync(currentPath, { withFileTypes: true })
-			.filter((entry) => {
-				if (entry.isDirectory()) return true;
-				if (!entry.isSymbolicLink()) return false;
-				try {
-					return statSync(join(currentPath, entry.name)).isDirectory();
-				} catch {
-					return false;
-				}
-			})
-			.map((entry) => ({
-				name: entry.name,
-				path: join(currentPath, entry.name),
-			}))
-			.sort(
-				(left, right) =>
-					left.name.localeCompare(right.name) ||
-					left.path.localeCompare(right.path),
-			);
-		return {
-			environmentId: binding.environmentId,
-			currentPath,
-			parentPath: parentLocalPath(currentPath),
-			entries: directories.slice(0, WORKSPACE_DIRECTORY_ENTRY_LIMIT),
-			truncated: directories.length > WORKSPACE_DIRECTORY_ENTRY_LIMIT,
-		};
-	}
-
-	const remote = ctx.remoteEnvironments;
-	if (!remote) throw new Error("Remote environment service is unavailable");
-	const home = binding.remote?.homeDir ?? binding.workspaceRoot;
-	const canonicalResult = await remote.run(binding.environmentId, {
-		command: "pwd",
-		args: ["-P"],
-		cwd: requestedPath || home,
-	});
-	const currentPath = canonicalResult.stdout.replace(/\r?\n$/, "");
-	if (!currentPath.startsWith("/") || /[\0\r\n]/.test(currentPath)) {
-		throw new Error("SSH host returned an invalid canonical directory path");
-	}
-	const listResult = await remote.run(binding.environmentId, {
-		command: "sh",
-		args: [
-			"-c",
-			REMOTE_DIRECTORY_LIST_SCRIPT,
-			"cline-list-workspace-directories",
-			currentPath,
-		],
-	});
-	const outputEndedAtBoundary =
-		listResult.stdout.length === 0 || listResult.stdout.endsWith("\0");
-	const encodedPaths = listResult.stdout.split("\0");
-	if (encodedPaths.at(-1) === "" || !outputEndedAtBoundary) {
-		encodedPaths.pop();
-	}
-	const paths = Array.from(new Set(encodedPaths.filter(Boolean))).sort((a, b) =>
-		a.localeCompare(b),
-	);
-	return {
-		environmentId: binding.environmentId,
-		currentPath,
-		parentPath: parentRemotePath(currentPath),
-		entries: paths
-			.slice(0, WORKSPACE_DIRECTORY_ENTRY_LIMIT)
-			.map((entryPath) => ({
-				name: posix.basename(entryPath),
-				path: entryPath,
-			})),
-		truncated:
-			paths.length > WORKSPACE_DIRECTORY_ENTRY_LIMIT ||
-			!outputEndedAtBoundary ||
-			Buffer.byteLength(listResult.stdout) >=
-				REMOTE_DIRECTORY_OUTPUT_LIMIT_BYTES,
-	};
-}
-
-// ---------------------------------------------------------------------------
-// Routine schedule helpers (in-process via shared hub server)
-// ---------------------------------------------------------------------------
 
 function toPositiveInt(value: unknown): number | undefined {
 	if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
@@ -1670,212 +942,6 @@ async function listUserInstructionConfigs(
 
 // ---------------------------------------------------------------------------
 // Native OS commands
-// ---------------------------------------------------------------------------
-
-function openFileInEditor(filePath: string): void {
-	const platform = process.platform;
-	const cmd =
-		platform === "darwin" ? "open" : platform === "win32" ? "cmd" : "xdg-open";
-	const cmdArgs =
-		platform === "win32" ? ["/c", "start", "", filePath] : [filePath];
-	const child = spawn(cmd, cmdArgs, { stdio: "ignore", detached: true });
-	// An unhandled child error event would crash the sidecar process.
-	child.once("error", () => {});
-	child.unref();
-}
-
-// The macOS app shell launches the sidecar with a minimal GUI PATH
-// (/usr/bin:/bin:...), so editor CLIs installed under /usr/local/bin or
-// /opt/homebrew/bin are often not resolvable. `macApps` lets `open -a`
-// find the app bundle regardless of PATH.
-interface CodeEditorDefinition {
-	id: string;
-	label: string;
-	cli: string;
-	macApps: string[];
-}
-
-// Order doubles as the auto-open preference when no editor is requested.
-const CODE_EDITOR_CATALOG: readonly CodeEditorDefinition[] = [
-	{
-		id: "vscode",
-		label: "VS Code",
-		cli: "code",
-		macApps: ["Visual Studio Code"],
-	},
-	{ id: "cursor", label: "Cursor", cli: "cursor", macApps: ["Cursor"] },
-	{ id: "windsurf", label: "Windsurf", cli: "windsurf", macApps: ["Windsurf"] },
-	{ id: "zed", label: "Zed", cli: "zed", macApps: ["Zed"] },
-	{
-		id: "vscode-insiders",
-		label: "VS Code Insiders",
-		cli: "code-insiders",
-		macApps: ["Visual Studio Code - Insiders"],
-	},
-	{
-		id: "sublime",
-		label: "Sublime Text",
-		cli: "subl",
-		macApps: ["Sublime Text"],
-	},
-	{
-		id: "intellijidea",
-		label: "IntelliJ IDEA",
-		cli: "idea",
-		macApps: ["IntelliJ IDEA", "IntelliJ IDEA CE"],
-	},
-	{ id: "xcode", label: "Xcode", cli: "xed", macApps: ["Xcode"] },
-];
-
-async function findExecutableOnPath(name: string): Promise<string | null> {
-	try {
-		const locator = process.platform === "win32" ? "where" : "which";
-		const { stdout } = await execFileAsync(locator, [name], {
-			encoding: "utf8",
-		});
-		return stdout.split("\n")[0]?.trim() || null;
-	} catch {
-		return null;
-	}
-}
-
-// cmd.exe re-parses metacharacters inside arguments even when quoted (the
-// reason Node refuses to spawn .cmd files without a shell), so strings that
-// could smuggle a second command must never reach it.
-const WINDOWS_CMD_UNSAFE_PATTERN = /[&|^<>%!"\r\n]/;
-
-function isMacAppInstalled(app: string): boolean {
-	return (
-		existsSync(`/Applications/${app}.app`) ||
-		existsSync(join(homedir(), "Applications", `${app}.app`))
-	);
-}
-
-// Installed editors change rarely; cache briefly so composer UI refreshes do
-// not re-run a batch of `which` lookups on every open.
-const EDITOR_CATALOG_CACHE_TTL_MS = 60_000;
-let editorCatalogCache: {
-	fetchedAt: number;
-	editors: Array<{ id: string; label: string }>;
-} | null = null;
-
-/** Editors the current machine can actually launch, in catalog order. */
-async function listAvailableCodeEditors(): Promise<
-	Array<{ id: string; label: string }>
-> {
-	const now = Date.now();
-	if (
-		editorCatalogCache &&
-		now - editorCatalogCache.fetchedAt < EDITOR_CATALOG_CACHE_TTL_MS
-	) {
-		return editorCatalogCache.editors;
-	}
-	const availability = await Promise.all(
-		CODE_EDITOR_CATALOG.map(
-			async (editor) =>
-				(await findExecutableOnPath(editor.cli)) !== null ||
-				(process.platform === "darwin" &&
-					editor.macApps.some(isMacAppInstalled)),
-		),
-	);
-	const editors = CODE_EDITOR_CATALOG.filter(
-		(_, index) => availability[index],
-	).map(({ id, label }) => ({ id, label }));
-	editorCatalogCache = { fetchedAt: now, editors };
-	return editors;
-}
-
-/** Launches `executable filePath` detached; false if the CLI is unusable. */
-function launchEditorCli(executable: string, filePath: string): boolean {
-	// Windows `where` resolves editor CLIs to .cmd/.bat shims, which
-	// spawn() cannot launch directly — route those through cmd.exe.
-	const isWindowsShim =
-		process.platform === "win32" && /\.(cmd|bat)$/i.test(executable);
-	if (isWindowsShim && WINDOWS_CMD_UNSAFE_PATTERN.test(executable)) {
-		return false;
-	}
-	const child = isWindowsShim
-		? spawn("cmd", ["/c", executable, filePath], {
-				stdio: "ignore",
-				detached: true,
-			})
-		: spawn(executable, [filePath], {
-				stdio: "ignore",
-				detached: true,
-			});
-	// Spawn failures surface as async error events; without a listener
-	// they crash the sidecar. Fall back to the OS default opener so the
-	// click still opens the file.
-	child.once("error", () => {
-		openFileInEditor(filePath);
-	});
-	child.unref();
-	return true;
-}
-
-async function launchMacApp(app: string, filePath: string): Promise<boolean> {
-	try {
-		await execFileAsync("open", ["-a", app, filePath]);
-		return true;
-	} catch {
-		return false;
-	}
-}
-
-/** Returns the launcher that handled the file, for logging/UI feedback. */
-async function openFileInCodeEditor(
-	filePath: string,
-	editorId?: string,
-): Promise<string> {
-	if (
-		process.platform === "win32" &&
-		WINDOWS_CMD_UNSAFE_PATTERN.test(filePath)
-	) {
-		throw new Error(
-			"File path contains characters that cannot be passed safely to the Windows shell",
-		);
-	}
-	if (editorId && editorId !== "default") {
-		const editor = CODE_EDITOR_CATALOG.find((entry) => entry.id === editorId);
-		if (!editor) {
-			throw new Error(`Unknown editor: ${editorId}`);
-		}
-		const executable = await findExecutableOnPath(editor.cli);
-		if (executable && launchEditorCli(executable, filePath)) {
-			return editor.label;
-		}
-		if (process.platform === "darwin") {
-			for (const app of editor.macApps) {
-				if (await launchMacApp(app, filePath)) {
-					return editor.label;
-				}
-			}
-		}
-		throw new Error(`${editor.label} is not available on this machine`);
-	}
-	if (!editorId) {
-		for (const editor of CODE_EDITOR_CATALOG) {
-			const executable = await findExecutableOnPath(editor.cli);
-			if (executable && launchEditorCli(executable, filePath)) {
-				return editor.cli;
-			}
-		}
-		if (process.platform === "darwin") {
-			for (const editor of CODE_EDITOR_CATALOG) {
-				for (const candidate of editor.macApps) {
-					if (await launchMacApp(candidate, filePath)) {
-						return candidate;
-					}
-				}
-			}
-		}
-	}
-	openFileInEditor(filePath);
-	return "system default";
-}
-
-// ---------------------------------------------------------------------------
-// Main command router
 // ---------------------------------------------------------------------------
 
 export async function handleCommand(
@@ -3740,3 +2806,47 @@ export async function handleCommand(
 
 	throw new Error(`unsupported desktop command: ${command}`);
 }
+export function mergePersistedSessionRecord(
+	sessionId: string,
+	record: JsonRecord,
+	persisted?: JsonRecord,
+): JsonRecord {
+	const metadata =
+		record.metadata && typeof record.metadata === "object"
+			? (record.metadata as JsonRecord)
+			: undefined;
+	return {
+		...(persisted ?? {}),
+		...record,
+		sessionId,
+		provider: record.provider ?? persisted?.provider ?? "",
+		model: record.model ?? persisted?.model ?? "",
+		cwd: record.cwd ?? persisted?.cwd ?? "",
+		workspaceRoot:
+			record.workspaceRoot ?? persisted?.workspaceRoot ?? persisted?.cwd ?? "",
+		prompt: record.prompt ?? persisted?.prompt ?? metadata?.prompt,
+		parentSessionId:
+			record.parentSessionId ??
+			persisted?.parentSessionId ??
+			metadata?.parentSessionId,
+		parentAgentId:
+			record.parentAgentId ??
+			persisted?.parentAgentId ??
+			metadata?.parentAgentId,
+		agentId: record.agentId ?? persisted?.agentId ?? metadata?.agentId,
+		conversationId:
+			record.conversationId ??
+			persisted?.conversationId ??
+			metadata?.conversationId,
+		isSubagent: record.isSubagent ?? persisted?.isSubagent ?? false,
+		startedAt: record.startedAt ?? persisted?.startedAt ?? record.createdAt,
+		updatedAt: record.updatedAt ?? persisted?.updatedAt,
+		metadata: {
+			...((persisted?.metadata && typeof persisted.metadata === "object"
+				? persisted.metadata
+				: {}) as JsonRecord),
+			...(metadata ?? {}),
+		},
+	};
+}
+
