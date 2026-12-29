@@ -42,7 +42,7 @@ jobs:
       contents: write
       id-token: write
     if: |
-      github.repository == 'cline/cline' &&
+      github.repository == 'paulocymbaum/severin' &&
       github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch' &&
       github.event.inputs.publish_target == 'main' &&
@@ -165,16 +165,16 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           EXPECTED=(
-            "@cline/cli-darwin-arm64"
-            "@cline/cli-darwin-x64"
-            "@cline/cli-linux-arm64"
-            "@cline/cli-linux-x64"
-            "@cline/cli-windows-arm64"
-            "@cline/cli-windows-x64"
+            "@severin/cli-darwin-arm64"
+            "@severin/cli-darwin-x64"
+            "@severin/cli-linux-arm64"
+            "@severin/cli-linux-x64"
+            "@severin/cli-windows-arm64"
+            "@severin/cli-windows-x64"
           )
 
           for package_name in "${EXPECTED[@]}"; do
-            dir="apps/cli/dist/${package_name#@cline/}"
+            dir="apps/cli/dist/${package_name#@severin/}"
             if [ ! -f "$dir/package.json" ]; then
               echo "Missing package manifest: $dir/package.json"
               exit 1
@@ -303,7 +303,7 @@ jobs:
       contents: read
       id-token: write
     if: |
-      github.repository == 'cline/cline' &&
+      github.repository == 'paulocymbaum/severin' &&
       github.ref == 'refs/heads/main' &&
       (
         github.event_name == 'schedule' ||
@@ -437,16 +437,16 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           EXPECTED=(
-            "@cline/cli-darwin-arm64"
-            "@cline/cli-darwin-x64"
-            "@cline/cli-linux-arm64"
-            "@cline/cli-linux-x64"
-            "@cline/cli-windows-arm64"
-            "@cline/cli-windows-x64"
+            "@severin/cli-darwin-arm64"
+            "@severin/cli-darwin-x64"
+            "@severin/cli-linux-arm64"
+            "@severin/cli-linux-x64"
+            "@severin/cli-windows-arm64"
+            "@severin/cli-windows-x64"
           )
 
           for package_name in "${EXPECTED[@]}"; do
-            dir="apps/cli/dist/${package_name#@cline/}"
+            dir="apps/cli/dist/${package_name#@severin/}"
             if [ ! -f "$dir/package.json" ]; then
               echo "Missing package manifest: $dir/package.json"
               exit 1

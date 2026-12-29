@@ -41,7 +41,7 @@ jobs:
   validate:
     name: Validate release tag
     if: |
-      github.repository == 'cline/cline' &&
+      github.repository == 'paulocymbaum/severin' &&
       github.ref == 'refs/heads/main' &&
       github.event.inputs.confirm_publish == 'publish' &&
       !endsWith(github.actor, '[bot]')
@@ -481,7 +481,7 @@ jobs:
       # --target, --minify and telemetry defines, on the OS it will run on —
       # against an isolated Hub, and require its ready line plus a healthy
       # /health. Desktop 0.0.31 shipped a sidecar whose Hub daemon loaded a
-      # second copy of @cline/core with a different build id, so the app
+      # second copy of @severin/core with a different build id, so the app
       # retired its own Hub on every launch and never got past "backend
       # unavailable". PR CI runs this same test on ubuntu against a plain
       # `bun build --compile`, which catches that resolution class but not a

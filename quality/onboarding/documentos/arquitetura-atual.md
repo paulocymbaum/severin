@@ -1,4 +1,4 @@
-# Arquitetura atual — Severin [RASCUNHO — validar com o dono]
+# Arquitetura atual — Severin [APROVADO — dono, 2026-12-29]
 
 Monorepo Bun 1.4.2 (runtime Node >=22), TypeScript, Biome, husky+lint-staged, CI GH Actions herdado do upstream.
 

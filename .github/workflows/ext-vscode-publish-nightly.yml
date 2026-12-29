@@ -46,7 +46,7 @@ permissions: {}
 
 jobs:
   test:
-    if: github.repository == 'cline/cline'
+    if: github.repository == 'paulocymbaum/severin'
     permissions:
       contents: read
       pull-requests: read
@@ -61,7 +61,7 @@ jobs:
     # This `if` is advisory because a dispatched branch runs its own copy of this
     # file; the enforced gate is the PublishNightly environment's deployment-branch
     # policy, which must also allow only main.
-    if: github.repository == 'cline/cline' && github.ref == 'refs/heads/main'
+    if: github.repository == 'paulocymbaum/severin' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: PublishNightly
 
