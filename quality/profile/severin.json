@@ -31,6 +31,7 @@
       {
         "root": "sdk/packages",
         "label": "SDK",
+        "bunTests": true,
         "build": { "tool": "bun", "args": ["run", "build:sdk"], "cwd": "." },
         "vitestHint": "bun -F @cline/<pkg> test"
       }

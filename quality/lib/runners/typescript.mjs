@@ -132,6 +132,49 @@ function vitestGate(out, budget, { dir, files, full, scope, hint }) {
   out.push(testResult(r, scope, summary));
 }
 
+/** Comando de teste bun do pacote: script "test" ou, na falta dele, "test:unit". Null sem script/nome. */
+export function bunTestCommand(pkg) {
+  const scripts = pkg && pkg.scripts;
+  if (!scripts) return null;
+  const name = pkg.name;
+  if (!name) return null;
+  const tem = (s) => typeof scripts[s] === 'string' && scripts[s].trim().length > 0;
+  const script = tem('test') ? 'test' : tem('test:unit') ? 'test:unit' : null;
+  if (!script) return null;
+  return { script, args: ['-F', name, script] };
+}
+
+const PKG_JSON = new Map(); // arquivo → conteúdo parseado (cache por processo)
+
+function pacoteDo(dir) {
+  const file = path.join(repoRoot(), dir, 'package.json');
+  if (!PKG_JSON.has(file)) {
+    let pkg = null;
+    try { pkg = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { pkg = null; }
+    PKG_JSON.set(file, pkg);
+  }
+  return PKG_JSON.get(file);
+}
+
+/** Testes bun do pacote tocado (`bun -F <pkg> test`) — opt-in `runnerTs.workspaces[].bunTests`.
+ * Falha aberta: sem bun = aviso; sem script de teste = aviso; nunca bloqueia por ferramenta ausente. */
+function bunTestsGate(out, budget, { dir, scope, ws }) {
+  if (!ws || ws.bunTests !== true) return;
+  const bun = which('bun');
+  if (!bun) {
+    out.push(result('ferramentas', 'warn', 'tool.missing', { tool: 'bun', impact: `Testes bun de ${scope} não executados.` }));
+    return;
+  }
+  const cmd = bunTestCommand(pacoteDo(dir));
+  if (!cmd) {
+    out.push(result('testes', 'warn', 'tests.none', { scope, detail: 'sem script test/test:unit no package.json' }));
+    return;
+  }
+  const r = step(out, budget, `bun ${cmd.script} ${scope}`, bun, cmd.args, { cwd: repoRoot(), capMs: 300_000 });
+  if (!r) return;
+  out.push(testResult(r, scope, `bun -F ${cmd.script}`));
+}
+
 // ================================================================ OCR (pnpm workspace)
 const TS_WORKSPACES = (PROFILE.runnerTs && PROFILE.runnerTs.workspaces) || [];
 
@@ -182,6 +225,7 @@ export function ocrRoutine(entries, out, budget, full) {
     const files = pkgs.get(p);
     tscGate(out, budget, { dir, prefix: dir, touched: new Set(files.map((e) => e.path)), scope: `${ws.label} ${p}` });
     vitestGate(out, budget, { dir, files, full, scope: `${ws.label} ${p}`, hint: ws.vitestHint });
+    bunTestsGate(out, budget, { dir, scope: `${ws.label} ${p}`, ws });
   }
   if (pkgs.has('python') || full) workspacePython(out, budget, ws);
   if (full) workspaceRouterScan(out, ws);
