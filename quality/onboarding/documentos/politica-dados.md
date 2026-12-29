@@ -1,4 +1,4 @@
-# Política de dados — Severin [RASCUNHO — validar com o dono]
+# Política de dados — Severin [APROVADO — dono, 2026-12-29]
 
 - **Segredos**: chaves de provedor LLM fluem só em runtime, via config local do usuário (fora do repo) ou env (`ANTHROPIC_API_KEY`, `CLINE_API_KEY`, `OPENROUTER_API_KEY`). Nunca commitar `.env`, token ou credencial.
 - **PII**: o repositório não trata dados pessoais; sem `.env` versionado, sem bancos de dados de usuário no tree. Pack `pii-br` do harness permanece ativo como defesa (CPF/CNPJ literal reprova em diff).
