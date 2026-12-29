@@ -62,9 +62,17 @@ const mockVSCodeDarkTheme = {
 	"--vscode-icon-foreground": "#CCCCCC",
 	"--popover-foreground": "#D4D4D4",
 	"--vscode-problemsErrorIcon-foreground": "#be1100",
+	"--severin-accent": "#22d3ee",
+	"--severin-accent-hover": "#67e8f9",
+	"--severin-accent-foreground": "#05242b",
+	"--severin-ring": "#22d3ee66",
 }
 
 const mockVSCodeLightTheme = {
+	"--severin-accent": "#0891b2",
+	"--severin-accent-hover": "#0e7490",
+	"--severin-accent-foreground": "#f0fdff",
+	"--severin-ring": "#0891b266",
 	"--vscode-editor-background": "#FFFFFF",
 	"--vscode-editor-foreground": "#000000",
 	"--vscode-sideBar-background": "#F3F3F3",

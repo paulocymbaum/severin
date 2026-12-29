@@ -15,12 +15,15 @@ export const CLINE_PASS_PROVIDER_ID = "cline-pass"
  * organization disallows.
  */
 export function useClinePassPromo() {
-	const { apiConfiguration, environment, navigateToSettings, remoteConfigSettings, mode, planActSeparateModelsSetting } =
-		useExtensionState()
+	// Severin fork: ClinePass promos are always off — the subscription is
+	// operated by upstream Cline, not this fork. The provider itself stays
+	// selectable in settings for users who already have an account.
+	const CLINE_PASS_PROMOS_ENABLED = false as const
+	const { apiConfiguration, navigateToSettings, remoteConfigSettings, mode, planActSeparateModelsSetting } = useExtensionState()
 	const { clineUser } = useClineAuth()
 	const { handleModeFieldChange } = useApiConfigurationHandlers()
 
-	const isSelfHostedOrUnknown = !environment || environment === "selfHosted"
+	const isSelfHostedOrUnknown = !CLINE_PASS_PROMOS_ENABLED
 	const remoteProviders: string[] = remoteConfigSettings?.remoteConfiguredProviders || []
 	const isBlockedByRemoteConfig = remoteProviders.length > 0 && !remoteProviders.includes(CLINE_PASS_PROVIDER_ID)
 	const isClinePassEnabled = !isSelfHostedOrUnknown && !isBlockedByRemoteConfig

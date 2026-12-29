@@ -48,9 +48,11 @@ describe("useClinePassPromo", () => {
 		mockExtensionState()
 	})
 
-	it("is enabled when no remote config restricts providers", () => {
+	// Severin fork: ClinePass promos are hard-disabled upstream-service-off,
+	// so every environment/remote-config combination resolves to disabled.
+	it("is always disabled regardless of remote config (Severin fork)", () => {
 		const { result } = renderHook(() => useClinePassPromo())
-		expect(result.current.isClinePassEnabled).toBe(true)
+		expect(result.current.isClinePassEnabled).toBe(false)
 	})
 
 	it("is disabled in self-hosted mode", () => {
@@ -71,10 +73,10 @@ describe("useClinePassPromo", () => {
 		expect(result.current.isClinePassEnabled).toBe(false)
 	})
 
-	it("stays enabled when the org remote config includes cline-pass", () => {
+	it("stays disabled even when the org remote config includes cline-pass (Severin fork)", () => {
 		mockExtensionState({ remoteConfigSettings: { remoteConfiguredProviders: ["anthropic", "cline-pass"] } })
 		const { result } = renderHook(() => useClinePassPromo())
-		expect(result.current.isClinePassEnabled).toBe(true)
+		expect(result.current.isClinePassEnabled).toBe(false)
 	})
 
 	it("detects when either mode already uses the ClinePass provider", () => {
