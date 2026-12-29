@@ -136,7 +136,7 @@
       "name": "@cline/example-cli-agent",
       "version": "0.0.0",
       "dependencies": {
-        "@cline/sdk": "workspace:*",
+        "@severin/sdk": "workspace:*",
         "zod": "^4.3.6",
       },
       "devDependencies": {
@@ -147,7 +147,7 @@
       "name": "@cline/example-cline-core-cli-agent",
       "version": "0.0.0",
       "dependencies": {
-        "@cline/sdk": "workspace:*",
+        "@severin/sdk": "workspace:*",
       },
       "devDependencies": {
         "typescript": "^5.9.3",
@@ -157,7 +157,7 @@
       "name": "@cline/example-code-review-bot",
       "version": "0.0.0",
       "dependencies": {
-        "@cline/sdk": "workspace:*",
+        "@severin/sdk": "workspace:*",
         "zod": "^4.3.6",
       },
       "devDependencies": {
@@ -270,7 +270,7 @@
       "name": "@cline/example-multi-agent",
       "version": "0.0.0",
       "dependencies": {
-        "@cline/sdk": "workspace:*",
+        "@severin/sdk": "workspace:*",
       },
       "devDependencies": {
         "typescript": "^5.9.3",
@@ -280,7 +280,7 @@
       "name": "@cline/example-quickstart",
       "version": "0.0.0",
       "dependencies": {
-        "@cline/sdk": "workspace:*",
+        "@severin/sdk": "workspace:*",
       },
       "devDependencies": {
         "typescript": "^5.9.3",
@@ -739,7 +739,7 @@
       ],
     },
     "sdk/packages/sdk": {
-      "name": "@cline/sdk",
+      "name": "@severin/sdk",
       "version": "0.0.92",
       "dependencies": {
         "@severin/core": "workspace:*",
@@ -1110,8 +1110,6 @@
     "@cline/example-quickstart": ["@cline/example-quickstart@workspace:apps/examples/quickstart"],
 
     "@cline/menubar": ["@cline/menubar@workspace:apps/examples/menubar"],
-
-    "@cline/sdk": ["@cline/sdk@workspace:sdk/packages/sdk"],
 
     "@cline/vscode": ["@cline/vscode@workspace:apps/examples/vscode"],
 
@@ -2276,6 +2274,8 @@
     "@severin/core": ["@severin/core@workspace:sdk/packages/core"],
 
     "@severin/llms": ["@severin/llms@workspace:sdk/packages/llms"],
+
+    "@severin/sdk": ["@severin/sdk@workspace:sdk/packages/sdk"],
 
     "@severin/shared": ["@severin/shared@workspace:sdk/packages/shared"],
 

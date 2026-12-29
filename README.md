@@ -107,7 +107,7 @@ the JetBrains family.
 Build your own AI agents and integrations powered by the same engine that runs the CLI, desktop app, VS Code extension, and JetBrains plugin. Custom tools, multi-agent teams, connectors, scheduled automations, and more.
 
 ```
-npm install @cline/sdk
+npm install @severin/sdk
 ```
 
 <a href="https://docs.cline.bot/cline-sdk/overview">Documentation</a>
@@ -169,7 +169,7 @@ Cline is not locked to a single AI provider. Use whichever model fits your workf
 Extend Cline's capabilities with plugins. Using the SDK, register tools and lifecycle hooks programmatically through the plugin system for logging, auditing, policy enforcement, or adding domain-specific capabilities. Simple plugin example below.
 
 ```typescript
-import { Agent, createTool } from "@cline/sdk"
+import { Agent, createTool } from "@severin/sdk"
 
 const deployTool = createTool({
   name: "deploy",

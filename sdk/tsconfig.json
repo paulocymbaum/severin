@@ -30,7 +30,7 @@
 			],
 			"@severin/llms": ["./packages/llms/src/index.ts"],
 			"@severin/llms/browser": ["./packages/llms/src/index.browser.ts"],
-			"@cline/sdk": ["./packages/sdk/src/index.ts"],
+			"@severin/sdk": ["./packages/sdk/src/index.ts"],
 			"@severin/shared": ["./packages/shared/src/index.ts"],
 			"@severin/shared/automation": ["./packages/shared/src/automation/index.ts"],
 			"@severin/shared/browser": ["./packages/shared/src/index.browser.ts"],
