@@ -1,4 +1,4 @@
-import { LangfuseAttributesSpanProcessor } from "@cline/llms";
+import { LangfuseAttributesSpanProcessor } from "@severin/llms";
 import type {
 	BasicLogger,
 	ITelemetryService,

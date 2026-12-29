@@ -15,8 +15,8 @@ const gatewayMock = vi.hoisted(() => {
 	};
 });
 
-vi.mock("@cline/llms", async (importOriginal) => {
-	const original = await importOriginal<typeof import("@cline/llms")>();
+vi.mock("@severin/llms", async (importOriginal) => {
+	const original = await importOriginal<typeof import("@severin/llms")>();
 	return {
 		createGateway: gatewayMock.createGateway,
 		MODEL_COLLECTIONS_BY_PROVIDER_ID: {},
@@ -600,7 +600,7 @@ describe("createAgentModelFromConfig", () => {
 			>
 		).at(-1)?.[0];
 		const { createSapAiCoreProviderModule } = await import(
-			// biome-ignore lint/style/noRestrictedImports: test asserts internal SAP provider module behavior not exposed via @cline/llms entrypoint
+			// biome-ignore lint/style/noRestrictedImports: test asserts internal SAP provider module behavior not exposed via @severin/llms entrypoint
 			"../../../../llms/src/providers/vendors/community"
 		);
 		const provider = await createSapAiCoreProviderModule(
@@ -738,7 +738,7 @@ describe("createAgentModelFromConfig", () => {
 	it("bridges a catalog-registered custom provider into the gateway (cline/cline#14180)", async () => {
 		const { createAgentModelFromConfig } = await import("./handler-factory");
 		const llms =
-			await vi.importActual<typeof import("@cline/llms")>("@cline/llms");
+			await vi.importActual<typeof import("@severin/llms")>("@severin/llms");
 
 		// Simulate what Add Provider persists to models.json and loads into the
 		// model catalog at startup (ensureCustomProvidersLoaded / registerCustomProvider).

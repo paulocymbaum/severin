@@ -1,4 +1,4 @@
-import { supportsModelTool } from "@cline/llms";
+import { supportsModelTool } from "@severin/llms";
 import type {
 	AgentTool,
 	BasicLogger,

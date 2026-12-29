@@ -113,7 +113,7 @@ The package also exports storage and settings helpers such as:
 ## Related Packages
 
 - `@cline/agents`: stateless agent loop and tool primitives
-- `@cline/llms`: provider/model configuration and handlers
+- `@severin/llms`: provider/model configuration and handlers
 
 ## More Examples
 

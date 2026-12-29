@@ -2,7 +2,7 @@
  * Model Schema Definitions
  *
  * Re-exports model info types from @severin/shared (canonical source)
- * and defines provider-level schemas local to @cline/llms.
+ * and defines provider-level schemas local to @severin/llms.
  */
 
 import { z } from "zod";

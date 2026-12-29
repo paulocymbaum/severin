@@ -26,7 +26,7 @@ The workspace is organized as a layered runtime stack.
 ```mermaid
 flowchart LR
   shared["@severin/shared"]
-  llms["@cline/llms"]
+  llms["@severin/llms"]
   agents["@cline/agents"]
   core["@cline/core"]
   apps["Host Apps"]
@@ -58,7 +58,7 @@ Design rule:
 
 - `shared` should not depend on higher-level runtime packages.
 
-### `@cline/llms`
+### `@severin/llms`
 
 Owns model/provider runtime concerns:
 
@@ -156,7 +156,7 @@ Design rules:
 3. Hosts normalize broad local config into `RuntimeSessionConfig` plus `localRuntime` overrides before calling `RuntimeHost.start(...)`.
 4. `@cline/core` prepares a local bootstrap artifact from `localRuntime`, then builds the runtime from it.
 5. `@cline/core` creates an `Agent` from `@cline/agents`.
-6. `@cline/agents` runs the loop using `@cline/llms` handlers.
+6. `@cline/agents` runs the loop using `@severin/llms` handlers.
 7. `@cline/core` persists state, artifacts, and metadata.
 
 Completion telemetry is anchored to the assistant's explicit completion
@@ -180,7 +180,7 @@ field.
 2. `@cline/core` selects `HubRuntimeHost` or `RemoteRuntimeHost` through `packages/core/src/runtime/host.ts`.
 3. When no compatible local hub is already discovered, `@cline/core` can spawn a detached hub daemon and reconnect through discovery. The spawner waits up to 15s for the daemon to publish a usable discovery record (cold starts of the compiled binary on Windows regularly need more than the previous 8s). If the daemon still fails to come up, the runtime host's `No compatible hub runtime is available` error carries the underlying reason, and the daemon reports its own startup failure to telemetry (`hub.daemon.startup`) before exiting.
 4. Hosts attach and detach from shared sessions without stopping the authority runtime, so another client can keep streaming or resume the same session later.
-5. The hub-hosted runtime executes the agent loop using `@cline/agents` and `@cline/llms`.
+5. The hub-hosted runtime executes the agent loop using `@cline/agents` and `@severin/llms`.
 6. `@cline/core` hub services broker sessions, events, approvals, schedules, and client-owned runtime capabilities such as session-local tool executors.
 7. Hub event forwarding preserves structured streaming lifecycle boundaries: text/reasoning deltas, final text/reasoning completion, tool start/update/finish, and agent done events are translated across the hub transport so host UIs can reliably close loading/streaming state. `run.started` is emitted only after the target session is resolved and carries the originating command's `requestId` and `clientId`, allowing multi-client hosts to correlate delivery acknowledgments.
 8. Hub client adapters exported from `@cline/core/hub` (`NodeHubClient`, `HubSessionClient`, `HubUIClient`, `connectToHub`) translate command/reply and event streams into host-facing APIs. Node clients register their version and PID together with caller metadata on every connection; `HubSessionClient` passes metadata through at registration so client events, refreshed lists, and reconnects retain the same details.
@@ -264,7 +264,7 @@ image, audio, transcription, or video endpoint.
 
 Generated media crosses package boundaries as follows:
 
-1. `@cline/llms` validates provider output once and creates canonical
+1. `@severin/llms` validates provider output once and creates canonical
    `GeneratedMedia` values. The contract carries a stable ID, modality, MIME type,
    and a discriminated base64, HTTP(S), or artifact source. Current producers emit
    images; audio, video, and large artifact-backed files use the same contract.
@@ -540,7 +540,7 @@ Design implication:
 
 ### 6.1 Langfuse telemetry ownership
 
-`@cline/llms` owns Langfuse instrumentation, trace attribute propagation, and
+`@severin/llms` owns Langfuse instrumentation, trace attribute propagation, and
 the `LangfuseAttributesSpanProcessor`. `@cline/core` owns the host OpenTelemetry
 provider and installs that processor when constructing an OTLP trace pipeline.
 The processor copies context attributes onto `cline-provider-langfuse` spans;
@@ -951,7 +951,7 @@ Architectural consequence:
 The following packages are published to npm:
 
 - `@severin/shared` — shared types, contracts, and low-level utilities
-- `@cline/llms` — provider integrations and model manifests
+- `@severin/llms` — provider integrations and model manifests
 - `@cline/agents` — the agent loop and tool orchestration
 - `@cline/core` — the main SDK with session management, hub, and configuration
 

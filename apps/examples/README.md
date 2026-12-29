@@ -58,7 +58,7 @@ When building your own app, install the public SDK package:
 npm add @cline/sdk
 ```
 
-`@cline/sdk` re-exports everything from `@cline/core`. You only need `@cline/agents` or `@cline/llms` if you want lower-level control over the agent runtime or model gateway directly.
+`@cline/sdk` re-exports everything from `@cline/core`. You only need `@cline/agents` or `@severin/llms` if you want lower-level control over the agent runtime or model gateway directly.
 
 ## Learn more
 

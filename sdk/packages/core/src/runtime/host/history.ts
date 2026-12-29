@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import { formatDisplayUserInput, normalizeUserInput } from "@severin/shared";
 import { resolveSessionDataDir } from "@severin/shared/storage";
 import { toSessionRecord } from "../../services/session-data";

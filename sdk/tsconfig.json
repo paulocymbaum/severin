@@ -28,8 +28,8 @@
 				"./packages/core/src/*",
 				"./packages/core/src/*/index.ts"
 			],
-			"@cline/llms": ["./packages/llms/src/index.ts"],
-			"@cline/llms/browser": ["./packages/llms/src/index.browser.ts"],
+			"@severin/llms": ["./packages/llms/src/index.ts"],
+			"@severin/llms/browser": ["./packages/llms/src/index.browser.ts"],
 			"@cline/sdk": ["./packages/sdk/src/index.ts"],
 			"@severin/shared": ["./packages/shared/src/index.ts"],
 			"@severin/shared/automation": ["./packages/shared/src/automation/index.ts"],

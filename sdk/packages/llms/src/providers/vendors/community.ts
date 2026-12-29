@@ -133,7 +133,7 @@ export async function createClaudeCodeProviderModule(
 	} catch (error) {
 		throw new Error(
 			"The Claude Code provider requires the optional 'ai-sdk-provider-claude-code' package. " +
-				"Install it alongside @cline/llms to use this provider.",
+				"Install it alongside @severin/llms to use this provider.",
 			{ cause: error },
 		);
 	}
@@ -193,7 +193,7 @@ export async function createOpenAICodexProviderModule(
 	} catch (error) {
 		throw new Error(
 			"The OpenAI Codex provider requires the optional 'ai-sdk-provider-codex-cli' package. " +
-				"Install it alongside @cline/llms to use this provider.",
+				"Install it alongside @severin/llms to use this provider.",
 			{ cause: error },
 		);
 	}

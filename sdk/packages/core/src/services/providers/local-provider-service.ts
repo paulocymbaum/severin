@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import * as LlmsModels from "@cline/llms";
+import * as LlmsModels from "@severin/llms";
 import type {
 	AddProviderActionRequest,
 	ITelemetryService,

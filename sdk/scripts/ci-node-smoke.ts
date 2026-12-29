@@ -105,7 +105,7 @@ async function main(): Promise<void> {
 					dependencies: {
 						"@cline/core": `file:${tarballs.core}`,
 						"@cline/agents": `file:${tarballs.agents}`,
-						"@cline/llms": `file:${tarballs.llms}`,
+						"@severin/llms": `file:${tarballs.llms}`,
 						"@severin/shared": `file:${tarballs.shared}`,
 					},
 					...(rootPackageJson.overrides

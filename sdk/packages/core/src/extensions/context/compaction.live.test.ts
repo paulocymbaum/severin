@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { ProviderConfig } from "@cline/llms";
+import type { ProviderConfig } from "@severin/llms";
 import { resolveProviderSettingsPath } from "@severin/shared/storage";
 import { describe, expect, it } from "vitest";
 import { createContextCompactionPrepareTurn } from "./compaction";

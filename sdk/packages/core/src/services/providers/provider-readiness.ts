@@ -1,4 +1,4 @@
-import * as LlmsModels from "@cline/llms";
+import * as LlmsModels from "@severin/llms";
 import {
 	getPersistedProviderApiKey,
 	isOAuthProvider,

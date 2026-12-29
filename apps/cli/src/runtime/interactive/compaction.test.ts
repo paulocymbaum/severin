@@ -16,10 +16,10 @@ const createHandlerMock = vi.fn();
 
 // Core defaults to the agentic compaction strategy, which summarizes via a
 // real LLM handler. Stub only `createHandlerAsync` so no network call (or API
-// key) is needed; every other `@cline/llms` export stays real because
+// key) is needed; every other `@severin/llms` export stays real because
 // `@cline/core` re-exports them.
-vi.mock("@cline/llms", async (importOriginal) => ({
-	...(await importOriginal<typeof import("@cline/llms")>()),
+vi.mock("@severin/llms", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@severin/llms")>()),
 	createHandlerAsync: (config: unknown) => createHandlerMock(config),
 }));
 

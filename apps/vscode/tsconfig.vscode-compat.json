@@ -56,10 +56,10 @@
 				"../../sdk/packages/core/src/*",
 				"../../sdk/packages/core/src/*/index.ts"
 			],
-			"@cline/llms": [
+			"@severin/llms": [
 				"../../sdk/packages/llms/src/index.ts"
 			],
-			"@cline/llms/*": [
+			"@severin/llms/*": [
 				"../../sdk/packages/llms/src/*",
 				"../../sdk/packages/llms/src/*/index.ts"
 			],

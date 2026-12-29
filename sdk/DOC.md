@@ -175,7 +175,7 @@ the host only manages SSH and forwards the authenticated hub connection.
 `ProviderLocalCli`, `resolveProviderLocalCli(provider)`, and
 `resolveProviderApiKeyOptional(provider)`. The resolvers accept provider data
 (`metadata.localCliCommand` with optional `docsUrl`, and `metadata.apiKeyOptional`);
-they perform no registry lookup. Hosts resolve providers through `@cline/llms` and
+they perform no registry lookup. Hosts resolve providers through `@severin/llms` and
 then pass that data to the shared helpers. `listLocalProviders` includes the
 resulting facts in each `ProviderListItem.auth` (`localCli`, and `apiKeyOptional`
 for local inference servers and cloud-credential providers that run without a

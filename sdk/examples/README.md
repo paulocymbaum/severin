@@ -161,7 +161,7 @@ To use the SDK in your own Node app (outside this monorepo), start with:
 npm add @cline/core
 ```
 
-Add `@cline/agents` or `@cline/llms` only if you intentionally want lower-level control. For RPC client helpers, prefer importing from `@cline/core` when you want the app-facing SDK surface.
+Add `@cline/agents` or `@severin/llms` only if you intentionally want lower-level control. For RPC client helpers, prefer importing from `@cline/core` when you want the app-facing SDK surface.
 
 Current SDK layering:
 

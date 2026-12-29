@@ -1,6 +1,6 @@
 import { appendFileSync } from "node:fs";
 import { join } from "node:path";
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import type { AgentResult } from "@severin/shared";
 import { resolveRootSessionId } from "@severin/shared";
 import { ensureHookLogDir } from "@severin/shared/storage";

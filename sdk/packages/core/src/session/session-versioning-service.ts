@@ -1,4 +1,4 @@
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import type { ITelemetryService } from "@severin/shared";
 import type {
 	CheckpointEntry,

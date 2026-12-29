@@ -14,7 +14,7 @@ Use the Cline SDK to run agents from CI/CD pipelines, create automations for end
 npm install @cline/sdk
 ```
 
-`@cline/sdk` exports all SDK packages: `@cline/core` for the full agent harness, `@cline/agents` for the stateless agent loop, `@cline/llms` for control over the model gateway, and `@severin/shared` for common utilities.
+`@cline/sdk` exports all SDK packages: `@cline/core` for the full agent harness, `@cline/agents` for the stateless agent loop, `@severin/llms` for control over the model gateway, and `@severin/shared` for common utilities.
 
 Requires Node.js 22 or later.
 
@@ -60,7 +60,7 @@ const result = await agent.run("Explain what an SDK is in two sentences.")
 | `@cline/sdk` | Public SDK surface (re-exports `@cline/core`) |
 | `@cline/core` | Node runtime for sessions, built-in tools, persistence, hub support, automation |
 | `@cline/agents` | Browser-compatible stateless agent execution loop |
-| `@cline/llms` | Provider gateway and model catalogs |
+| `@severin/llms` | Provider gateway and model catalogs |
 | `@severin/shared` | Types, schemas, tool helpers, hooks, storage helpers |
 
 

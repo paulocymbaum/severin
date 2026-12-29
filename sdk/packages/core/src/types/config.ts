@@ -1,4 +1,4 @@
-import type { ModelInfo } from "@cline/llms";
+import type { ModelInfo } from "@severin/llms";
 import type {
 	AgentConfig,
 	AgentHooks,

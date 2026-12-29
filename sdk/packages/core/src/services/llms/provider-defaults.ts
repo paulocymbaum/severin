@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/style/noNonNullAssertion: static */
 
-import * as Llms from "@cline/llms";
+import * as Llms from "@severin/llms";
 import {
 	fetchModelIdsFromSource,
 	resolveModelsSourceUrl,

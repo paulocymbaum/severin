@@ -1,5 +1,5 @@
 import { dirname } from "node:path";
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import type { AgentResult, BasicLogger } from "@severin/shared";
 import { nanoid } from "nanoid";
 import type {

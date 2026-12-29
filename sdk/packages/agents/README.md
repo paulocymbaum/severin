@@ -30,7 +30,7 @@ environments where you want to supply your own tools and runtime policy.
 ## Installation
 
 ```bash
-npm install @cline/agents @severin/shared @cline/llms
+npm install @cline/agents @severin/shared @severin/llms
 ```
 
 ## Quick Start
@@ -69,7 +69,7 @@ console.log(result.outputText);
 `Agent` / `AgentRuntime` accepts two config shapes:
 
 **Provider form** — friendly entrypoint. The runtime builds an `AgentModel` for
-you via `@cline/llms`:
+you via `@severin/llms`:
 
 ```ts
 new Agent({
@@ -86,7 +86,7 @@ when the host already owns gateway construction (this is what `@cline/core`
 uses internally):
 
 ```ts
-import { createGateway } from "@cline/llms";
+import { createGateway } from "@severin/llms";
 
 const gateway = createGateway({ providerConfigs: [/* ... */] });
 const model = gateway.createAgentModel({ providerId, modelId });
@@ -299,7 +299,7 @@ mailboxes, task management, and outcome convergence.
 
 - `@severin/shared`: shared types (`AgentTool`, `AgentMessage`,
   `AgentRuntimeEvent`, `AgentRuntimeHooks`, etc.)
-- `@cline/llms`: provider settings, model catalogs, and gateway/handler
+- `@severin/llms`: provider settings, model catalogs, and gateway/handler
   creation
 - `@cline/core`: stateful runtime assembly, storage, default tools,
   subprocess hooks, hub transport, and MCP integration

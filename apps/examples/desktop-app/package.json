@@ -42,7 +42,7 @@
 		"@ai-sdk/openai": "^4.0.79",
 		"@base-ui/react": "^1.2.0",
 		"@cline/core": "workspace:*",
-		"@cline/llms": "workspace:*",
+		"@severin/llms": "workspace:*",
 		"@severin/shared": "workspace:*",
 		"@severin/ui": "workspace:*",
 		"@fontsource-variable/geist-mono": "^5.2.8",

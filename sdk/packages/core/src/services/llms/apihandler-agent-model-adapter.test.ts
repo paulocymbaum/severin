@@ -3,7 +3,7 @@ import type {
 	ApiStreamChunk,
 	HandlerModelInfo,
 	Message,
-} from "@cline/llms";
+} from "@severin/llms";
 import type { AgentModelEvent, AgentModelRequest } from "@severin/shared";
 import { describe, expect, it, vi } from "vitest";
 import { createAgentModelFromApiHandler } from "./apihandler-agent-model-adapter";

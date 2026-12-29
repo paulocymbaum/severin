@@ -74,7 +74,7 @@ import {
 	updateMcpSettingsFileSync,
 	upgradeManagedHub,
 } from "@cline/core";
-import { resolveAudioTranscriptionRoute } from "@cline/llms";
+import { resolveAudioTranscriptionRoute } from "@severin/llms";
 import {
 	CLINE_DEFAULT_MODEL_ID,
 	formatSessionSearchPreview,

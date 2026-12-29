@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type * as LlmsProviders from "@cline/llms";
+import type * as LlmsProviders from "@severin/llms";
 import type { AgentResult } from "@severin/shared";
 import { setClineDir, setHomeDir } from "@severin/shared/storage";
 import { nanoid } from "nanoid";

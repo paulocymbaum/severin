@@ -1,7 +1,7 @@
 import {
 	GENERATED_CLINE_RECOMMENDED_MODELS,
 	getGeneratedProviderModels,
-} from "@cline/llms";
+} from "@severin/llms";
 import { setClineClientIdentity } from "@severin/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
