@@ -1,6 +1,6 @@
 # Plano de adaptação do harness — severin
 
-- Status: APROVADO (dono, 2026-12-29)
+- Status: CONCLUÍDO (dono, 2026-12-29 — 13/13 etapas executadas; foto final: tier rotina em quality/reports)
 - Fontes: `quality/onboarding/RESUMO-RECON.md` + entrevista 2026-12-29 (5 blocos) + documentos do repo (sdk/ARCHITECTURE.md, sdk/AGENTS.md, package.json, workflows CI)
 
 ## 1. Retrato atual
