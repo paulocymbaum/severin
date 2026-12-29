@@ -4,7 +4,7 @@ import {
 	summarizeUsageFromMessages,
 	upgradeManagedHub,
 	watchManagedHubBuildMismatch,
-} from "@cline/core";
+} from "@severin/core";
 import { formatDisplayUserInput } from "@severin/shared";
 import type { KeyEvent } from "@opentui/core";
 import { useRenderer, useTerminalDimensions } from "@opentui/react";

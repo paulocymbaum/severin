@@ -4,7 +4,7 @@ import { join } from "node:path";
 import {
 	type CoreCompactionContext,
 	ProviderSettingsManager,
-} from "@cline/core";
+} from "@severin/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Config } from "../../utils/types";
 import {
@@ -17,7 +17,7 @@ const createHandlerMock = vi.fn();
 // Core defaults to the agentic compaction strategy, which summarizes via a
 // real LLM handler. Stub only `createHandlerAsync` so no network call (or API
 // key) is needed; every other `@severin/llms` export stays real because
-// `@cline/core` re-exports them.
+// `@severin/core` re-exports them.
 vi.mock("@severin/llms", async (importOriginal) => ({
 	...(await importOriginal<typeof import("@severin/llms")>()),
 	createHandlerAsync: (config: unknown) => createHandlerMock(config),

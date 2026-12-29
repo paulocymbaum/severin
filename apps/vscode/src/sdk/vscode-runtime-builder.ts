@@ -1,4 +1,4 @@
-import { createMcpTools } from "@cline/core"
+import { createMcpTools } from "@severin/core"
 import type { AgentTool, AgentToolContext } from "@severin/shared"
 import type { VscodeTerminalManager } from "@/hosts/vscode/terminal/VscodeTerminalManager"
 import type { McpHub } from "@/services/mcp/McpHub"

@@ -22,7 +22,7 @@ const {
 	writeln: vi.fn(),
 }));
 
-vi.mock("@cline/core", () => ({
+vi.mock("@severin/core", () => ({
 	HubSessionClient: class {
 		connect = connect;
 		close = close;

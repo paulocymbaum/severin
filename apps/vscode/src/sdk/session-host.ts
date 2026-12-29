@@ -19,7 +19,7 @@ import type {
 	SessionRecord,
 	StartSessionInput,
 	StartSessionResult,
-} from "@cline/core"
+} from "@severin/core"
 import type { AgentResult } from "@severin/shared"
 
 export interface SdkSessionHost {

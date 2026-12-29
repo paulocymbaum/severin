@@ -5,7 +5,7 @@ import {
 	getPersistedProviderApiKey,
 	type ProviderSettingsManager,
 	RuntimeOAuthTokenManager,
-} from "@cline/core";
+} from "@severin/core";
 import { getClineEnvironmentConfig } from "@severin/shared";
 
 export const PERSONAL_ACCOUNT_VALUE = "personal";

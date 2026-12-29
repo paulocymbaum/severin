@@ -12,7 +12,7 @@ The SDK is split into layered packages. Dependencies flow downward: `core` depen
 Your application / CLI / VS Code / JetBrains
           │
           ▼
-@cline/core
+@severin/core
 Sessions, storage, built-in tools, hub, automation, telemetry
           │
           ├── @severin/agents
@@ -27,7 +27,7 @@ Sessions, storage, built-in tools, hub, automation, telemetry
 
 ## Packages
 
-### @cline/core
+### @severin/core
 
 Node runtime/orchestration layer.
 
@@ -116,7 +116,7 @@ No higher-layer dependencies.
 npm install @cline/sdk
 ```
 
-`@cline/sdk` re-exports everything from `@cline/core`. Install `@severin/agents` or `@severin/llms` directly only if you need lower-level control.
+`@cline/sdk` re-exports everything from `@severin/core`. Install `@severin/agents` or `@severin/llms` directly only if you need lower-level control.
 
 ## Design Principles
 
@@ -130,4 +130,4 @@ Dependencies flow downward only. Lower layers stay embeddable without pulling in
 
 ### Core as orchestration layer
 
-`@cline/core` owns Node runtime integration: session persistence, built-in tools, automation, hub/remote transports, telemetry, and extension loading.
+`@severin/core` owns Node runtime integration: session persistence, built-in tools, automation, hub/remote transports, telemetry, and extension loading.

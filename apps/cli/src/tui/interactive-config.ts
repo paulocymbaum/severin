@@ -29,7 +29,7 @@ import {
 	type SkillConfig,
 	type UserInstructionConfigService,
 	type WorkflowConfig,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	isMcpTimeoutConfigured,
 	resolveMcpTimeoutSeconds,

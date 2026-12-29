@@ -181,7 +181,7 @@ export interface HubClientOptions {
 	clientId?: string;
 	clientType?: string;
 	displayName?: string;
-	/** Version reported to the hub; defaults to the @cline/core version. */
+	/** Version reported to the hub; defaults to the @severin/core version. */
 	clientVersion?: string;
 	/** Additional registration metadata; version and pid are owned by the client. */
 	metadata?: Record<string, unknown>;

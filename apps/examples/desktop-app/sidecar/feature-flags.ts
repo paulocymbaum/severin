@@ -15,11 +15,11 @@ import {
 	type ITelemetryService,
 	NoOpFeatureFlagsProvider,
 	resolveCoreDistinctId,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	buildClinePostHogClient,
 	PostHogFeatureFlagsProvider,
-} from "@cline/core/services/feature-flags/posthog";
+} from "@severin/core/services/feature-flags/posthog";
 import { FeatureFlag as SharedFeatureFlag } from "@severin/shared";
 import { resolveClineDataDir } from "@severin/shared/storage";
 import { readDesktopSettings } from "./desktop-settings";

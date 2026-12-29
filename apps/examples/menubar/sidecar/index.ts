@@ -9,7 +9,7 @@ import {
 	ProviderSettingsManager,
 	stopLocalHubServerGracefully,
 	toHubStatusUrl,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	claimHubDaemonProcess,
 	ensureLoopbackProxyBypass,
@@ -957,7 +957,7 @@ async function main(): Promise<void> {
 ensureLoopbackProxyBypass();
 const claimedDaemonSentinel = claimHubDaemonProcess();
 if (claimedDaemonSentinel || isBundledDaemonEntryInvocation()) {
-	await import("@cline/core/hub/daemon-entry");
+	await import("@severin/core/hub/daemon-entry");
 } else {
 	main().catch((err) => {
 		const msg = err instanceof Error ? err.message : String(err);

@@ -7,15 +7,15 @@
 				"../sdk/packages/agents/src/*/index.ts"
 			],
 			"@cline/cline-hub": ["./cline-hub/src/server.ts"],
-			"@cline/core": ["../sdk/packages/core/src/index.ts"],
-			"@cline/core/hub/daemon-entry": [
+			"@severin/core": ["../sdk/packages/core/src/index.ts"],
+			"@severin/core/hub/daemon-entry": [
 				"../sdk/packages/core/src/hub/daemon/entry.ts"
 			],
-			"@cline/core/*": [
+			"@severin/core/*": [
 				"../sdk/packages/core/src/*",
 				"../sdk/packages/core/src/*/index.ts"
 			],
-			"@cline/core/telemetry": [
+			"@severin/core/telemetry": [
 				"../sdk/packages/core/src/services/telemetry/index.ts"
 			],
 			"@severin/llms": ["../sdk/packages/llms/src/index.ts"],

@@ -1,9 +1,9 @@
 import { createSlackAdapter, type SlackAdapter } from "@chat-adapter/slack";
-import type { ChatStartSessionRequest } from "@cline/core";
+import type { ChatStartSessionRequest } from "@severin/core";
 import {
 	createUserInstructionConfigService,
 	HubSessionClient,
-} from "@cline/core";
+} from "@severin/core";
 import type { ConnectSlackOptions, SlackConnectorState } from "@severin/shared";
 import {
 	type Adapter,

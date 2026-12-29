@@ -1,5 +1,5 @@
-import type { UserInstructionConfigService } from "@cline/core";
-import { HubSessionClient } from "@cline/core";
+import type { UserInstructionConfigService } from "@severin/core";
+import { HubSessionClient } from "@severin/core";
 import type { ChatStartSessionRequest } from "@severin/shared";
 import { resolveCliSessionMetadata } from "../utils/enterprise";
 import { ensureCliHubServer } from "../utils/hub-runtime";

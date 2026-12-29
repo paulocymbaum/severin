@@ -4,7 +4,7 @@ This document is the architecture source of truth for the Cline SDK repository. 
 
 **Who should read this?**
 - SDK contributors working across multiple packages
-- Developers building integrations or host applications using `@cline/core`
+- Developers building integrations or host applications using `@severin/core`
 - Plugin authors understanding the runtime and extension systems
 
 **What this covers:**
@@ -28,7 +28,7 @@ flowchart LR
   shared["@severin/shared"]
   llms["@severin/llms"]
   agents["@severin/agents"]
-  core["@cline/core"]
+  core["@severin/core"]
   apps["Host Apps"]
 
   llms --> shared
@@ -114,7 +114,7 @@ Design rule:
 
 - `agents` should not own persistent storage or host lifecycle concerns.
 
-### `@cline/core`
+### `@severin/core`
 
 Owns stateful orchestration:
 
@@ -128,15 +128,15 @@ Owns stateful orchestration:
 - default context compaction policy
 - telemetry integration
 - hub server and scheduled-runtime services under `src/hub/`
-- hub discovery, the detached hub daemon, and the `@cline/core/hub/daemon-entry` subpath
-- host-side hub client adapters (`NodeHubClient`, `HubSessionClient`, `HubUIClient`, `connectToHub`) exported from `@cline/core/hub`
-- the experimental cloud-session client exported from `@cline/core/cloud`: cloud API access, remote session lifecycle, and transcript reconciliation
+- hub discovery, the detached hub daemon, and the `@severin/core/hub/daemon-entry` subpath
+- host-side hub client adapters (`NodeHubClient`, `HubSessionClient`, `HubUIClient`, `connectToHub`) exported from `@severin/core/hub`
+- the experimental cloud-session client exported from `@severin/core/cloud`: cloud API access, remote session lifecycle, and transcript reconciliation
 
 Design rules:
 
 - `core` is the app-facing orchestration layer over `agents`.
 - `session/fork-metadata` owns fork ancestry and removal of inherited handoff markers; hosts retain title, transcript, and workspace-restore policies.
-- `@cline/core/cloud` owns remote cloud-session state and emits immutable snapshots and events. Viewers hydrating active runs with `readMessages` reconcile canonical history at completion even if they missed the run start. Hosts supply authentication and project those snapshots into their UI; feature flags, account selection, and host persistence remain outside the controller. Importing this subpath does not initialize a local agent.
+- `@severin/core/cloud` owns remote cloud-session state and emits immutable snapshots and events. Viewers hydrating active runs with `readMessages` reconcile canonical history at completion even if they missed the run start. Hosts supply authentication and project those snapshots into their UI; feature flags, account selection, and host persistence remain outside the controller. Importing this subpath does not initialize a local agent.
 - `cloud/models` owns cloud model eligibility; `services/cloud-handoff` owns Git preflight, fingerprints, and transcript verification. Hosts own transfer orchestration, source locks, persistence, feature gating, and draft recovery.
 - The cloud controller resumes suspended sessions and restores saved tasks.
 - Desktop retains pending first-task creation options in a context-owned map across credential-driven controller replacement. The shared controller consumes that intent when an inner task exists or is created; retaining an ID without its approval policy is not sufficient.
@@ -151,13 +151,13 @@ Design rules:
 
 ### Local In-Process Runtime
 
-1. Host constructs a `RuntimeHost` through `@cline/core`.
-2. `@cline/core` selects `LocalRuntimeHost` through `packages/core/src/runtime/host.ts`.
+1. Host constructs a `RuntimeHost` through `@severin/core`.
+2. `@severin/core` selects `LocalRuntimeHost` through `packages/core/src/runtime/host.ts`.
 3. Hosts normalize broad local config into `RuntimeSessionConfig` plus `localRuntime` overrides before calling `RuntimeHost.start(...)`.
-4. `@cline/core` prepares a local bootstrap artifact from `localRuntime`, then builds the runtime from it.
-5. `@cline/core` creates an `Agent` from `@severin/agents`.
+4. `@severin/core` prepares a local bootstrap artifact from `localRuntime`, then builds the runtime from it.
+5. `@severin/core` creates an `Agent` from `@severin/agents`.
 6. `@severin/agents` runs the loop using `@severin/llms` handlers.
-7. `@cline/core` persists state, artifacts, and metadata.
+7. `@severin/core` persists state, artifacts, and metadata.
 
 Completion telemetry is anchored to the assistant's explicit completion
 declaration, not session shutdown. After each agent turn, the local
@@ -176,14 +176,14 @@ field.
 
 ### Hub-Backed Runtime
 
-1. Host constructs a `RuntimeHost` through `@cline/core`.
-2. `@cline/core` selects `HubRuntimeHost` or `RemoteRuntimeHost` through `packages/core/src/runtime/host.ts`.
-3. When no compatible local hub is already discovered, `@cline/core` can spawn a detached hub daemon and reconnect through discovery. The spawner waits up to 15s for the daemon to publish a usable discovery record (cold starts of the compiled binary on Windows regularly need more than the previous 8s). If the daemon still fails to come up, the runtime host's `No compatible hub runtime is available` error carries the underlying reason, and the daemon reports its own startup failure to telemetry (`hub.daemon.startup`) before exiting.
+1. Host constructs a `RuntimeHost` through `@severin/core`.
+2. `@severin/core` selects `HubRuntimeHost` or `RemoteRuntimeHost` through `packages/core/src/runtime/host.ts`.
+3. When no compatible local hub is already discovered, `@severin/core` can spawn a detached hub daemon and reconnect through discovery. The spawner waits up to 15s for the daemon to publish a usable discovery record (cold starts of the compiled binary on Windows regularly need more than the previous 8s). If the daemon still fails to come up, the runtime host's `No compatible hub runtime is available` error carries the underlying reason, and the daemon reports its own startup failure to telemetry (`hub.daemon.startup`) before exiting.
 4. Hosts attach and detach from shared sessions without stopping the authority runtime, so another client can keep streaming or resume the same session later.
 5. The hub-hosted runtime executes the agent loop using `@severin/agents` and `@severin/llms`.
-6. `@cline/core` hub services broker sessions, events, approvals, schedules, and client-owned runtime capabilities such as session-local tool executors.
+6. `@severin/core` hub services broker sessions, events, approvals, schedules, and client-owned runtime capabilities such as session-local tool executors.
 7. Hub event forwarding preserves structured streaming lifecycle boundaries: text/reasoning deltas, final text/reasoning completion, tool start/update/finish, and agent done events are translated across the hub transport so host UIs can reliably close loading/streaming state. `run.started` is emitted only after the target session is resolved and carries the originating command's `requestId` and `clientId`, allowing multi-client hosts to correlate delivery acknowledgments.
-8. Hub client adapters exported from `@cline/core/hub` (`NodeHubClient`, `HubSessionClient`, `HubUIClient`, `connectToHub`) translate command/reply and event streams into host-facing APIs. Node clients register their version and PID together with caller metadata on every connection; `HubSessionClient` passes metadata through at registration so client events, refreshed lists, and reconnects retain the same details.
+8. Hub client adapters exported from `@severin/core/hub` (`NodeHubClient`, `HubSessionClient`, `HubUIClient`, `connectToHub`) translate command/reply and event streams into host-facing APIs. Node clients register their version and PID together with caller metadata on every connection; `HubSessionClient` passes metadata through at registration so client events, refreshed lists, and reconnects retain the same details.
 9. Hub `session.get` records include both canonical root-session usage and explicit aggregate usage from the hub-owned `RuntimeHost`, so attached clients can intentionally render either root-only or root-plus-teammate costs without replaying event streams.
 
 Hub `session.send_input` accepts a nonblank prompt or at least one nonblank image/file
@@ -276,7 +276,7 @@ Generated media crosses package boundaries as follows:
 3. `@severin/agents` appends media events at their exact stream position in the
    assistant message. That message is the canonical replay and persistence source;
    observational provider-tool activity remains display-only metadata.
-4. `@cline/core` projects live media as `content_end(media)`. The hub publishes
+4. `@severin/core` projects live media as `content_end(media)`. The hub publishes
    `assistant.media`, preserving the same media ID, and clients deduplicate live
    and hydrated content by that ID.
 5. Web clients share `GeneratedMediaContent` from `@severin/ui` for image, audio,
@@ -401,7 +401,7 @@ Cache eviction releases cache-owned text only; original output remains under ord
 
 1. `@severin/shared/db` owns the low-level SQLite connector store and the one-time legacy JSON import.
 2. Dashboard configuration and CLI connection state are recorded separately. Configuration edits replace only dashboard-owned connector and security flags in stored reconnect arguments, preserving CLI-only runtime options, and refresh arguments only for connectors that have previously started successfully.
-3. `@cline/core` owns connector autostart persistence and reconnect orchestration. The detached hub daemon is the sole startup reconnect owner, preventing dashboard startup from racing it and launching duplicate processes.
+3. `@severin/core` owns connector autostart persistence and reconnect orchestration. The detached hub daemon is the sole startup reconnect owner, preventing dashboard startup from racing it and launching duplicate processes.
 4. Detached connector starts are persisted only after a child process is created. Internal detached children preserve that state when they exit, while a clean user-interactive exit disables autostart.
 5. CLI and dashboard hosts pass their connector CLI launch specification through the detached process environment. The package-owned daemon entrypoint uses that specification to start connector reconnect wrappers without importing application code.
 6. The detached hub entrypoint exposes `hubDaemonReady`, which resolves only after the WebSocket server is listening. It begins reconnect attempts after signaling readiness, and reconnect failures remain best-effort rather than taking down the hub.
@@ -412,8 +412,8 @@ Cache eviction releases cache-owned text only; original output remains under ord
 2. `@severin/shared/remote-config` caches the bundle when configured.
 3. Shared remote-config materializes managed rules/workflows/skills under workspace-local `.cline/<plugin>/`.
 4. Shared remote-config derives generic OpenTelemetry config and session blob upload metadata from the bundle.
-5. `@cline/core` exposes the app-facing integration wrapper that applies extensions, telemetry, and session metadata to `StartSessionInput`.
-6. `@cline/core` consumes the prepared local overrides during local bootstrap.
+5. `@severin/core` exposes the app-facing integration wrapper that applies extensions, telemetry, and session metadata to `StartSessionInput`.
+6. `@severin/core` consumes the prepared local overrides during local bootstrap.
 
 This keeps reusable remote-config behavior in `shared` while the session-specific bridge remains in `core`.
 
@@ -529,7 +529,7 @@ Cross-package logging uses a small injected interface exported from `@severin/sh
 Naming clarity:
 
 - **`CliLoggerAdapter` (CLI)** — a **host bundle**: holds the raw `pino` logger (for file paths, rotation, and CLI-only concerns) and exposes `.core: BasicLogger` for anything that consumes the SDK contract. It is not an `ITelemetryAdapter`.
-- **`TelemetryLoggerSink` (`@cline/core`)** — an **`ITelemetryAdapter`** that mirrors telemetry events and metrics into a `BasicLogger`. It is a telemetry sink, not a host logging implementation.
+- **`TelemetryLoggerSink` (`@severin/core`)** — an **`ITelemetryAdapter`** that mirrors telemetry events and metrics into a `BasicLogger`. It is a telemetry sink, not a host logging implementation.
 
 The agent and other call sites route former `info` / `warn` semantics through `log` (warnings include `severity: "warn"` in metadata). Errors prefer `error` when implemented; otherwise `log` with `severity: "error"` is used as a fallback.
 
@@ -541,7 +541,7 @@ Design implication:
 ### 6.1 Langfuse telemetry ownership
 
 `@severin/llms` owns Langfuse instrumentation, trace attribute propagation, and
-the `LangfuseAttributesSpanProcessor`. `@cline/core` owns the host OpenTelemetry
+the `LangfuseAttributesSpanProcessor`. `@severin/core` owns the host OpenTelemetry
 provider and installs that processor when constructing an OTLP trace pipeline.
 The processor copies context attributes onto `cline-provider-langfuse` spans;
 it does not create an exporter or require Langfuse credentials. User and session
@@ -584,7 +584,7 @@ Context compaction is owned by `core`.
   - run normal lifecycle hooks
   - allow hosts to project message history or system prompt before the provider call
   - keep its canonical runtime transcript append-only when a projection is returned
-- `@cline/core` owns compaction policy:
+- `@severin/core` owns compaction policy:
   - inject a prepare-turn pipeline for root sessions
   - choose between built-in strategies through a registry map
   - persist the latest compacted working context as a session compaction artifact
@@ -646,7 +646,7 @@ Do not move these concerns into `@severin/agents`:
 
 ### Keep `core` Generic
 
-Do not make `@cline/core` organization- or provider-specific.
+Do not make `@severin/core` organization- or provider-specific.
 
 If a capability is truly generic and app-facing, add a generic core seam. Reusable remote-config parsing, materialization, and upload primitives belong in `@severin/shared/remote-config`.
 
@@ -663,7 +663,7 @@ Agenda tasks are durable proposals for future work. They are intentionally
 separate from cron specs, queued prompts inside an existing session, and the
 agent-team task board. Shared, browser-safe contracts use `AgendaTaskRecord`
 and `AgendaTaskRunRecord`; orchestration and persistence remain in
-`@cline/core`.
+`@severin/core`.
 
 > **Status:** the agent-facing `kind: "todo"` half of the `tasks` tool and the
 > desktop Agenda UI are temporarily disabled while the Agenda UX is reworked
@@ -781,7 +781,7 @@ and `AgendaTaskRunRecord`; orchestration and persistence remain in
 
 ## File-Based And Event-Driven Automation (`ClineCore` / `CronService`)
 
-`@cline/core` ships a file-based automation subsystem under
+`@severin/core` ships a file-based automation subsystem under
 `packages/core/src/cron/`. It lets operators author recurring and one-off
 tasks as Markdown files under global `~/.cline/cron/` by default, and
 event-driven tasks as `events/*.event.md` specs. All trigger kinds run
@@ -953,7 +953,7 @@ The following packages are published to npm:
 - `@severin/shared` — shared types, contracts, and low-level utilities
 - `@severin/llms` — provider integrations and model manifests
 - `@severin/agents` — the agent loop and tool orchestration
-- `@cline/core` — the main SDK with session management, hub, and configuration
+- `@severin/core` — the main SDK with session management, hub, and configuration
 
 ### Internal Apps
 

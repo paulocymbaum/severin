@@ -29,7 +29,7 @@ import type {
 	RemoteEnvironmentConnection,
 	RemoteEnvironmentInput,
 	SaveProviderSettingsActionRequest,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	addLocalProvider,
 	ClineAccountService,
@@ -73,7 +73,7 @@ import {
 	updateLocalProvider,
 	updateMcpSettingsFileSync,
 	upgradeManagedHub,
-} from "@cline/core";
+} from "@severin/core";
 import { resolveAudioTranscriptionRoute } from "@severin/llms";
 import {
 	CLINE_DEFAULT_MODEL_ID,

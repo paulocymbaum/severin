@@ -1,4 +1,4 @@
-import type { ChatRunTurnRequest, HubSessionClient } from "@cline/core";
+import type { ChatRunTurnRequest, HubSessionClient } from "@severin/core";
 import { type GeneratedMedia, isGeneratedMedia } from "@severin/shared";
 import type { CliLoggerAdapter } from "../logging/adapter";
 

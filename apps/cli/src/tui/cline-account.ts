@@ -15,7 +15,7 @@ import {
 	resolveClineAccountTelemetryIdentity,
 	saveLocalProviderOAuthCredentials,
 	type UserCurrentPlan,
-} from "@cline/core";
+} from "@severin/core";
 import { getClineEnvironmentConfig } from "@severin/shared";
 import { formatCreditBalance, normalizeCreditBalance } from "../utils/output";
 import { identifyTelemetryAccount } from "../utils/telemetry";

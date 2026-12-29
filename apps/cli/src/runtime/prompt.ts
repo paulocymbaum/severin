@@ -7,7 +7,7 @@ import {
 	mergeRulesForSystemPrompt,
 	readGlobalSettings,
 	type UserInstructionConfigService,
-} from "@cline/core";
+} from "@severin/core";
 import { type AgentMode, buildClineSystemPrompt } from "@severin/shared";
 import { isImagePath, loadImageAsDataUrl } from "../utils/image-attachments";
 

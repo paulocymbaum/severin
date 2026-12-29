@@ -1,5 +1,5 @@
 /**
- * Telemetry adapter interface for the @cline/core SDK.
+ * Telemetry adapter interface for the @severin/core SDK.
  *
  * This is the SDK-side counterpart to the extension's ITelemetryProvider.
  * It is intentionally free of VS Code / host-provider dependencies so that

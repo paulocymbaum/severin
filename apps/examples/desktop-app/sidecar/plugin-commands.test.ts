@@ -23,9 +23,9 @@ const { listCommandsMock, runMock, createPluginCommandServiceMock } =
 		};
 	});
 
-vi.mock("@cline/core", async () => {
+vi.mock("@severin/core", async () => {
 	const actual =
-		await vi.importActual<typeof import("@cline/core")>("@cline/core");
+		await vi.importActual<typeof import("@severin/core")>("@severin/core");
 	return {
 		...actual,
 		createPluginCommandService: createPluginCommandServiceMock,

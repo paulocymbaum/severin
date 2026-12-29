@@ -27,7 +27,7 @@ import {
 	resolveWorkflowsConfigSearchPaths,
 	uninstallMarketplaceEntry as uninstallCoreMarketplaceEntry,
 	uninstallPlugin as uninstallLocalPlugin,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	discoverPluginModulePaths,
 	resolveClineDir,

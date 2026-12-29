@@ -1,7 +1,7 @@
 import * as fs from "node:fs/promises"
 import * as os from "node:os"
 import * as path from "node:path"
-import { prepareRemoteConfigCoreIntegration } from "@cline/core"
+import { prepareRemoteConfigCoreIntegration } from "@severin/core"
 import { clearMaterializedRemoteConfigRuntime } from "@severin/shared"
 import { Controller } from "@/sdk/SdkController"
 import { telemetryService } from "@/services/telemetry"

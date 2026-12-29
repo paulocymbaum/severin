@@ -57,7 +57,7 @@ are expected over time. Two exist today:
   parsers) that turn a raw `{ toolName, input, result }` payload into the
   labels, per-item details, diff counts, and before/after texts every surface
   should show. `unknown` in, data out — no React, no icons, no dependency on
-  `@cline/core` or transport events.
+  `@severin/core` or transport events.
 - `@severin/ui/components/agent-chat/tool-diff` — `ToolFileDiff`, a thin
   wrapper over [`@pierre/diffs`](https://github.com/pierrecomputer/pierre)
   (optional peer dependency) that renders a tool-summary file item as a
@@ -451,7 +451,7 @@ standardizes the surrounding presentation without silently changing those
 security and product decisions.
 
 Map runtime roles and tool states at the consumer boundary. Do not make the UI
-package depend on `@cline/core`, the Vercel AI SDK, desktop schemas, or transport
+package depend on `@severin/core`, the Vercel AI SDK, desktop schemas, or transport
 events.
 
 ## Explore components in Storybook

@@ -6,7 +6,7 @@ import {
 	identifyAccount,
 	ProviderSettingsManager,
 	setSdkLogger,
-} from "@cline/core";
+} from "@severin/core";
 import type { UserContext } from "@severin/shared";
 import {
 	DESKTOP_TELEMETRY_METADATA,

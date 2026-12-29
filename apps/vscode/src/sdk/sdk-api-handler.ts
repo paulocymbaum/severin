@@ -7,7 +7,7 @@
 // returned here. Both share the same provider/model/key/baseUrl resolution so
 // there is no second source of truth.
 
-import { CORE_BUILD_VERSION, SessionSource } from "@cline/core"
+import { CORE_BUILD_VERSION, SessionSource } from "@severin/core"
 import { type ApiHandler, createHandler, type ProviderConfig, resolveProviderRequestHeaders } from "@severin/llms"
 import type { ApiConfiguration } from "@shared/api"
 import { ClineClient } from "@shared/cline"
@@ -33,7 +33,7 @@ import { getProviderSettingsManager } from "./provider-migration"
  * Resolve the request headers for a standalone handler.
  *
  * Delegates to the same `resolveProviderRequestHeaders` policy the session path
- * uses (see `local-runtime-bootstrap.ts` in `@cline/core`), so the Cline surface
+ * uses (see `local-runtime-bootstrap.ts` in `@severin/core`), so the Cline surface
  * identity headers — `X-CLIENT-TYPE`, `X-CLIENT-VERSION`, `X-PLATFORM`,
  * `User-Agent`, … — are identical whether a request comes from a task or from a
  * one-shot utility caller. Without them the Cline gateway rejects requests for

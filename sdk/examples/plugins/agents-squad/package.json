@@ -25,10 +25,10 @@
 		]
 	},
 	"peerDependencies": {
-		"@cline/core": "*"
+		"@severin/core": "*"
 	},
 	"peerDependenciesMeta": {
-		"@cline/core": {
+		"@severin/core": {
 			"optional": true
 		}
 	},

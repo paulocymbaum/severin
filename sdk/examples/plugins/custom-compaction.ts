@@ -15,7 +15,7 @@
  *   cline -i "Search the codebase for dispatcher usage, then summarize it"
  */
 
-import type { AgentPlugin, Message, ToolResultContent } from "@cline/core";
+import type { AgentPlugin, Message, ToolResultContent } from "@severin/core";
 import { estimateTokens as estimateTokensFromChars } from "@severin/shared";
 
 const MAX_INPUT_TOKENS = 120_000;

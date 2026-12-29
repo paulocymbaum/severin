@@ -5,7 +5,7 @@
 The sidecar is a Bun process that adapts the desktop UI and native operations to
 the shared Cline Hub.
 
-It imports `@cline/core`, discovers or starts the canonical shared Hub, registers
+It imports `@severin/core`, discovers or starts the canonical shared Hub, registers
 as a Hub client, and serves the Next.js frontend over HTTP + WebSocket. The
 sidecar does not own a private agent runtime Hub.
 
@@ -118,14 +118,14 @@ be async.
 ### 3. Provider Management — Direct ProviderSettingsManager
 
 ```typescript
-import { ProviderSettingsManager, listLocalProviders, ... } from "@cline/core";
+import { ProviderSettingsManager, listLocalProviders, ... } from "@severin/core";
 const manager = new ProviderSettingsManager();
 ```
 
 ### 4. Session Storage — Direct SqliteSessionStore
 
 ```typescript
-import { SqliteSessionStore, resolveSessionBackend } from "@cline/core";
+import { SqliteSessionStore, resolveSessionBackend } from "@severin/core";
 const store = new SqliteSessionStore();
 ```
 

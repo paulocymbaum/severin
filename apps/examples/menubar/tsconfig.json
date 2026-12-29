@@ -11,11 +11,11 @@
 				"../../../sdk/packages/agents/src/*",
 				"../../../sdk/packages/agents/src/*/index.ts"
 			],
-			"@cline/core": ["../../../sdk/packages/core/src/index.ts"],
-			"@cline/core/hub/daemon-entry": [
+			"@severin/core": ["../../../sdk/packages/core/src/index.ts"],
+			"@severin/core/hub/daemon-entry": [
 				"../../../sdk/packages/core/src/hub/daemon/entry.ts"
 			],
-			"@cline/core/*": [
+			"@severin/core/*": [
 				"../../../sdk/packages/core/src/*",
 				"../../../sdk/packages/core/src/*/index.ts"
 			],

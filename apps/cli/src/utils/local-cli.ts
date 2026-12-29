@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { Llms } from "@cline/core";
+import { Llms } from "@severin/core";
 import { type ProviderLocalCli, resolveProviderLocalCli } from "@severin/shared";
 
 const execFileAsync = promisify(execFile);

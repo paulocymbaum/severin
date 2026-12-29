@@ -82,8 +82,8 @@ ANTHROPIC_API_KEY=sk-... bun run examples/plugins/weather-metrics.ts
 ## Anatomy of a plugin
 
 ```ts
-import type { AgentPlugin } from "@cline/core";
-import { createTool } from "@cline/core";
+import type { AgentPlugin } from "@severin/core";
+import { createTool } from "@severin/core";
 
 const myPlugin: AgentPlugin = {
   name: "my-plugin",
@@ -109,7 +109,7 @@ Pass it to the SDK:
 
 ```ts
 import plugin from "./my-plugin";
-import { ClineCore } from "@cline/core";
+import { ClineCore } from "@severin/core";
 
 const host = await ClineCore.create({ backendMode: "local" });
 await host.start({

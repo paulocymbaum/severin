@@ -16,15 +16,15 @@
 				"./packages/agents/src/*/index.ts"
 			],
 			"@cline/cline-hub": ["./apps/cline-hub/src/server.ts"],
-			"@cline/core": ["./packages/core/src/index.ts"],
-			"@cline/core/hub": ["./packages/core/src/hub/index.ts"],
-			"@cline/core/hub/daemon-entry": [
+			"@severin/core": ["./packages/core/src/index.ts"],
+			"@severin/core/hub": ["./packages/core/src/hub/index.ts"],
+			"@severin/core/hub/daemon-entry": [
 				"./packages/core/src/hub/daemon/entry.ts"
 			],
-			"@cline/core/telemetry": [
+			"@severin/core/telemetry": [
 				"./packages/core/src/services/telemetry/index.ts"
 			],
-			"@cline/core/*": [
+			"@severin/core/*": [
 				"./packages/core/src/*",
 				"./packages/core/src/*/index.ts"
 			],

@@ -2,7 +2,7 @@ import {
 	type AuthorizeMcpServerOAuthOptions,
 	type AuthorizeMcpServerOAuthResult,
 	authorizeMcpServerOAuth,
-} from "@cline/core";
+} from "@severin/core";
 
 export type McpOAuthCancellationReason =
 	| "user"

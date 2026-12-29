@@ -1,7 +1,7 @@
 import {
 	projectSessionMessagesForDisplay,
 	resolveMessageDisplayRole,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	formatDisplayUserInput,
 	isGeneratedMedia,

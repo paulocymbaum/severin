@@ -13,10 +13,10 @@ const WORKSPACE_ALIASES = collectWorkspaceAliases(WORKSPACE_ROOT);
 const HOST_PROVIDED_SDK_SPECIFIERS = [
 	"@cline/sdk",
 	"@severin/agents",
-	"@cline/core",
-	"@cline/core/hub",
-	"@cline/core/hub/daemon-entry",
-	"@cline/core/telemetry",
+	"@severin/core",
+	"@severin/core/hub",
+	"@severin/core/hub/daemon-entry",
+	"@severin/core/telemetry",
 	"@severin/llms",
 	"@severin/llms/browser",
 	"@severin/shared",
@@ -47,7 +47,7 @@ function collectWorkspaceAliases(root: string): Record<string, string> {
 	const candidates: Record<string, string> = {
 		"@cline/sdk": resolve(root, "packages/sdk/src/index.ts"),
 		"@severin/agents": resolve(root, "packages/agents/src/index.ts"),
-		"@cline/core": resolve(root, "packages/core/src/index.ts"),
+		"@severin/core": resolve(root, "packages/core/src/index.ts"),
 		"@severin/llms": resolve(root, "packages/llms/src/index.ts"),
 		"@severin/shared": resolve(root, "packages/shared/src/index.ts"),
 		"@severin/shared/storage": resolve(
@@ -672,7 +672,7 @@ export async function importPluginModule(
 		transformModules,
 		// On Bun (the packaged binary), tryNative defaults to true, which makes
 		// jiti hand the plugin path straight to Bun's `import()`. Bun then owns
-		// every nested import in the plugin, sees `import "@cline/core"` with no
+		// every nested import in the plugin, sees `import "@severin/core"` with no
 		// node_modules adjacent to the drop-in plugin. Forcing tryNative off keeps
 		// jiti in charge so bare specifiers can be rewritten through aliases first.
 		tryNative: false,

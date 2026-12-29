@@ -7,7 +7,7 @@ import {
 	listHookConfigFiles,
 	readGlobalSettings,
 	resolveAgentConfigSearchPaths as resolveSharedAgentConfigSearchPaths,
-} from "@cline/core";
+} from "@severin/core";
 import { readFileSyncStrippingUtf8Bom } from "@severin/shared/node";
 import { readMcpServersResponse } from "./mcp";
 import type { JsonRecord } from "./types";

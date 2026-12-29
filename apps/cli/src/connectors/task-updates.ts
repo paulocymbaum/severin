@@ -1,4 +1,4 @@
-import type { HubSessionClient } from "@cline/core";
+import type { HubSessionClient } from "@severin/core";
 import type { TeamProgressProjectionEvent } from "@severin/shared";
 import type { Chat, Thread } from "chat";
 import type { CliLoggerAdapter } from "../logging/adapter";

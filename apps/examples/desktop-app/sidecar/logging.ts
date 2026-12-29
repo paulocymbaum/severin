@@ -10,7 +10,7 @@ import {
 	type BasicLogger,
 	type RuntimeLoggerConfig,
 	resolveClineDataDir,
-} from "@cline/core";
+} from "@severin/core";
 import pino, {
 	type DestinationStream,
 	type LevelWithSilent,

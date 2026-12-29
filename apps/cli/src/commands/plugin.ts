@@ -5,19 +5,19 @@ import {
 	type PluginMcpOAuthCandidate,
 	type PluginUninstallOptions,
 	uninstallPlugin,
-} from "@cline/core";
+} from "@severin/core";
 
 export type {
 	PluginInstallOptions,
 	PluginInstallResult,
 	PluginMcpOAuthCandidate,
-} from "@cline/core";
+} from "@severin/core";
 export {
 	collectPluginMcpOAuthCandidates,
 	installPlugin,
 	isOfficialPluginSlug,
 	parsePluginSource,
-} from "@cline/core";
+} from "@severin/core";
 
 export interface PluginInstallMcpOAuthOptions {
 	interactive?: boolean;

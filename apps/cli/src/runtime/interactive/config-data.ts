@@ -10,7 +10,7 @@ import {
 	syncPluginMcpServersToSettings,
 	type UserInstructionConfigService,
 	uninstallPlugin,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	type InteractiveConfigData,
 	type InteractiveConfigItem,

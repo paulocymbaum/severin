@@ -2,7 +2,7 @@ import * as os from "node:os";
 import {
 	type ConfiguredTelemetryHandle,
 	createConfiguredTelemetryHandle,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	createClineTelemetryServiceConfig,
 	createClineTelemetryServiceMetadata,

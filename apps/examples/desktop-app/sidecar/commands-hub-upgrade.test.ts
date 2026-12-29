@@ -3,9 +3,9 @@ import type { SidecarContext, SidecarWebSocketClient } from "./types";
 
 const upgradeManagedHubMock = vi.hoisted(() => vi.fn());
 
-vi.mock("@cline/core", async () => {
+vi.mock("@severin/core", async () => {
 	const actual =
-		await vi.importActual<typeof import("@cline/core")>("@cline/core");
+		await vi.importActual<typeof import("@severin/core")>("@severin/core");
 	return {
 		...actual,
 		upgradeManagedHub: upgradeManagedHubMock,

@@ -29,7 +29,7 @@ async function requestDesktopToolApprovalFromCore(
 	request: ToolApprovalRequest,
 ): Promise<ToolApprovalResult> {
 	if (!cachedDesktopApprovalRequester) {
-		cachedDesktopApprovalRequester = import("@cline/core")
+		cachedDesktopApprovalRequester = import("@severin/core")
 			.then((module) => {
 				const fn = (
 					module as {
@@ -44,7 +44,7 @@ async function requestDesktopToolApprovalFromCore(
 				).requestDesktopToolApproval;
 				if (typeof fn !== "function") {
 					throw new Error(
-						"Installed @cline/core does not expose requestDesktopToolApproval",
+						"Installed @severin/core does not expose requestDesktopToolApproval",
 					);
 				}
 				return fn;

@@ -21,13 +21,13 @@ Run SDK commands from `sdk/`, not from the legacy repository root. Do not run di
 - `@severin/shared`: shared contracts, schemas, path helpers, hook engine, extension registry, low-level utilities
 - `@severin/llms`: provider settings/config, model catalogs, provider manifests, gateway contracts, handler creation
 - `@severin/agents`: stateless agent loop, tool orchestration, hook/extension runtime, event streaming
-- `@cline/core`: stateful orchestration, session lifecycle, storage, config watching, plugin loading, default tools, telemetry. Exposes `@cline/core/hub` for discovery, the detached daemon entry, WebSocket clients, and session/UI client adapters, plus `@cline/core/hub/daemon-entry` for launching the shared daemon
+- `@severin/core`: stateful orchestration, session lifecycle, storage, config watching, plugin loading, default tools, telemetry. Exposes `@severin/core/hub` for discovery, the detached daemon entry, WebSocket clients, and session/UI client adapters, plus `@severin/core/hub/daemon-entry` for launching the shared daemon
 
 ### Dependency Direction
 
 ```mermaid
 flowchart TD
-  shared["@severin/shared"] --> llms["@severin/llms"] & agents["@severin/agents"] & core["@cline/core"]
+  shared["@severin/shared"] --> llms["@severin/llms"] & agents["@severin/agents"] & core["@severin/core"]
   llms --> agents & core
   agents --> core
   core --> apps["CLI / VS Code / Desktop App"]
@@ -37,7 +37,7 @@ Rules:
 - `shared` stays low-level and reusable
 - `agents` stays stateless — no session/storage/config concerns
 - `core` owns stateful orchestration, including the shared-hub daemon, server, and client adapters under `src/hub/`
-- `@cline/core/cloud` owns remote cloud-session transport and state; hosts own authentication, feature gating, persistence, and UI projection.
+- `@severin/core/cloud` owns remote cloud-session transport and state; hosts own authentication, feature gating, persistence, and UI projection.
 
 ## Change Routing
 
@@ -45,7 +45,7 @@ Route changes to the package that owns the concern:
 
 - model/provider schemas or handler behavior: `@severin/llms`
 - stateless loop, tool orchestration, streaming, hook/extension runtime: `@severin/agents`
-- session lifecycle, storage, config watching, default tools, plugin loading, telemetry, hub runtime services, hub discovery, hub daemon spawn, and session-oriented client helpers (`HubSessionClient`, `HubUIClient`, `connectToHub`): `@cline/core` (hub pieces live under `src/hub/`)
+- session lifecycle, storage, config watching, default tools, plugin loading, telemetry, hub runtime services, hub discovery, hub daemon spawn, and session-oriented client helpers (`HubSessionClient`, `HubUIClient`, `connectToHub`): `@severin/core` (hub pieces live under `src/hub/`)
 - remote-config schemas, managed instruction materialization, blob upload metadata, and OpenTelemetry config normalization: `@severin/shared/src/remote-config`
 - host-specific UX or shell behavior: app package
 
@@ -78,7 +78,7 @@ For focused verification, prefer workspace package scripts from the SDK root:
 bun -F @severin/shared test
 bun -F @severin/llms test
 bun -F @severin/agents test
-bun -F @cline/core test:unit
+bun -F @severin/core test:unit
 bun -F @cline/cli test:unit
 ```
 

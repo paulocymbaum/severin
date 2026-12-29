@@ -4,7 +4,7 @@ import {
 	readHubDiscovery,
 	resolveProductionHubOwnerContext,
 	resolveSharedHubOwnerContext,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	type ConnectorStartResult,
 	resolveClineBuildEnv,

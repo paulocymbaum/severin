@@ -7,7 +7,7 @@ import {
 	truncateSync,
 } from "node:fs";
 import { dirname } from "node:path";
-import type { BasicLogger, RuntimeLoggerConfig } from "@cline/core";
+import type { BasicLogger, RuntimeLoggerConfig } from "@severin/core";
 import { registerDisposable } from "@severin/shared";
 import pino, {
 	type DestinationStream,

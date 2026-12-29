@@ -25,8 +25,8 @@ vi.mock("./cline-auth", async () => ({
 }));
 
 const beta = vi.hoisted(() => ({ enabled: true }));
-vi.mock("@cline/core", async () => ({
-	...(await vi.importActual<typeof import("@cline/core")>("@cline/core")),
+vi.mock("@severin/core", async () => ({
+	...(await vi.importActual<typeof import("@severin/core")>("@severin/core")),
 	isClineAccountFeatureEnabled: async () => beta.enabled,
 }));
 

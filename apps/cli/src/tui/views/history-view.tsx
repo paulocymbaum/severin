@@ -1,6 +1,6 @@
 // @jsxImportSource @opentui/react
 
-import type { SessionHistoryRecord } from "@cline/core";
+import type { SessionHistoryRecord } from "@severin/core";
 import {
 	formatDisplayUserInput,
 	formatHumanReadableDate,

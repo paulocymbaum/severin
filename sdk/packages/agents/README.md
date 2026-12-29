@@ -19,10 +19,10 @@ bringing in session storage, hub transport, or host-specific default tools.
 
 `@severin/agents` does not ship a full application runtime by itself.
 
-- Default host tools like filesystem access, shell execution, or web fetching live in `@cline/core`
-- Session persistence and stateful orchestration live in `@cline/core`
-- Shared hub runtime/session transport lives in `@cline/core` (see `@cline/core/hub`)
-- Sub-agent and team coordination primitives live in `@cline/core`
+- Default host tools like filesystem access, shell execution, or web fetching live in `@severin/core`
+- Session persistence and stateful orchestration live in `@severin/core`
+- Shared hub runtime/session transport lives in `@severin/core` (see `@severin/core/hub`)
+- Sub-agent and team coordination primitives live in `@severin/core`
 
 That split keeps this package usable in Node, browser, and custom host
 environments where you want to supply your own tools and runtime policy.
@@ -82,7 +82,7 @@ new Agent({
 ```
 
 **Model form** — advanced. Supply a pre-built `AgentModel` directly. Useful
-when the host already owns gateway construction (this is what `@cline/core`
+when the host already owns gateway construction (this is what `@severin/core`
 uses internally):
 
 ```ts
@@ -210,7 +210,7 @@ new Agent({
 ```
 
 For richer, host-side hook orchestration (15-stage `HookEngine`,
-subprocess-backed hooks, MCP extensions), use `@cline/core`.
+subprocess-backed hooks, MCP extensions), use `@severin/core`.
 
 ### Preparing Requests with `prepareTurn`
 
@@ -275,7 +275,7 @@ new Agent({
 
 ### Teams and Spawn
 
-For multi-agent workflows, use `@cline/core`:
+For multi-agent workflows, use `@severin/core`:
 
 ```ts
 import {
@@ -283,7 +283,7 @@ import {
 	AgentTeamsRuntime,
 	createAgentTeamsTools,
 	bootstrapAgentTeams,
-} from "@cline/core";
+} from "@severin/core";
 ```
 
 These helpers provide coordination primitives for delegated runs,
@@ -301,7 +301,7 @@ mailboxes, task management, and outcome convergence.
   `AgentRuntimeEvent`, `AgentRuntimeHooks`, etc.)
 - `@severin/llms`: provider settings, model catalogs, and gateway/handler
   creation
-- `@cline/core`: stateful runtime assembly, storage, default tools,
+- `@severin/core`: stateful runtime assembly, storage, default tools,
   subprocess hooks, hub transport, and MCP integration
 
 ## More Examples

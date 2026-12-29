@@ -9,7 +9,7 @@ const hoisted = vi.hoisted(() => ({
 	openMock: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock("@cline/core", () => ({
+vi.mock("@severin/core", () => ({
 	loginLocalProvider: hoisted.loginLocalProvider,
 	startClineDeviceAuth: hoisted.startClineDeviceAuth,
 	completeClineDeviceAuth: hoisted.completeClineDeviceAuth,

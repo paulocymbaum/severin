@@ -3,7 +3,7 @@ import {
 	type ClineCoreStartInput,
 	type SessionRecord,
 	SessionSource,
-} from "@cline/core";
+} from "@severin/core";
 import type { MessageWithMetadata } from "@severin/llms";
 import type { WebviewConfig, WebviewReasonLevel } from "../webview-protocol";
 import { rejectPendingApprovalsForSession } from "./approvals";

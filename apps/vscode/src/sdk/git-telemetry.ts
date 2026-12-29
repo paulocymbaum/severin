@@ -2,7 +2,7 @@ import { execFile } from "node:child_process"
 import { createHmac, randomBytes, randomUUID } from "node:crypto"
 import { resolve } from "node:path"
 import { isDeepStrictEqual, promisify } from "node:util"
-import { type ClineCoreStartInput, captureGitSnapshot, type GitSnapshotProperties, type ITelemetryService } from "@cline/core"
+import { type ClineCoreStartInput, captureGitSnapshot, type GitSnapshotProperties, type ITelemetryService } from "@severin/core"
 import type { AgentAfterModelContext } from "@severin/shared"
 import { workspace } from "vscode"
 

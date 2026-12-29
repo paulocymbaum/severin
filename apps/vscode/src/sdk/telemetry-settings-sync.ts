@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs"
-import { readGlobalSettings, setTelemetryOptOutGlobally } from "@cline/core"
+import { readGlobalSettings, setTelemetryOptOutGlobally } from "@severin/core"
 import { resolveGlobalSettingsPath } from "@severin/shared/storage"
 import type { TelemetrySetting } from "@shared/TelemetrySetting"
 import { Logger } from "@/shared/services/Logger"

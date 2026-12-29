@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { basename } from "node:path";
 import process from "node:process";
-import { listActiveConnectors } from "@cline/core";
+import { listActiveConnectors } from "@severin/core";
 import {
 	buildConnectorConnectArgs,
 	CONNECTOR_PLATFORMS,

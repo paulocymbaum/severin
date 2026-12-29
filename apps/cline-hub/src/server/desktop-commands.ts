@@ -22,7 +22,7 @@ import {
 	saveLocalProviderSettings,
 	setAutoUpdateEnabledGlobally,
 	setTelemetryOptOutGlobally,
-} from "@cline/core";
+} from "@severin/core";
 import { getClineEnvironmentConfig } from "@severin/shared";
 import {
 	connectorChannelsPayload,

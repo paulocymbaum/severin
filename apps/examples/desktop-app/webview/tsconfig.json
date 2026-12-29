@@ -4,7 +4,7 @@
 		"paths": {
 			"@/*": ["./*"],
 			"@severin/agents": ["../../../../sdk/packages/agents/src/index.ts"],
-			"@cline/core": ["../../../../sdk/packages/core/src/index.ts"],
+			"@severin/core": ["../../../../sdk/packages/core/src/index.ts"],
 			"@severin/shared": ["../../../../sdk/packages/shared/src/index.ts"],
 			"@severin/shared/storage": [
 				"../../../../sdk/packages/shared/src/storage/index.ts"

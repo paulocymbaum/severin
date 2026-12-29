@@ -31,7 +31,7 @@ const defaultDependencies: RemoteHelperDependencies = {
 	requestHubShutdown,
 	ensureDetachedHubServer,
 	claimHubDaemonProcess,
-	loadHubDaemon: () => import("@cline/core/hub/daemon-entry"),
+	loadHubDaemon: () => import("@severin/core/hub/daemon-entry"),
 	ensureLoginShellPath,
 	setHomeDirIfUnset,
 	homeDir: homedir,

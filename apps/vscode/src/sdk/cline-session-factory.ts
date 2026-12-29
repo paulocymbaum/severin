@@ -17,7 +17,7 @@ import {
 	readCompactionStrategyGlobally,
 	resolveProviderApiKeyFromSettings,
 	type StartSessionResult,
-} from "@cline/core"
+} from "@severin/core"
 import type { ProviderApiLine, ModelInfo as SdkModelInfo } from "@severin/llms"
 import {
 	getGeneratedModelsForProvider,

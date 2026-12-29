@@ -1,4 +1,4 @@
-import type { AgentEvent, TeamEvent } from "@cline/core";
+import type { AgentEvent, TeamEvent } from "@severin/core";
 import { formatDisplayUserInput } from "@severin/shared";
 import { useCallback, useRef } from "react";
 import type {

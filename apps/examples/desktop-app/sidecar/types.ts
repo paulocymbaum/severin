@@ -8,7 +8,7 @@ import type {
 	RemoteEnvironmentConnection,
 	RemoteEnvironmentService,
 	ToolApprovalResult,
-} from "@cline/core";
+} from "@severin/core";
 import type { MessageWithMetadata } from "@severin/llms";
 import type { UserContext } from "@severin/shared";
 

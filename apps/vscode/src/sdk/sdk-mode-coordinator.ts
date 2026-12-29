@@ -1,4 +1,4 @@
-import { getProviderAuthStorageId } from "@cline/core"
+import { getProviderAuthStorageId } from "@severin/core"
 import { createModeSwitchNoticeTracker, type ModeSwitchNotice, type ModeSwitchNoticeTracker } from "@severin/shared"
 import type { ChatContent } from "@shared/ChatContent"
 import type { ClineMessage, TurnPhase } from "@shared/ExtensionMessage"

@@ -6,7 +6,7 @@ import {
 	readHubDiscovery,
 	resolveProductionHubOwnerContext,
 	resolveSharedHubOwnerContext,
-} from "@cline/core";
+} from "@severin/core";
 import { resolveClineBuildEnv } from "@severin/shared";
 import { version } from "../../package.json";
 import { c, writeErr, writeln } from "../utils/output";

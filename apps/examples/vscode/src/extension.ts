@@ -21,7 +21,7 @@ import {
 	rememberRecoverableLocalHubUrl,
 	resolveSharedHubOwnerContext,
 	type ToolPolicy,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	type AgentTool,
 	buildClineSystemPrompt,

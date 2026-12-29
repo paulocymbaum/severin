@@ -10,7 +10,7 @@ import {
 	registerRemoteConfigSessionBlobUpload,
 	resolveLocalClineAuthToken,
 	type SessionMessagesArtifactUploader,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	getClineEnvironmentConfig,
 	type RemoteConfigBundle,

@@ -148,7 +148,7 @@ export async function createClaudeCodeProviderModule(
 		}
 	}
 	// Hosts forward the workspace root as a top-level `cwd` option (e.g.
-	// @cline/core's buildGatewayProviderOptions). Anchor the spawned agent
+	// @severin/core's buildGatewayProviderOptions). Anchor the spawned agent
 	// session there; otherwise it inherits the host process cwd (`/` in GUI
 	// extension hosts) and refuses writes outside it. Guard on existence:
 	// the provider hard-fails settings validation for missing directories.

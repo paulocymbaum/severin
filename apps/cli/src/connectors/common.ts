@@ -12,12 +12,12 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import type { HubSessionClient, HubSessionRow } from "@cline/core";
+import type { HubSessionClient, HubSessionRow } from "@severin/core";
 import {
 	ensureParentDir,
 	getProcessStartToken,
 	resolveClineDataDir,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	CLINE_RUN_AS_HUB_DAEMON_ENV,
 	withResolvedClineBuildEnv,

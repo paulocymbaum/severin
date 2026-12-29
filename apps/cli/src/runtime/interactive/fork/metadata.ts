@@ -1,4 +1,4 @@
-import { SessionSource } from "@cline/core";
+import { SessionSource } from "@severin/core";
 import type { Message } from "@severin/shared";
 import { deriveForkSessionTitle } from "./title";
 

@@ -1,4 +1,4 @@
-import type { ProviderSettingsManager } from "@cline/core";
+import type { ProviderSettingsManager } from "@severin/core";
 import {
 	completeClineDeviceAuth,
 	getProviderAuthStorageId,
@@ -6,7 +6,7 @@ import {
 	markLocalProviderEnabled,
 	saveLocalProviderOAuthCredentials,
 	startClineDeviceAuth,
-} from "@cline/core";
+} from "@severin/core";
 import { getClineEnvironmentConfig } from "@severin/shared";
 
 export class OAuthLoginCancelledError extends Error {

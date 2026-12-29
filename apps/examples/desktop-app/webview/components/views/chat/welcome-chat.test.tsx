@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { ClineAccountOrganization } from "@cline/core";
+import type { ClineAccountOrganization } from "@severin/core";
 import type { AgendaTaskRecord } from "@severin/shared";
 import { getClineEnvironmentConfig } from "@severin/shared/browser";
 import { act, type ComponentProps, type ReactNode } from "react";

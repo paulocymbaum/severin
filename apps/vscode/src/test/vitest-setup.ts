@@ -1,7 +1,7 @@
-// Under vitest, `@cline/core` is aliased to src/test/cline-core-vitest-stub.ts
+// Under vitest, `@severin/core` is aliased to src/test/cline-core-vitest-stub.ts
 // (see vitest.config.ts), which holds models.json state in memory and exposes
 // the stub-only `resetModelsFileState` — hence the cast below.
-import * as ClineCore from "@cline/core"
+import * as ClineCore from "@severin/core"
 import { resetRegistry } from "@severin/llms"
 import { beforeEach } from "vitest"
 

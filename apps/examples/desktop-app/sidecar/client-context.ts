@@ -1,5 +1,5 @@
 import * as os from "node:os";
-import { resolveCoreDistinctId } from "@cline/core";
+import { resolveCoreDistinctId } from "@severin/core";
 import type {
 	ClientContext,
 	ExtensionContext,

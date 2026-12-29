@@ -53,7 +53,7 @@ export async function isClineAccountFeatureEnabled(
 						// idle runtimes do not leave background client handles behind.
 						// Keep the optional PostHog peer out of the SDK import path.
 						const { buildClinePostHogClient, PostHogFeatureFlagsProvider } =
-							await import("@cline/core/services/feature-flags/posthog");
+							await import("@severin/core/services/feature-flags/posthog");
 						const provider = new PostHogFeatureFlagsProvider({
 							client: buildClinePostHogClient(apiKey),
 							config: {},

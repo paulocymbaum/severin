@@ -4,7 +4,7 @@ import {
 	OAuthReauthRequiredError,
 	ProviderSettingsManager,
 	RuntimeOAuthTokenManager,
-} from "@cline/core";
+} from "@severin/core";
 import type { BasicLogger, ITelemetryService } from "@severin/shared";
 import { getClineEnvironmentConfig } from "@severin/shared";
 

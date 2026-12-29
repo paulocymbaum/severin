@@ -5,7 +5,7 @@ import type {
 import {
 	projectSessionMessagesForDisplay,
 	resolveMessageDisplayRole,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	type ContentBlock,
 	formatDisplayUserInput,

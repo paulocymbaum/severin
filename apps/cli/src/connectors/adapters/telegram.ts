@@ -1,9 +1,9 @@
 import { createTelegramAdapter } from "@chat-adapter/telegram";
-import type { ChatStartSessionRequest } from "@cline/core";
+import type { ChatStartSessionRequest } from "@severin/core";
 import {
 	createUserInstructionConfigService,
 	HubSessionClient,
-} from "@cline/core";
+} from "@severin/core";
 import type {
 	ConnectTelegramOptions,
 	TelegramConnectorState,

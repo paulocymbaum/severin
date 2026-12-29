@@ -1,4 +1,4 @@
-import { type ProviderSettings, ProviderSettingsManager } from "@cline/core";
+import { type ProviderSettings, ProviderSettingsManager } from "@severin/core";
 import { CLINE_DEFAULT_MODEL_ID } from "@severin/shared";
 
 export const DEFAULT_SCHEDULE_PROVIDER = "cline";

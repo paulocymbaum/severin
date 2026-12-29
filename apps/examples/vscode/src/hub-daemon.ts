@@ -5,7 +5,7 @@ import {
 	createLocalHubScheduleRuntimeHandlers,
 	ensureHubWebSocketServer,
 	resolveSharedHubOwnerContext,
-} from "@cline/core/hub";
+} from "@severin/core/hub";
 import {
 	createClineTelemetryServiceConfig,
 	createClineTelemetryServiceMetadata,

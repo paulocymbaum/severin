@@ -17,7 +17,7 @@
  * to the current request and snapshot.
  */
 
-import type { AgentPlugin } from "@cline/core";
+import type { AgentPlugin } from "@severin/core";
 import { estimateTokens as estimateTokensFromChars } from "@severin/shared";
 
 type PluginHooks = NonNullable<AgentPlugin["hooks"]>;

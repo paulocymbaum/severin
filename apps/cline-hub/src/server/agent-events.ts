@@ -1,4 +1,4 @@
-import type { CoreSessionEvent } from "@cline/core";
+import type { CoreSessionEvent } from "@severin/core";
 import type { AgentEvent } from "@severin/shared";
 import type { WebviewToolEvent } from "../webview-protocol";
 import { rejectPendingApprovalsForSession } from "./approvals";

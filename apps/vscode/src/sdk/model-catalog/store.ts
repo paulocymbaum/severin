@@ -6,7 +6,7 @@ import {
 	type StoredModelEntry,
 	syncStoredProviderRegistration,
 	writeModelsFileSync,
-} from "@cline/core"
+} from "@severin/core"
 import { getGeneratedModelsForProvider, MODEL_COLLECTIONS_BY_PROVIDER_ID } from "@severin/llms"
 import { ModelCapabilitySchema } from "@severin/shared"
 import { type ApiConfiguration, type ApiProvider, type ModelInfo, openAiModelInfoSafeDefaults } from "@shared/api"
