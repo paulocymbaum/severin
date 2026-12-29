@@ -1,0 +1,74 @@
+// chiros-swe-loop-harness: config do OpenCode — arquivo GERADO por `chiros-swe-loop-harness init --hosts opencode`.
+// Não edite: o init regrava o que é dele. Configuração própria do projeto vai em opencode.jsonc na raiz
+// (o OpenCode combina os dois documentos: arrays de instructions e permissions são somados).
+// Por que existe: o OpenCode não lê .claude/rules nem .claude/agents — `instructions` devolve as regras ao
+// contexto, e `permissions` reproduz o deny Read(.env) de .claude/settings.json e a regra
+// delegacao-de-subagentes (subagente negado fora do Claude Code). Detalhe: docs/harness/11-agentes-e-skills.md.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    ".claude/rules/*.md"
+  ],
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "agents": {
+    "general": {
+      "permissions": [
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.example",
+          "effect": "allow"
+        }
+      ]
+    },
+    "explore": {
+      "permissions": [
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.example",
+          "effect": "allow"
+        }
+      ]
+    }
+  }
+}

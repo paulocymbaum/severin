@@ -1,0 +1,20 @@
+{
+  "_comment": "Política de recursos dos gates (node quality/run.mjs --tier ...) e do build do graphify. Os VALORES efetivos não vivem aqui: são derivados da máquina (quality/lib/recursos.mjs — RAM total e livre, CPUs, cgroup do pai), e o orçamento mantém a invariante grupos × heap × 1,5 ≤ teto. Aqui ficam só as FRAÇÕES e os TETOS da política. Sobrescritas: env QUALITY_MEM_MAX_MB, QUALITY_CPU_QUOTA, QUALITY_WORKERS, QUALITY_NODE_HEAP_MB, QUALITY_GRUPOS, QUALITY_CONC_TESTES; ou o arquivo local da máquina ~/.config/chiros-swe-loop-harness/recursos.json (modo eco|padrao|desempenho + sobrescritas) — o init e o doctor o criam/medem, nunca sobrescrevem a escolha do dono. QUALITY_RESOURCES=off desliga os limites (uso em CI); não desliga nenhum gate. Não use MemoryHigh: sem swap ele estrangula o gate em vez de encerrá-lo e ele pode ficar preso por minutos.",
+  "fracaoMemoria": 0.2,
+  "fracaoLivre": 0.4,
+  "fracaoCpu": 0.25,
+  "reservaMB": 1024,
+  "memoriaMinMB": 1024,
+  "memoriaMaxMB": 6144,
+  "cpuMinPct": 100,
+  "cpuMaxPct": 400,
+  "gruposMax": 4,
+  "workersMax": 4,
+  "concTestesMax": 6,
+  "heapMinMB": 256,
+  "heapMaxMB": 3072,
+  "fatorTempoMax": 4,
+  "multConcorrencia": 2,
+  "nice": 19,
+  "toolHeapMB": { "tsc": 2048 }
+}

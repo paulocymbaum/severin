@@ -1,0 +1,4 @@
+{
+  "_comment": "Ferramentas cuja versão interfere nas métricas. `lizard` é a especificação que o uvx resolve — sempre uma versão EXATA: o ratchet compara medições de dias diferentes e um lizard novo mudaria os números sem ninguém tocar no repositório. Um lizard instalado no PATH tem precedência; QUALITY_LIZARD_SPEC sobrescreve (reproduzir uma medição com outra versão).",
+  "lizard": "lizard==1.26.1"
+}

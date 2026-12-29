@@ -94,3 +94,12 @@ apps/examples/desktop-app/webview/.next
 # Next.js generated type shim (churns between dev and build)
 apps/examples/desktop-app/webview/next-env.d.ts
 apps/examples/desktop-app/.cursor/settings.json
+
+# --- chiros-swe-loop-harness:begin — regras do uso do harness (gerenciadas por `chiros-swe-loop-harness init`; edite fora do bloco) ---
+quality/.state/
+quality/reports/
+.claude/.state/
+.claude/settings.local.json
+quality/tools/node_modules/
+graphify-out
+# --- chiros-swe-loop-harness:end ---
