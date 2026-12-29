@@ -61,7 +61,7 @@
 		"test:watch": "vitest --config vitest.config.ts"
 	},
 	"dependencies": {
-		"@cline/agents": "workspace:*",
+		"@severin/agents": "workspace:*",
 		"@severin/shared": "workspace:*",
 		"@severin/llms": "workspace:*",
 		"@modelcontextprotocol/sdk": "^1.29.0",

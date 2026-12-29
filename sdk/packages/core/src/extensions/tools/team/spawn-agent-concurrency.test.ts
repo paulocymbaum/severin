@@ -1,4 +1,4 @@
-import { AgentRuntime } from "@cline/agents";
+import { AgentRuntime } from "@severin/agents";
 import type { AgentConfig, AgentModel, AgentTool } from "@severin/shared";
 import { expect, it, vi } from "vitest";
 import { createAgentRuntimeConfig } from "../../../runtime/config/agent-runtime-config-builder";

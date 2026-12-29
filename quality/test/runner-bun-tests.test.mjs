@@ -24,8 +24,8 @@ test('bunTestCommand devolve null sem nome ou sem scripts', () => {
 });
 
 test('bunTestCommand: forma dos args casa com a convenção do repo (bun -F <pkg> <script>)', () => {
-  const cmd = bunTestCommand({ name: '@cline/agents', scripts: { test: 'echo' } });
+  const cmd = bunTestCommand({ name: '@severin/agents', scripts: { test: 'echo' } });
   assert.equal(cmd.args[0], '-F');
-  assert.equal(cmd.args[1], '@cline/agents');
+  assert.equal(cmd.args[1], '@severin/agents');
   assert.equal(cmd.args[2], 'test');
 });

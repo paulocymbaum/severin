@@ -20,8 +20,8 @@
  */
 
 import { randomUUID } from "node:crypto";
-import type { AgentRuntime } from "@cline/agents";
-import { createAgentRuntime } from "@cline/agents";
+import type { AgentRuntime } from "@severin/agents";
+import { createAgentRuntime } from "@severin/agents";
 import {
 	type AgentConfig,
 	type AgentEvent,

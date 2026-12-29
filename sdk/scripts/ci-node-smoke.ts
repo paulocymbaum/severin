@@ -104,7 +104,7 @@ async function main(): Promise<void> {
 					type: "module",
 					dependencies: {
 						"@cline/core": `file:${tarballs.core}`,
-						"@cline/agents": `file:${tarballs.agents}`,
+						"@severin/agents": `file:${tarballs.agents}`,
 						"@severin/llms": `file:${tarballs.llms}`,
 						"@severin/shared": `file:${tarballs.shared}`,
 					},

@@ -9,16 +9,16 @@ This directory is the single documentation source for package-level responsibili
 
 | Package | Primary responsibility | Typical consumers | Internal deps |
 | --- | --- | --- | --- |
-| `@severin/shared` | Cross-package shared primitives (path resolution, session common types, indexing helpers) | `@cline/agents`, `@cline/core`, apps | None |
-| `@severin/llms` | Model catalog + provider settings schema + handler creation SDK | `@cline/agents`, `@cline/core`, apps | None |
-| `@cline/agents` | Stateless agent runtime loop (tools, hooks, extensions, teams, streaming) | `@cline/core`, apps | `@severin/llms`, `@severin/shared` |
-| `@cline/core` | Stateful runtime orchestration (runtime composition, session lifecycle/storage, local and hub runtime services, hub discovery and client helpers) | CLI/Desktop apps | `@cline/agents`, `@severin/llms`, `@severin/shared` |
+| `@severin/shared` | Cross-package shared primitives (path resolution, session common types, indexing helpers) | `@severin/agents`, `@cline/core`, apps | None |
+| `@severin/llms` | Model catalog + provider settings schema + handler creation SDK | `@severin/agents`, `@cline/core`, apps | None |
+| `@severin/agents` | Stateless agent runtime loop (tools, hooks, extensions, teams, streaming) | `@cline/core`, apps | `@severin/llms`, `@severin/shared` |
+| `@cline/core` | Stateful runtime orchestration (runtime composition, session lifecycle/storage, local and hub runtime services, hub discovery and client helpers) | CLI/Desktop apps | `@severin/agents`, `@severin/llms`, `@severin/shared` |
 | `@severin/ui` | Internal framework-neutral web theme, Tailwind adapter, and optional base styles | Cline web apps | None |
 
 ## How Packages Work Together
 
 1. `@severin/llms` defines model/provider capabilities and builds concrete handlers.
-2. `@cline/agents` runs the agent loop on top of those handlers and tool execution primitives.
+2. `@severin/agents` runs the agent loop on top of those handlers and tool execution primitives.
 3. `@cline/core` composes runtime behavior with persistent sessions/storage and local or hub-backed runtime services.
 4. `@cline/core` hub services orchestrate scheduled runtime execution, execution history, and schedule command handling.
 5. `@cline/core/hub` exposes discovery, the detached hub daemon, and session-oriented client APIs (`HubSessionClient`, `HubUIClient`) when hosts need a shared daemon.
@@ -27,7 +27,7 @@ This directory is the single documentation source for package-level responsibili
 ## Practical Boundary Rules
 
 - Put provider/model schema, cataloging, and handler wiring in `@severin/llms`.
-- Put loop/tool/hook/team execution behavior in `@cline/agents`.
+- Put loop/tool/hook/team execution behavior in `@severin/agents`.
 - Put persistence, session lifecycle, and runtime assembly in `@cline/core`.
 - Put scheduled execution and schedule persistence in `@cline/core` hub services.
 - Put hub discovery, attach flows, and session-oriented client adapters in `@cline/core/hub`.

@@ -108,7 +108,7 @@ export {
 } from "@severin/shared";
 
 // =============================================================================
-// Types that depend on @cline/agents (cannot live in shared)
+// Types that depend on @severin/agents (cannot live in shared)
 // =============================================================================
 
 export interface TeamMemberConfig extends AgentConfig {

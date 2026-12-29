@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { AgentRuntime } from "@cline/agents";
+import { AgentRuntime } from "@severin/agents";
 import {
 	type AgentConfig,
 	type AgentEvent,

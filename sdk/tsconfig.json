@@ -10,8 +10,8 @@
 		"forceConsistentCasingInFileNames": true,
 		"resolveJsonModule": true,
 		"paths": {
-			"@cline/agents": ["./packages/agents/src/index.ts"],
-			"@cline/agents/*": [
+			"@severin/agents": ["./packages/agents/src/index.ts"],
+			"@severin/agents/*": [
 				"./packages/agents/src/*",
 				"./packages/agents/src/*/index.ts"
 			],

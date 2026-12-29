@@ -459,7 +459,7 @@
 	"dependencies": {
 		"@anthropic-ai/sdk": "^0.37.0",
 		"@bufbuild/protobuf": "^2.2.5",
-		"@cline/agents": "workspace:*",
+		"@severin/agents": "workspace:*",
 		"@cline/core": "workspace:*",
 		"@severin/llms": "workspace:*",
 		"@severin/shared": "workspace:*",

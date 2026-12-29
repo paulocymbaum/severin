@@ -45,7 +45,7 @@
 							{
 								"group": [
 									"@severin/llms/*",
-									"@cline/agents/*",
+									"@severin/agents/*",
 									"@cline/core/*",
 									"@severin/shared/*",
 									"**/llms/src/**",
@@ -62,8 +62,8 @@
 									"!@severin/llms/models/*",
 									"!@severin/llms/providers",
 									"!@severin/llms/providers/*",
-									"!@cline/agents/node",
-									"!@cline/agents/browser",
+									"!@severin/agents/node",
+									"!@severin/agents/browser",
 									"!@cline/core/hub",
 									"!@cline/core/cloud",
 									"!@cline/core/telemetry",

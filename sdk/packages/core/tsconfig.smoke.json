@@ -7,8 +7,8 @@
 		"noUnusedLocals": false,
 		"noUnusedParameters": false,
 		"paths": {
-			"@cline/agents": ["../agents/src/index.ts"],
-			"@cline/agents/*": ["../agents/src/*", "../agents/src/*/index.ts"],
+			"@severin/agents": ["../agents/src/index.ts"],
+			"@severin/agents/*": ["../agents/src/*", "../agents/src/*/index.ts"],
 			"@severin/llms": ["../llms/src/index.ts"],
 			"@severin/shared": ["../shared/src/index.ts"],
 			"@severin/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]

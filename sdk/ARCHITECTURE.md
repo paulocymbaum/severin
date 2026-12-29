@@ -27,7 +27,7 @@ The workspace is organized as a layered runtime stack.
 flowchart LR
   shared["@severin/shared"]
   llms["@severin/llms"]
-  agents["@cline/agents"]
+  agents["@severin/agents"]
   core["@cline/core"]
   apps["Host Apps"]
 
@@ -99,7 +99,7 @@ Design rule:
   The field-level contract is `GitSnapshotProperties` in
   `packages/core/src/services/telemetry/core-events.ts`.
 
-### `@cline/agents`
+### `@severin/agents`
 
 Owns the stateless runtime loop:
 
@@ -155,8 +155,8 @@ Design rules:
 2. `@cline/core` selects `LocalRuntimeHost` through `packages/core/src/runtime/host.ts`.
 3. Hosts normalize broad local config into `RuntimeSessionConfig` plus `localRuntime` overrides before calling `RuntimeHost.start(...)`.
 4. `@cline/core` prepares a local bootstrap artifact from `localRuntime`, then builds the runtime from it.
-5. `@cline/core` creates an `Agent` from `@cline/agents`.
-6. `@cline/agents` runs the loop using `@severin/llms` handlers.
+5. `@cline/core` creates an `Agent` from `@severin/agents`.
+6. `@severin/agents` runs the loop using `@severin/llms` handlers.
 7. `@cline/core` persists state, artifacts, and metadata.
 
 Completion telemetry is anchored to the assistant's explicit completion
@@ -180,7 +180,7 @@ field.
 2. `@cline/core` selects `HubRuntimeHost` or `RemoteRuntimeHost` through `packages/core/src/runtime/host.ts`.
 3. When no compatible local hub is already discovered, `@cline/core` can spawn a detached hub daemon and reconnect through discovery. The spawner waits up to 15s for the daemon to publish a usable discovery record (cold starts of the compiled binary on Windows regularly need more than the previous 8s). If the daemon still fails to come up, the runtime host's `No compatible hub runtime is available` error carries the underlying reason, and the daemon reports its own startup failure to telemetry (`hub.daemon.startup`) before exiting.
 4. Hosts attach and detach from shared sessions without stopping the authority runtime, so another client can keep streaming or resume the same session later.
-5. The hub-hosted runtime executes the agent loop using `@cline/agents` and `@severin/llms`.
+5. The hub-hosted runtime executes the agent loop using `@severin/agents` and `@severin/llms`.
 6. `@cline/core` hub services broker sessions, events, approvals, schedules, and client-owned runtime capabilities such as session-local tool executors.
 7. Hub event forwarding preserves structured streaming lifecycle boundaries: text/reasoning deltas, final text/reasoning completion, tool start/update/finish, and agent done events are translated across the hub transport so host UIs can reliably close loading/streaming state. `run.started` is emitted only after the target session is resolved and carries the originating command's `requestId` and `clientId`, allowing multi-client hosts to correlate delivery acknowledgments.
 8. Hub client adapters exported from `@cline/core/hub` (`NodeHubClient`, `HubSessionClient`, `HubUIClient`, `connectToHub`) translate command/reply and event streams into host-facing APIs. Node clients register their version and PID together with caller metadata on every connection; `HubSessionClient` passes metadata through at registration so client events, refreshed lists, and reconnects retain the same details.
@@ -273,7 +273,7 @@ Generated media crosses package boundaries as follows:
    coalesces preliminary or repeated results, enforces the per-turn media budget,
    and persists only a compact activity summary rather than duplicating base64 in
    model-tool metadata.
-3. `@cline/agents` appends media events at their exact stream position in the
+3. `@severin/agents` appends media events at their exact stream position in the
    assistant message. That message is the canonical replay and persistence source;
    observational provider-tool activity remains display-only metadata.
 4. `@cline/core` projects live media as `content_end(media)`. The hub publishes
@@ -580,7 +580,7 @@ Design implication:
 
 Context compaction is owned by `core`.
 
-- `@cline/agents` owns the generic turn-preparation seam:
+- `@severin/agents` owns the generic turn-preparation seam:
   - run normal lifecycle hooks
   - allow hosts to project message history or system prompt before the provider call
   - keep its canonical runtime transcript append-only when a projection is returned
@@ -636,7 +636,7 @@ Design implications:
 
 ### Keep `agents` Stateless
 
-Do not move these concerns into `@cline/agents`:
+Do not move these concerns into `@severin/agents`:
 
 - session persistence
 - provider settings storage
@@ -952,7 +952,7 @@ The following packages are published to npm:
 
 - `@severin/shared` — shared types, contracts, and low-level utilities
 - `@severin/llms` — provider integrations and model manifests
-- `@cline/agents` — the agent loop and tool orchestration
+- `@severin/agents` — the agent loop and tool orchestration
 - `@cline/core` — the main SDK with session management, hub, and configuration
 
 ### Internal Apps
