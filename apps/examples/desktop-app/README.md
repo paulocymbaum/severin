@@ -144,7 +144,7 @@ authenticated Cline Hub protocol is forwarded through SSH. Agent tools,
 workspace discovery, Git metadata, and session persistence therefore run on the
 SSH host, while approvals and live session events return to the desktop.
 
-The shared `@cline/core` `RemoteEnvironmentService` owns this feature; other
+The shared `@severin/core` `RemoteEnvironmentService` owns this feature; other
 clients can use the same service and `ClineCore` remote backend (see `sdk/DOC.md`).
 Desktop owns the settings UI and packaged helper resource lookup.
 

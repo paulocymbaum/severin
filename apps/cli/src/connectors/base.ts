@@ -7,7 +7,7 @@ import {
 	statSync,
 } from "node:fs";
 import { basename, join } from "node:path";
-import { resolveClineDataDir } from "@cline/core";
+import { resolveClineDataDir } from "@severin/core";
 import { isSupervisedConnectorProcess } from "@severin/shared";
 import { Command, CommanderError } from "commander";
 import {

@@ -1,5 +1,5 @@
 {
-	"name": "@cline/core",
+	"name": "@severin/core",
 	"description": "Cline Core SDK for Node Runtime",
 	"version": "0.0.92",
 	"repository": {

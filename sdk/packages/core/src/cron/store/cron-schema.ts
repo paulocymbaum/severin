@@ -2,7 +2,7 @@ import type { SqliteDb } from "@severin/shared/db";
 
 /**
  * Bootstrap the dedicated cron.db schema. Unlike @severin/shared's
- * `ensureSessionSchema`, this schema is fully owned by @cline/core
+ * `ensureSessionSchema`, this schema is fully owned by @severin/core
  * because cron lifecycle (specs, runs, reports) is a core concern and
  * should not be coupled to session storage.
  */

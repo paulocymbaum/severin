@@ -13,7 +13,7 @@
 		"clean": "rm -rf node_modules dist src-tauri/target"
 	},
 	"dependencies": {
-		"@cline/core": "workspace:*",
+		"@severin/core": "workspace:*",
 		"@severin/shared": "workspace:*"
 	},
 	"devDependencies": {

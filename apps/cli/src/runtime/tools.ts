@@ -4,9 +4,9 @@ import {
 	resolveDisabledToolNames,
 	resolveModelToolSettings,
 	type ToolCatalogEntry,
-} from "@cline/core";
+} from "@severin/core";
 
-export type { ToolCatalogEntry } from "@cline/core";
+export type { ToolCatalogEntry } from "@severin/core";
 
 export function getToolCatalog(
 	availabilityContext?: BuiltinToolAvailabilityContext,

@@ -1,4 +1,4 @@
-import { type AgentMode, projectSessionMessagesForDisplay } from "@cline/core";
+import { type AgentMode, projectSessionMessagesForDisplay } from "@severin/core";
 import {
 	formatDisplayUserInput,
 	type GeneratedMedia,

@@ -1,5 +1,5 @@
-import type { CheckpointEntry } from "@cline/core";
-import { getUserRunSpan } from "@cline/core";
+import type { CheckpointEntry } from "@severin/core";
+import { getUserRunSpan } from "@severin/core";
 import type { Message } from "@severin/shared";
 import { formatDisplayUserInput, truncateStr } from "@severin/shared";
 import type { CheckpointPickerItem } from "./components/dialogs/checkpoint-picker";

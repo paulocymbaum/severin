@@ -1,4 +1,4 @@
-import { CORE_BUILD_VERSION } from "@cline/core";
+import { CORE_BUILD_VERSION } from "@severin/core";
 import { isNonLocalBindHost } from "./options";
 import {
 	handleToolApprovalResponse,

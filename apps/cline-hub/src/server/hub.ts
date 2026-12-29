@@ -5,7 +5,7 @@ import {
 	HubUIClient,
 	stopLocalHubServerGracefully,
 	toHubHealthUrl,
-} from "@cline/core";
+} from "@severin/core";
 import type { HubUINotifyPayload } from "@severin/shared";
 import { handleSessionEvent } from "./agent-events";
 import {

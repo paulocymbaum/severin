@@ -5,8 +5,8 @@ import type {
 	ChatStartSessionRequest,
 	HubSessionClient,
 	UserInstructionConfigService,
-} from "@cline/core";
-import { isUnusableSessionError } from "@cline/core";
+} from "@severin/core";
+import { isUnusableSessionError } from "@severin/core";
 import type { GeneratedMedia } from "@severin/shared";
 import type { SentMessage, Thread } from "chat";
 import type { CliLoggerAdapter } from "../logging/adapter";

@@ -4,7 +4,7 @@ import {
 	getUserRunSpan,
 	projectSessionMessagesForDisplay,
 	resolveMessageDisplayRole,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	isGeneratedMedia,
 	type MessageWithMetadata,

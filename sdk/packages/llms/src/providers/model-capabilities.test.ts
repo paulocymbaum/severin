@@ -3,7 +3,7 @@
  *
  * These are deliberately state-driven rather than example-driven. The three
  * producers of gateway model definitions (builtin providers, the
- * OpenAI-compatible path, and configured models in `@cline/core`) each used to
+ * OpenAI-compatible path, and configured models in `@severin/core`) each used to
  * carry their own hand-written `switch`, and they drifted: the pass-through
  * capabilities were handled three different ways, one producer mapped an
  * `audio` capability the catalog schema does not define, and one emitted

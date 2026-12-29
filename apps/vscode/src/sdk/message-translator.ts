@@ -26,8 +26,8 @@
 // - SDK "agent_event" usage → ClineMessage say="api_req_started" with ClineApiReqInfo JSON
 // - SDK "ended" event → finalizes the session
 
-import type { CoreSessionEvent } from "@cline/core"
-import { PATCH_MARKERS, projectSessionMessagesForDisplay, resolveMessageDisplayRole, truncateCommandOutput } from "@cline/core"
+import type { CoreSessionEvent } from "@severin/core"
+import { PATCH_MARKERS, projectSessionMessagesForDisplay, resolveMessageDisplayRole, truncateCommandOutput } from "@severin/core"
 import type { MessageWithMetadata as SdkMessage } from "@severin/llms"
 import { type AgentEvent, formatDisplayUserInput, type ProviderErrorClass } from "@severin/shared"
 import { COMMAND_OUTPUT_STRING } from "@shared/combineCommandSequences"

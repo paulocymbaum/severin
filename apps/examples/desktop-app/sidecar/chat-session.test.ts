@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SessionNotFoundError } from "@cline/core";
+import { SessionNotFoundError } from "@severin/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { materializeUserFiles } from "./attachments";
 import {
@@ -37,8 +37,8 @@ const { createContextCompactionPrepareTurnMock } = vi.hoisted(() => ({
 	createContextCompactionPrepareTurnMock: vi.fn(),
 }));
 
-vi.mock("@cline/core", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("@cline/core")>();
+vi.mock("@severin/core", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@severin/core")>();
 	createContextCompactionPrepareTurnMock.mockImplementation(
 		actual.createContextCompactionPrepareTurn,
 	);

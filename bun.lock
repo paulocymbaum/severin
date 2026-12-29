@@ -54,8 +54,8 @@
         "zod": "^4.1.11",
       },
       "devDependencies": {
-        "@cline/core": "workspace:*",
         "@microsoft/tui-test": "^0.0.2",
+        "@severin/core": "workspace:*",
         "@severin/shared": "workspace:*",
         "@types/bun": "^1.4.2",
         "@types/react": "19.2.14",
@@ -67,7 +67,7 @@
       "name": "@cline/cline-hub",
       "version": "0.0.0",
       "dependencies": {
-        "@cline/core": "workspace:*",
+        "@severin/core": "workspace:*",
         "@severin/llms": "workspace:*",
         "@severin/shared": "workspace:*",
       },
@@ -171,7 +171,6 @@
         "@ai-sdk/gateway": "^4.0.98",
         "@ai-sdk/openai": "^4.0.79",
         "@base-ui/react": "^1.2.0",
-        "@cline/core": "workspace:*",
         "@fontsource-variable/geist-mono": "^5.2.8",
         "@fontsource-variable/inter": "^5.2.8",
         "@hookform/resolvers": "^3.9.1",
@@ -202,6 +201,7 @@
         "@radix-ui/react-toggle": "1.1.10",
         "@radix-ui/react-toggle-group": "1.1.11",
         "@radix-ui/react-tooltip": "1.2.8",
+        "@severin/core": "workspace:*",
         "@severin/llms": "workspace:*",
         "@severin/shared": "workspace:*",
         "@severin/ui": "workspace:*",
@@ -255,7 +255,7 @@
       "name": "@cline/menubar",
       "version": "0.1.0",
       "dependencies": {
-        "@cline/core": "workspace:*",
+        "@severin/core": "workspace:*",
         "@severin/shared": "workspace:*",
       },
       "devDependencies": {
@@ -291,7 +291,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@ai-sdk/react": "^4.0.123",
-        "@cline/core": "workspace:*",
+        "@severin/core": "workspace:*",
         "@severin/llms": "workspace:*",
         "@severin/shared": "workspace:*",
         "ai": "^7.0.120",
@@ -368,7 +368,6 @@
       "dependencies": {
         "@anthropic-ai/sdk": "^0.37.0",
         "@bufbuild/protobuf": "^2.2.5",
-        "@cline/core": "workspace:*",
         "@google/genai": "^1.30.0",
         "@grpc/grpc-js": "^1.9.15",
         "@grpc/proto-loader": "^0.7.13",
@@ -393,6 +392,7 @@
         "@opentelemetry/semantic-conventions": "^1.37.0",
         "@playwright/test": "^1.55.1",
         "@severin/agents": "workspace:*",
+        "@severin/core": "workspace:*",
         "@severin/llms": "workspace:*",
         "@severin/shared": "workspace:*",
         "@streamparser/json": "^0.0.22",
@@ -619,7 +619,7 @@
     "sdk/examples": {
       "name": "examples",
       "dependencies": {
-        "@cline/core": "workspace:*",
+        "@severin/core": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "^1.4.2",
@@ -636,10 +636,10 @@
         "zod": "^4.1.5",
       },
       "peerDependencies": {
-        "@cline/core": "*",
+        "@severin/core": "*",
       },
       "optionalPeers": [
-        "@cline/core",
+        "@severin/core",
       ],
     },
     "sdk/packages/agents": {
@@ -652,7 +652,7 @@
       },
     },
     "sdk/packages/core": {
-      "name": "@cline/core",
+      "name": "@severin/core",
       "version": "0.0.92",
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.29.0",
@@ -742,7 +742,7 @@
       "name": "@cline/sdk",
       "version": "0.0.92",
       "dependencies": {
-        "@cline/core": "workspace:*",
+        "@severin/core": "workspace:*",
       },
     },
     "sdk/packages/shared": {
@@ -1098,8 +1098,6 @@
     "@cline/cline-hub-webview": ["@cline/cline-hub-webview@workspace:apps/cline-hub/src/webview"],
 
     "@cline/code": ["@cline/code@workspace:apps/examples/desktop-app"],
-
-    "@cline/core": ["@cline/core@workspace:sdk/packages/core"],
 
     "@cline/example-cli-agent": ["@cline/example-cli-agent@workspace:apps/examples/cli-agent"],
 
@@ -2274,6 +2272,8 @@
     "@secretlint/types": ["@secretlint/types@10.2.2", "", {}, "sha512-Nqc90v4lWCXyakD6xNyNACBJNJ0tNCwj2WNk/7ivyacYHxiITVgmLUFXTBOeCdy79iz6HtN9Y31uw/jbLrdOAg=="],
 
     "@severin/agents": ["@severin/agents@workspace:sdk/packages/agents"],
+
+    "@severin/core": ["@severin/core@workspace:sdk/packages/core"],
 
     "@severin/llms": ["@severin/llms@workspace:sdk/packages/llms"],
 

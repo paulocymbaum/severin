@@ -31,7 +31,7 @@ export default defineConfig({
 		setupFiles: ["./src/test/vitest-setup.ts"],
 		// Several suites lazily `await import()` their subject inside the first test
 		// (needed so vi.mock factories apply first). That import pulls in heavy
-		// workspace packages (@cline/core/@severin/llms/@severin/shared), and on loaded
+		// workspace packages (@severin/core/@severin/llms/@severin/shared), and on loaded
 		// CI runners the first test in a file can blow past the 5s default and flake
 		// (seen in catalog.test.ts and resolveModelInfo.test.ts). Raise the per-test
 		// timeout so import cost attributed to the first test doesn't cause flakes.
@@ -46,7 +46,7 @@ export default defineConfig({
 			// Vite drops Zod's named namespace export on Windows while preserving
 			// its default export. Restore the package's declared `z` export for tests.
 			{ find: /^zod$/, replacement: path.resolve(__dirname, "src/test/zod-vitest-stub.ts") },
-			{ find: "@cline/core", replacement: path.resolve(__dirname, "src/test/cline-core-vitest-stub.ts") },
+			{ find: "@severin/core", replacement: path.resolve(__dirname, "src/test/cline-core-vitest-stub.ts") },
 			{ find: "@severin/llms", replacement: path.resolve(__dirname, "node_modules/@severin/llms/dist/index.js") },
 			// Map @severin/shared subpath exports explicitly. The bare "@severin/shared"
 			// alias below does not cover subpaths (e.g. "@severin/shared/storage"), and

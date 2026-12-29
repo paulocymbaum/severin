@@ -51,7 +51,7 @@
 	},
 	"dependencies": {
 		"@ai-sdk/react": "^4.0.123",
-		"@cline/core": "workspace:*",
+		"@severin/core": "workspace:*",
 		"@severin/llms": "workspace:*",
 		"@severin/shared": "workspace:*",
 		"ai": "^7.0.120"

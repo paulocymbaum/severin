@@ -5,7 +5,7 @@ import {
 	prewarmFileIndex,
 	SessionSource,
 	type UserInstructionConfigService,
-} from "@cline/core";
+} from "@severin/core";
 import type { ConsecutiveMistakeLimitContext } from "@severin/shared";
 import { createSessionId } from "@severin/shared";
 import { logCliError } from "../logging/errors";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CloudModel } from "@cline/core/cloud";
+import type { CloudModel } from "@severin/core/cloud";
 import {
 	isChatCompatibleModel,
 	isTranscriptionModel,

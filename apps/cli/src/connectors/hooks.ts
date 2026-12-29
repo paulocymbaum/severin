@@ -1,4 +1,4 @@
-import { runSubprocessEvent } from "@cline/core";
+import { runSubprocessEvent } from "@severin/core";
 import type {
 	ConnectorAuthorizationDecision,
 	ConnectorAuthorizationRequest,

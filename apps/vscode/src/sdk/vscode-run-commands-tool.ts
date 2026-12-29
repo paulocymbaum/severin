@@ -11,6 +11,8 @@
  *     for headless child_process.spawn execution.
  */
 
+import { TerminalUserInterventionAction, telemetryService } from "@services/telemetry"
+import { ClineTempManager } from "@services/temp"
 import {
 	CommandExitError,
 	createShellExecutor,
@@ -19,9 +21,7 @@ import {
 	type ShellExecutor,
 	type StructuredCommandInput,
 	truncateCommandOutput,
-} from "@cline/core"
-import { TerminalUserInterventionAction, telemetryService } from "@services/telemetry"
-import { ClineTempManager } from "@services/temp"
+} from "@severin/core"
 import type { AgentTool } from "@severin/shared"
 import * as fs from "fs"
 import { StateManager } from "@/core/storage/StateManager"

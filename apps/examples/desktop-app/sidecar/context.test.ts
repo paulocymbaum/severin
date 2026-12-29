@@ -1,7 +1,7 @@
 import { existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { RuntimeCapabilities } from "@cline/core";
+import type { RuntimeCapabilities } from "@severin/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { materializeUserFiles } from "./attachments";
 import { CloudSessionManager, type CloudSessionRecord } from "./cloud-sessions";
@@ -22,9 +22,9 @@ vi.mock("@ai-sdk/provider-utils", () => ({
 	createProviderDefinedToolFactory: vi.fn(() => vi.fn()),
 }));
 
-vi.mock("@cline/core", async () => {
+vi.mock("@severin/core", async () => {
 	const actual =
-		await vi.importActual<typeof import("@cline/core")>("@cline/core");
+		await vi.importActual<typeof import("@severin/core")>("@severin/core");
 	return {
 		...actual,
 		ClineCore: {

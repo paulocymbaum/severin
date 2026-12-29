@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { resolveClineDataDir } from "@cline/core";
+import { resolveClineDataDir } from "@severin/core";
 import { getCliBuildInfo } from "../utils/common";
 
 /**

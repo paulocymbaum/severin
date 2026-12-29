@@ -227,7 +227,7 @@ export interface CheckpointWorkspaceCompareResult {
 }
 
 export async function compareCheckpointToWorkspace(): Promise<CheckpointWorkspaceCompareResult> {
-	throw new Error("compareCheckpointToWorkspace is not implemented in the Vitest @cline/core stub")
+	throw new Error("compareCheckpointToWorkspace is not implemented in the Vitest @severin/core stub")
 }
 
 export type CoreSessionEvent = { type: string; payload?: unknown }

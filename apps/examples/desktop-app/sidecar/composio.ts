@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import {
 	isClineAccountFeatureEnabled,
 	resolveComposioToolsStatePath,
-} from "@cline/core";
+} from "@severin/core";
 import { type BasicLogger, FeatureFlag } from "@severin/shared";
 import { resolveClineDir } from "@severin/shared/storage";
 import {
@@ -53,7 +53,7 @@ import {
  * The sidecar still owns connection bookkeeping and the OAuth-completion
  * wait, and persists connection state plus fetched tool schemas to
  * `<cline-data>/settings/composio/<account-hash>.json`, which core's built-in
- * `composio-tools` extension (`@cline/core`, composio-tools-extension.ts)
+ * `composio-tools` extension (`@severin/core`, composio-tools-extension.ts)
  * reads at session start to register one tool per connected Composio tool.
  * New sessions pick state changes up automatically; running sessions keep
  * their frozen tool set. The persisted file no longer holds an API key; the

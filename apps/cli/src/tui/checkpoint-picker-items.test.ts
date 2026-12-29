@@ -1,4 +1,4 @@
-import type { CheckpointEntry } from "@cline/core";
+import type { CheckpointEntry } from "@severin/core";
 import type { Message } from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import { buildCheckpointPickerItems } from "./checkpoint-picker-items";

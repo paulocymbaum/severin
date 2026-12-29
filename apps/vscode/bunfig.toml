@@ -1,7 +1,7 @@
 [test]
 # Module-substitution aliases for `bun test`. bun resolves tsconfig `paths`
 # (@/*, @core/*, @shared/*, …) and the real @severin/llms + @severin/shared dist
-# builds on its own; the preload only shadows `vscode` and `@cline/core` with
+# builds on its own; the preload only shadows `vscode` and `@severin/core` with
 # their unit-test stubs (mirrors vitest.config.ts resolve.alias). See
 # src/test/bun-test-preload.ts for details.
 preload = ["./src/test/bun-test-preload.ts"]

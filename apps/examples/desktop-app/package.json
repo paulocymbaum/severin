@@ -41,7 +41,7 @@
 		"@ai-sdk/gateway": "^4.0.98",
 		"@ai-sdk/openai": "^4.0.79",
 		"@base-ui/react": "^1.2.0",
-		"@cline/core": "workspace:*",
+		"@severin/core": "workspace:*",
 		"@severin/llms": "workspace:*",
 		"@severin/shared": "workspace:*",
 		"@severin/ui": "workspace:*",

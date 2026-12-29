@@ -90,7 +90,7 @@ export type {
  *
  * @example
  * ```ts
- * import { ClineCore } from "@cline/core";
+ * import { ClineCore } from "@severin/core";
  *
  * const cline = await ClineCore.create({ clientName: "my-app" });
  * const session = await cline.start({ ... });

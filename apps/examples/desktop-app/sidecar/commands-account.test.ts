@@ -24,9 +24,9 @@ vi.mock("./legacy-provider-credentials", () => ({
 	clearLegacyProviderCredentials: clearLegacyProviderCredentialsMock,
 }));
 
-vi.mock("@cline/core", async () => {
+vi.mock("@severin/core", async () => {
 	const actual =
-		await vi.importActual<typeof import("@cline/core")>("@cline/core");
+		await vi.importActual<typeof import("@severin/core")>("@severin/core");
 	return {
 		...actual,
 		ClineAccountService: class {
@@ -277,7 +277,7 @@ describe("cline_account command auth states", () => {
 		// which rendered an error card whose Retry failed the same way.
 		const { ctx } = createContext();
 		const { OAuthReauthRequiredError } =
-			await vi.importActual<typeof import("@cline/core")>("@cline/core");
+			await vi.importActual<typeof import("@severin/core")>("@severin/core");
 		resolveProviderApiKeyMock.mockRejectedValue(
 			new OAuthReauthRequiredError("cline"),
 		);

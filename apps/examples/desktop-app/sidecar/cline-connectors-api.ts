@@ -1,4 +1,4 @@
-import { isClineAccountFeatureEnabled } from "@cline/core";
+import { isClineAccountFeatureEnabled } from "@severin/core";
 import { type BasicLogger, FeatureFlag } from "@severin/shared";
 import type { ComposioToolkitSlug } from "../webview/lib/composio-types";
 import {

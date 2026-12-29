@@ -7,7 +7,7 @@ import {
 	type EditFileInput,
 	type EditorExecutor,
 	PatchActionType,
-} from "@cline/core"
+} from "@severin/core"
 import type { AgentToolContext } from "@severin/shared"
 import * as fs from "fs/promises"
 import * as path from "path"

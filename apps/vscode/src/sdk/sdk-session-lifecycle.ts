@@ -5,7 +5,7 @@ import type {
 	RestoreInput,
 	RestoreResult,
 	StartSessionResult,
-} from "@cline/core"
+} from "@severin/core"
 import { formatModeSwitchNotice, type ModeSwitchNotice } from "@severin/shared"
 import { StateManager } from "@/core/storage/StateManager"
 import type { VscodeTerminalManager } from "@/hosts/vscode/terminal/VscodeTerminalManager"

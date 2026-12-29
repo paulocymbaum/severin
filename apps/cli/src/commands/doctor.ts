@@ -11,7 +11,7 @@ import {
 	resolveProductionHubOwnerContext,
 	resolveSharedHubOwnerContext,
 	stopLocalHubServerGracefully,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	type ActiveConnectorRecord,
 	formatUptime,

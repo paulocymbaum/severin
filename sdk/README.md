@@ -247,12 +247,12 @@ The SDK is a layered stack. Use as much or as little as you need:
 | Package | What it does |
 |---------|-------------|
 | `@cline/sdk` | Everything you need -- install this one |
-| `@cline/core` | Sessions, persistence, built-in tools, config discovery, RPC |
+| `@severin/core` | Sessions, persistence, built-in tools, config discovery, RPC |
 | `@severin/agents` | Stateless agent loop with tool execution and streaming |
 | `@severin/llms` | LLM provider gateway (Anthropic, OpenAI, Google, Bedrock, Mistral, and more) |
 | `@severin/shared` | Types, tool creation helpers, hook engine |
 
-`@cline/sdk` is an alias for `@cline/core` that re-exports from all packages, so a single install gives you the full API. The individual packages are available if you want a minimal dependency footprint.
+`@cline/sdk` is an alias for `@severin/core` that re-exports from all packages, so a single install gives you the full API. The individual packages are available if you want a minimal dependency footprint.
 
 ## CLI
 

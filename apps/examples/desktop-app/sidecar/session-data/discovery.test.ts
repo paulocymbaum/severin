@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-vi.mock("@cline/core", async (importOriginal) => ({
-	...(await importOriginal<typeof import("@cline/core")>()),
+vi.mock("@severin/core", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@severin/core")>()),
 	SqliteSessionStore: class {
 		get() {
 			return { metadata: {} };

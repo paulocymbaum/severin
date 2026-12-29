@@ -6,7 +6,7 @@ import {
 	SessionSource,
 	type ToolApprovalRequest,
 	type ToolApprovalResult,
-} from "@cline/core";
+} from "@severin/core";
 import type { AgentTool, Message } from "@severin/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChatCommandState } from "../../utils/chat-commands";

@@ -43,7 +43,7 @@ const expectedPlatformPackages = [
 
 const hostSdkPackages = [
 	{ name: "@cline/sdk", directory: "sdk" },
-	{ name: "@cline/core", directory: "core" },
+	{ name: "@severin/core", directory: "core" },
 	{ name: "@severin/agents", directory: "agents" },
 	{ name: "@severin/llms", directory: "llms" },
 	{ name: "@severin/shared", directory: "shared" },

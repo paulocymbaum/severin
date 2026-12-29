@@ -3,7 +3,7 @@ import {
 	getMcpServerOAuthStatus,
 	parseMcpServerRegistration,
 	updateMcpSettingsFileSync,
-} from "@cline/core";
+} from "@severin/core";
 import { resolveMcpSettingsPath } from "@severin/shared/storage";
 import type { JsonRecord } from "./types";
 

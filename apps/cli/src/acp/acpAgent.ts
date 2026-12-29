@@ -29,7 +29,7 @@ import {
 	Llms,
 	ProviderSettingsManager,
 	SessionSource,
-} from "@cline/core";
+} from "@severin/core";
 import { isLikelyAuthError, type MessageWithMetadata } from "@severin/shared";
 import { getPersistedProviderApiKey } from "../commands/auth";
 import { resolveSystemPrompt } from "../runtime/prompt";

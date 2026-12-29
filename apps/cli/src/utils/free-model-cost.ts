@@ -1,4 +1,4 @@
-import { type AgentEvent, buildClineClientHeaders } from "@cline/core";
+import { type AgentEvent, buildClineClientHeaders } from "@severin/core";
 import { getClineEnvironmentConfig } from "@severin/shared";
 import type { Config } from "./types";
 

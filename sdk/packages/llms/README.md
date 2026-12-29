@@ -142,7 +142,7 @@ Batch models continue to use `transcribeAudio`.
 ## Related Packages
 
 - `@severin/agents`: agent loop and tool execution
-- `@cline/core`: stateful runtime assembly and provider settings storage
+- `@severin/core`: stateful runtime assembly and provider settings storage
 
 ## More Examples
 

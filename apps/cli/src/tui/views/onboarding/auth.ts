@@ -6,7 +6,7 @@ import {
 	type ProviderSettingsManager,
 	saveLocalProviderOAuthCredentials,
 	startClineDeviceAuth,
-} from "@cline/core";
+} from "@severin/core";
 import { getClineEnvironmentConfig } from "@severin/shared";
 import { identifyFeatureFlagsAccount } from "../../../utils/feature-flags";
 import open from "../../../utils/open";

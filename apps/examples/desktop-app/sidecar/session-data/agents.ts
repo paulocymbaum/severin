@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { SqliteSessionStore } from "@cline/core";
+import { SqliteSessionStore } from "@severin/core";
 import type { MessageWithMetadata } from "@severin/shared";
 
 /**

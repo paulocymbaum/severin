@@ -1,4 +1,4 @@
-import { syncStoredProviderRegistration } from "@cline/core"
+import { syncStoredProviderRegistration } from "@severin/core"
 import { type ApiConfiguration, type ModelInfo, openAiModelInfoSafeDefaults } from "@shared/api"
 import { ApiFormat } from "@shared/proto/cline/models"
 import { beforeEach, describe, expect, it, vi } from "vitest"
@@ -92,7 +92,7 @@ vi.mock("../provider-migration", () => ({
 	getProviderSettingsManager: mocks.getProviderSettingsManager,
 }))
 
-vi.mock("@cline/core", () => ({
+vi.mock("@severin/core", () => ({
 	isPrivateModelCatalogProvider: (providerId: string) => ["baseten", "hicap", "litellm", "poolside"].includes(providerId),
 	syncStoredProviderRegistration: vi.fn(),
 	readModelsFileSync: vi.fn(() => mocks.getModelsFile()),
@@ -1196,14 +1196,14 @@ describe("createProviderConfigStore", () => {
 	})
 
 	// Contract test against the REAL SDK schemas (imported by relative path,
-	// bypassing the @cline/core mock above): the store's converters must pass
+	// bypassing the @severin/core mock above): the store's converters must pass
 	// every SDK capability through, and a fully-populated stored entry must
 	// parse under the schema `writeModelsFileSync` enforces in production.
 	it("round-trips every SDK model capability and a full override set under the real stored-entry schema", async () => {
 		const { ModelCapabilitySchema } = await import("@severin/shared")
-		// vi.importActual bypasses the @cline/core mock above and resolves via
+		// vi.importActual bypasses the @severin/core mock above and resolves via
 		// the vitest alias to the stub, which re-exports the real schema.
-		const { StoredModelEntrySchema } = (await vi.importActual("@cline/core")) as {
+		const { StoredModelEntrySchema } = (await vi.importActual("@severin/core")) as {
 			StoredModelEntrySchema: { parse(input: unknown): unknown }
 		}
 		const { createProviderConfigStore } = await import("./store")

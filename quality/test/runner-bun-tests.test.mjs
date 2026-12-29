@@ -8,8 +8,8 @@ test('bunTestCommand prefere o script "test"', () => {
 });
 
 test('bunTestCommand cai para "test:unit" quando não há "test"', () => {
-  const cmd = bunTestCommand({ name: '@cline/core', scripts: { 'test:unit': 'bun test ./unit' } });
-  assert.deepEqual(cmd, { script: 'test:unit', args: ['-F', '@cline/core', 'test:unit'] });
+  const cmd = bunTestCommand({ name: '@severin/core', scripts: { 'test:unit': 'bun test ./unit' } });
+  assert.deepEqual(cmd, { script: 'test:unit', args: ['-F', '@severin/core', 'test:unit'] });
 });
 
 test('bunTestCommand ignora script vazio e devolve null sem nenhum script', () => {

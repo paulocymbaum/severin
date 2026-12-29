@@ -2,7 +2,7 @@ import type {
 	ChatMessage as CoreChatMessage,
 	ProviderListItem,
 	ProviderModel,
-} from "@cline/core";
+} from "@severin/core";
 import type { GeneratedMedia } from "@severin/shared";
 
 export type WebviewUsage = {

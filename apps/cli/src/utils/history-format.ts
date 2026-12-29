@@ -1,4 +1,4 @@
-import type { SessionHistoryRecord } from "@cline/core";
+import type { SessionHistoryRecord } from "@severin/core";
 import { formatDisplayUserInput, truncateStr } from "@severin/shared";
 import { formatUsd } from "./output";
 import { shouldShowCliUsageCost } from "./usage-cost-display";

@@ -12,7 +12,7 @@ import {
 	isClineOrgIndividualInferenceSubscriptionMessage,
 	isClinePassLimitError,
 	isClinePassLimitMessage,
-} from "@cline/core";
+} from "@severin/core";
 
 import { getClineEnvironmentConfig } from "@severin/shared";
 

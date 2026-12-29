@@ -9,28 +9,28 @@ This directory is the single documentation source for package-level responsibili
 
 | Package | Primary responsibility | Typical consumers | Internal deps |
 | --- | --- | --- | --- |
-| `@severin/shared` | Cross-package shared primitives (path resolution, session common types, indexing helpers) | `@severin/agents`, `@cline/core`, apps | None |
-| `@severin/llms` | Model catalog + provider settings schema + handler creation SDK | `@severin/agents`, `@cline/core`, apps | None |
-| `@severin/agents` | Stateless agent runtime loop (tools, hooks, extensions, teams, streaming) | `@cline/core`, apps | `@severin/llms`, `@severin/shared` |
-| `@cline/core` | Stateful runtime orchestration (runtime composition, session lifecycle/storage, local and hub runtime services, hub discovery and client helpers) | CLI/Desktop apps | `@severin/agents`, `@severin/llms`, `@severin/shared` |
+| `@severin/shared` | Cross-package shared primitives (path resolution, session common types, indexing helpers) | `@severin/agents`, `@severin/core`, apps | None |
+| `@severin/llms` | Model catalog + provider settings schema + handler creation SDK | `@severin/agents`, `@severin/core`, apps | None |
+| `@severin/agents` | Stateless agent runtime loop (tools, hooks, extensions, teams, streaming) | `@severin/core`, apps | `@severin/llms`, `@severin/shared` |
+| `@severin/core` | Stateful runtime orchestration (runtime composition, session lifecycle/storage, local and hub runtime services, hub discovery and client helpers) | CLI/Desktop apps | `@severin/agents`, `@severin/llms`, `@severin/shared` |
 | `@severin/ui` | Internal framework-neutral web theme, Tailwind adapter, and optional base styles | Cline web apps | None |
 
 ## How Packages Work Together
 
 1. `@severin/llms` defines model/provider capabilities and builds concrete handlers.
 2. `@severin/agents` runs the agent loop on top of those handlers and tool execution primitives.
-3. `@cline/core` composes runtime behavior with persistent sessions/storage and local or hub-backed runtime services.
-4. `@cline/core` hub services orchestrate scheduled runtime execution, execution history, and schedule command handling.
-5. `@cline/core/hub` exposes discovery, the detached hub daemon, and session-oriented client APIs (`HubSessionClient`, `HubUIClient`) when hosts need a shared daemon.
+3. `@severin/core` composes runtime behavior with persistent sessions/storage and local or hub-backed runtime services.
+4. `@severin/core` hub services orchestrate scheduled runtime execution, execution history, and schedule command handling.
+5. `@severin/core/hub` exposes discovery, the detached hub daemon, and session-oriented client APIs (`HubSessionClient`, `HubUIClient`) when hosts need a shared daemon.
 6. `@severin/shared` provides the shared contracts and path/session primitives used across the stack.
 
 ## Practical Boundary Rules
 
 - Put provider/model schema, cataloging, and handler wiring in `@severin/llms`.
 - Put loop/tool/hook/team execution behavior in `@severin/agents`.
-- Put persistence, session lifecycle, and runtime assembly in `@cline/core`.
-- Put scheduled execution and schedule persistence in `@cline/core` hub services.
-- Put hub discovery, attach flows, and session-oriented client adapters in `@cline/core/hub`.
+- Put persistence, session lifecycle, and runtime assembly in `@severin/core`.
+- Put scheduled execution and schedule persistence in `@severin/core` hub services.
+- Put hub discovery, attach flows, and session-oriented client adapters in `@severin/core/hub`.
 - Put cross-package utility types and path/session constants in `@severin/shared`.
 - Put remote-config schemas, materialization, telemetry normalization, and blob upload primitives in `@severin/shared/remote-config`.
 - Put shared web tokens and visual foundations in `@severin/ui`; keep fonts,
@@ -39,8 +39,8 @@ This directory is the single documentation source for package-level responsibili
 ## Runtime Entry Points
 
 - Node-oriented imports exist where packages expose a distinct Node alias.
-- `@cline/core` itself is now the Node/runtime-oriented entry point for host/session services.
-- Browser entry points still exist in packages that intentionally publish a browser surface, but `@cline/core` no longer does.
+- `@severin/core` itself is now the Node/runtime-oriented entry point for host/session services.
+- Browser entry points still exist in packages that intentionally publish a browser surface, but `@severin/core` no longer does.
 
 ## Notes for Doc Consolidation
 

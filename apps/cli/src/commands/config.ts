@@ -15,7 +15,7 @@ import {
 	resolvePluginConfigSearchPaths,
 	type SkillConfig,
 	type WorkflowConfig,
-} from "@cline/core";
+} from "@severin/core";
 import { readFileSyncStrippingUtf8Bom } from "@severin/shared/node";
 import { Command } from "commander";
 import { getToolCatalog } from "../runtime/tools";

@@ -1,4 +1,4 @@
-import { getProviderAuthStorageId } from "@cline/core"
+import { getProviderAuthStorageId } from "@severin/core"
 import { createSessionId } from "@severin/shared"
 import { CLINE_ACCOUNT_AUTH_ERROR_MESSAGE } from "@shared/ClineAccount"
 import type { ClineMessage } from "@shared/ExtensionMessage"

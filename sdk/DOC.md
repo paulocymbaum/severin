@@ -39,11 +39,11 @@ host presentation.
 
 ## Fork metadata
 
-`createForkSessionMetadata` from `@cline/core` copies metadata, replaces fork ancestry, and removes inherited handoff markers. Callers supply the source ID, timestamp, source, and optional `beforeRunCount`; titles and session creation remain caller-owned.
+`createForkSessionMetadata` from `@severin/core` copies metadata, replaces fork ancestry, and removes inherited handoff markers. Callers supply the source ID, timestamp, source, and optional `beforeRunCount`; titles and session creation remain caller-owned.
 
 ## Cloud sessions (experimental)
 
-`CloudSessionApi` and `CloudSessionController` are exported from `@cline/core/cloud`.
+`CloudSessionApi` and `CloudSessionController` are exported from `@severin/core/cloud`.
 The API handles REST requests; the controller handles remote Hub connections,
 session lifecycle, transcript reconciliation, and approvals. Hosts provide API
 URLs and a fresh-token callback; feature gating and account selection stay in the
@@ -82,7 +82,7 @@ Callback errors preserve their original type; they do not prove an earlier POST 
 
 ## Voice input models
 
-`getLocalTranscriptionModels(providerId, config?)` from `@cline/core` returns the
+`getLocalTranscriptionModels(providerId, config?)` from `@severin/core` returns the
 voice models supported by a provider's transcription transport. Use it to build
 voice pickers rather than filtering the bundled chat catalog. Vercel uses its live
 model list and advertised streaming tags; unavailable or malformed responses fail
@@ -104,7 +104,7 @@ ElevenLabs exposes batch `scribe_v2` and live `scribe_v2_realtime` separately.
 
 ## SSH remote environments
 
-`RemoteEnvironmentService` (exported by `@cline/core` and `@cline/sdk`) owns SSH
+`RemoteEnvironmentService` (exported by `@severin/core` and `@cline/sdk`) owns SSH
 profiles, connection testing, helper installation, authenticated loopback tunnels,
 remote commands, status changes, and cleanup. It runs in the client's Node host;
 browser clients expose this API through their host transport. No desktop code is
@@ -115,7 +115,7 @@ fingerprint through a trusted channel and enroll it using your SSH client. Unkno
 or changed keys are rejected before inspection, upload, or execution.
 
 ```ts
-import { ClineCore, RemoteEnvironmentService } from "@cline/core";
+import { ClineCore, RemoteEnvironmentService } from "@severin/core";
 
 const environments = new RemoteEnvironmentService({
   helperBinaryDirectory: "/opt/my-client/remote-helpers",
@@ -160,7 +160,7 @@ configuration variables are `CLINE_REMOTE_HELPER_BINARY`,
 `CLINE_SSH_KNOWN_HOSTS_FILE`.
 
 Clients package a matching self-contained helper using the
-`@cline/core/remote/helper-entry` executable entrypoint, compiled with Bun for the remote OS and
+`@severin/core/remote/helper-entry` executable entrypoint, compiled with Bun for the remote OS and
 architecture. Use `remoteHelperBinaryFilename({ platform, arch })` for the
 filename (`cline-remote-helper-<target-triple>`). Linux and macOS on x64/arm64
 are supported. Helpers must include the same SDK build as the client; missing
@@ -312,7 +312,7 @@ or its inline-byte validation.
 ## Shell executor errors
 
 The executor returned by `createShellExecutor` rejects on execution failure.
-The following error classes are exported from `@cline/core` so hosts can
+The following error classes are exported from `@severin/core` so hosts can
 distinguish process outcomes without parsing messages. They are not an exhaustive
 list of rejections: cancellation, timeout, and stdin-write failures can reject
 with other errors.

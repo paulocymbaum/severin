@@ -1,4 +1,4 @@
-import type { CoreSessionEvent } from "@cline/core"
+import type { CoreSessionEvent } from "@severin/core"
 import type { AgentEvent } from "@severin/shared"
 import { describe, expect, it } from "vitest"
 import { MessageTranslatorState, translateSessionEvent } from "./message-translator"

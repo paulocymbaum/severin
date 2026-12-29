@@ -1,5 +1,5 @@
 /**
- * @cline/core
+ * @severin/core
  *
  * Core contracts, shared state utilities, and Node runtime services.
  */

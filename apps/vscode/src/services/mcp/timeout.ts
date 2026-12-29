@@ -1,4 +1,4 @@
-export { augmentMcpTimeoutError } from "@cline/core"
+export { augmentMcpTimeoutError } from "@severin/core"
 
 import { resolveMcpTimeoutSeconds } from "@severin/shared"
 import { secondsToMs } from "@utils/time"

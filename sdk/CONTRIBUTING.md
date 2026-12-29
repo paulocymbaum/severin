@@ -13,7 +13,7 @@ This repo is a WIP framework for building and orchestrating AI agents. Full refa
 | `@severin/shared` | Contracts, schemas, path helpers, hook engine, extension registry |
 | `@severin/llms` | Provider settings, model catalogs, manifests, handler creation |
 | `@severin/agents` | Stateless agent loop, tool orchestration, hook/extension runtime |
-| `@cline/core` | Stateful orchestration, session lifecycle, storage, config, telemetry, hub runtime services, hub discovery, detached daemon, and hub client adapters (`@cline/core/hub`, `@cline/core/hub/daemon-entry`) |
+| `@severin/core` | Stateful orchestration, session lifecycle, storage, config, telemetry, hub runtime services, hub discovery, detached daemon, and hub client adapters (`@severin/core/hub`, `@severin/core/hub/daemon-entry`) |
 
 ### Apps
 
@@ -41,7 +41,7 @@ This repo is a WIP framework for building and orchestrating AI agents. Full refa
 Package-scoped commands:
 
 ```sh
-bun -F @cline/core build|test|typecheck
+bun -F @severin/core build|test|typecheck
 bun -F @severin/agents build|test|typecheck
 ```
 
@@ -180,7 +180,7 @@ tar -xOf "$tmpdir"/*.tgz package/package.json | jq '.version, .dependencies'
 Check installed versions in a consuming project:
 
 ```sh
-bun pm ls @cline/core @severin/agents @severin/llms
+bun pm ls @severin/core @severin/agents @severin/llms
 ```
 
 ### CI

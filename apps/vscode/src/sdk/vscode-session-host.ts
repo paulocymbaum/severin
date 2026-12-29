@@ -32,7 +32,7 @@ import {
 	type StartSessionResult,
 	type ToolExecutors,
 	toClineCoreStartInput,
-} from "@cline/core"
+} from "@severin/core"
 import {
 	type AgentToolContext,
 	RUNTIME_CONFIG_EXTENSION_KINDS,

@@ -7,7 +7,7 @@ import type {
 	SessionLineage,
 	SessionManifest,
 	ToolPolicy,
-} from "@cline/core";
+} from "@severin/core";
 import type { Message } from "@severin/shared";
 
 export type CliOutputMode = "text" | "json";

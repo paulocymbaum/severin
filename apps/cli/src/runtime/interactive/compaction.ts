@@ -7,7 +7,7 @@ import {
 	type ReasoningSettings,
 	type SessionCompactionState,
 	toProviderConfig,
-} from "@cline/core";
+} from "@severin/core";
 import type { MessageWithMetadata } from "@severin/shared";
 import type { Config } from "../../utils/types";
 

@@ -1,4 +1,4 @@
-import { HubCommandError, HubTransportError } from "@cline/core";
+import { HubCommandError, HubTransportError } from "@severin/core";
 import type { HubEventEnvelope } from "@severin/shared";
 import { describe, expect, it, vi } from "vitest";
 import {

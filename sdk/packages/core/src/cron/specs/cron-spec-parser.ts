@@ -17,7 +17,7 @@ import { validateCronSchedule } from "../schedule/scheduler";
 /**
  * Markdown frontmatter parser for `.cline/cron/*.md` automation specs.
  *
- * Lives in @cline/core because it depends on `yaml`. The spec types
+ * Lives in @severin/core because it depends on `yaml`. The spec types
  * themselves live in @severin/shared so other packages can consume them
  * without pulling in a YAML parser.
  *

@@ -1,7 +1,7 @@
 import type {
 	ClineRecommendedModel,
 	ClineRecommendedModelsData,
-} from "@cline/core";
+} from "@severin/core";
 
 export type ClineModelPickerTier = "recommended" | "subscribed" | "free";
 

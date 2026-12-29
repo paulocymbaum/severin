@@ -1,4 +1,4 @@
-import { projectSessionMessagesForDisplay } from "@cline/core";
+import { projectSessionMessagesForDisplay } from "@severin/core";
 import {
 	type ContentBlock,
 	formatDisplayUserInput,

@@ -4,7 +4,7 @@ import type {
 	CheckpointEntry,
 	ClineSubscriptionPlan,
 	TeamEvent,
-} from "@cline/core";
+} from "@severin/core";
 import type {
 	MessageWithMetadata,
 	ToolApprovalRequest,

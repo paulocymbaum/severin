@@ -4,7 +4,7 @@ import {
 	listActiveConnectors,
 	persistConnectorConnection,
 	removePersistedConnectorConnection,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	isSupervisedConnectorProcess,
 	setStartingConnectorInstance,

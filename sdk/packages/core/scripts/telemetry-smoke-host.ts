@@ -70,7 +70,7 @@ function dumpActivationEvents(
  * `apps/cli/src/utils/telemetry.ts` (`captureCliExtensionActivated`).
  *
  * Cross-importing from `apps/cli/...` here would pull the full
- * `@cline/core` barrel which transitively requires `@severin/llms`, so
+ * `@severin/core` barrel which transitively requires `@severin/llms`, so
  * we replicate the exact memoization pattern locally and call the same
  * underlying core helper.
  */

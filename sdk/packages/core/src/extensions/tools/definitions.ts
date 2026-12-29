@@ -883,7 +883,7 @@ export function createSubmitAndExitTool(
  *
  * @example
  * ```typescript
- * import { Agent, createDefaultTools } from "@cline/core"
+ * import { Agent, createDefaultTools } from "@severin/core"
  * import * as fs from "fs/promises"
  * import { exec } from "child_process"
  *

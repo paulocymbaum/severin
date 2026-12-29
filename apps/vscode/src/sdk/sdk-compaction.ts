@@ -15,7 +15,7 @@ import {
 	createContextCompactionPrepareTurn,
 	createSessionCompactionState,
 	type SessionCompactionState,
-} from "@cline/core"
+} from "@severin/core"
 import type { Message as SdkMessage, ModelInfo as SdkModelInfo } from "@severin/llms"
 import { Logger } from "@/shared/services/Logger"
 

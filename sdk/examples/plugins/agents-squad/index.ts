@@ -15,7 +15,7 @@ import {
 	createTool,
 	type ITelemetryService,
 	stripUtf8Bom,
-} from "@cline/core";
+} from "@severin/core";
 import YAML from "yaml";
 import { z } from "zod";
 

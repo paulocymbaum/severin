@@ -1,6 +1,6 @@
 "use client";
 
-import type { ClineAccountOrganization, ClineAccountUser } from "@cline/core";
+import type { ClineAccountOrganization, ClineAccountUser } from "@severin/core";
 import {
 	createContext,
 	useCallback,

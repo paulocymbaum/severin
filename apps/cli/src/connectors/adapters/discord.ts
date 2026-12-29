@@ -4,11 +4,11 @@ import {
 } from "@chat-adapter/discord";
 // Note: discord.js@14 declares undici ^6.27.0, but the root package.json
 // override ("undici": ">=7.29.0 <8") forces undici 7.x for CVE-2026-1525.
-import type { ChatStartSessionRequest } from "@cline/core";
+import type { ChatStartSessionRequest } from "@severin/core";
 import {
 	createUserInstructionConfigService,
 	HubSessionClient,
-} from "@cline/core";
+} from "@severin/core";
 import type {
 	ConnectDiscordOptions,
 	DiscordConnectorState,

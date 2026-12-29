@@ -172,7 +172,7 @@ export interface CreateBuiltinToolsOptions
  *
  * @example
  * ```typescript
- * import { Agent, createBuiltinTools } from "@cline/core"
+ * import { Agent, createBuiltinTools } from "@severin/core"
  *
  * const tools = createBuiltinTools({
  *   cwd: "/path/to/project",

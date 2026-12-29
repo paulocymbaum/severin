@@ -3,7 +3,7 @@ import {
 	HubScheduleCommandService,
 	HubScheduleService,
 	NodeHubClient,
-} from "@cline/core";
+} from "@severin/core";
 import {
 	ensureCliHubServer,
 	parseHubEndpointOverride,

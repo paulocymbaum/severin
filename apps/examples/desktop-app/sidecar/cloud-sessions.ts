@@ -1,4 +1,4 @@
-import { ClineAccountService, ProviderSettingsManager } from "@cline/core";
+import { ClineAccountService, ProviderSettingsManager } from "@severin/core";
 import {
 	type CloudCreationOptions,
 	CloudSessionApi,
@@ -6,7 +6,7 @@ import {
 	type CloudSessionControllerOptions,
 	type CloudSessionEvent,
 	type CreateCloudSessionInput,
-} from "@cline/core/cloud";
+} from "@severin/core/cloud";
 import { getClineEnvironmentConfig } from "@severin/shared";
 import { resolveFreshClineAuthToken } from "./cline-auth";
 import {
@@ -19,7 +19,7 @@ import { readSessionMessagesSync } from "./session-data/messages";
 import type { LiveSession, SidecarContext } from "./types";
 import { LOCAL_ENVIRONMENT_ID } from "./types";
 
-export * from "@cline/core/cloud";
+export * from "@severin/core/cloud";
 
 // Credential refresh replaces the controller, not the sidecar's creation intent.
 const pendingInitialTasksByContext = new WeakMap<

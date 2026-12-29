@@ -1,4 +1,4 @@
-import type { AgentEvent } from "@cline/core";
+import type { AgentEvent } from "@severin/core";
 import { setClineClientIdentity } from "@severin/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { registerClineClientIdentity } from "./cline-client-identity";

@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { updateMcpSettingsFileSync } from "@cline/core";
+import { updateMcpSettingsFileSync } from "@severin/core";
 import { resolveMcpSettingsPath } from "@severin/shared/storage";
 import type { JsonRecord } from "./types";
 

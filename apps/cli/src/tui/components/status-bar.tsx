@@ -1,4 +1,4 @@
-import type { AgentMode } from "@cline/core";
+import type { AgentMode } from "@severin/core";
 import { useTerminalDimensions } from "@opentui/react";
 import {
 	shouldShowCliUsageCost,

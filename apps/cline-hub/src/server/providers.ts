@@ -8,7 +8,7 @@ import {
 	markLocalProviderEnabled,
 	normalizeOAuthProvider,
 	saveLocalProviderSettings,
-} from "@cline/core";
+} from "@severin/core";
 import { isChatCompatibleModel } from "@severin/shared";
 import type {
 	WebviewInboundMessage,

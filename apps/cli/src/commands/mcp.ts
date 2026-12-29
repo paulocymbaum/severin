@@ -7,10 +7,10 @@ import {
 	type McpUninstallOptions as CoreMcpUninstallOptions,
 	type McpUninstallResult as CoreMcpUninstallResult,
 	uninstallMcpServer,
-} from "@cline/core";
+} from "@severin/core";
 import type { McpAddDefaults } from "../wizards/mcp";
 
-export { buildMcpInstallTransport, uninstallMcpServer } from "@cline/core";
+export { buildMcpInstallTransport, uninstallMcpServer } from "@severin/core";
 
 export interface McpCommandIo {
 	writeln?: (text: string) => void;
