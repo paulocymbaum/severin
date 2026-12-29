@@ -1,5 +1,5 @@
 {
-	"name": "@cline/example-code-review-bot",
+	"name": "@severin/example-code-review-bot",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",

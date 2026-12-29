@@ -13,14 +13,14 @@ test('bunTestCommand cai para "test:unit" quando não há "test"', () => {
 });
 
 test('bunTestCommand ignora script vazio e devolve null sem nenhum script', () => {
-  assert.equal(bunTestCommand({ name: '@cline/x', scripts: { test: '   ' } }), null);
-  assert.equal(bunTestCommand({ name: '@cline/x', scripts: {} }), null);
+  assert.equal(bunTestCommand({ name: '@severin/x', scripts: { test: '   ' } }), null);
+  assert.equal(bunTestCommand({ name: '@severin/x', scripts: {} }), null);
 });
 
 test('bunTestCommand devolve null sem nome ou sem scripts', () => {
   assert.equal(bunTestCommand({ scripts: { test: 'bun test' } }), null);
   assert.equal(bunTestCommand(null), null);
-  assert.equal(bunTestCommand({ name: '@cline/x' }), null);
+  assert.equal(bunTestCommand({ name: '@severin/x' }), null);
 });
 
 test('bunTestCommand: forma dos args casa com a convenção do repo (bun -F <pkg> <script>)', () => {

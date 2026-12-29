@@ -1,5 +1,5 @@
 {
-	"name": "@cline/example-cli-agent",
+	"name": "@severin/example-cli-agent",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
