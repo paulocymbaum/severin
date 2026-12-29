@@ -2,7 +2,7 @@ import type {
 	HubEventEnvelope,
 	HubReplyEnvelope,
 	MessageWithMetadata,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it, vi } from "vitest";
 import { toHubSessionRecord } from "../hub/server/hub-session-records";
 import {

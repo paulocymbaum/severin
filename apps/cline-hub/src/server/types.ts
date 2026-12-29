@@ -1,5 +1,5 @@
 import type { SaveProviderSettingsActionRequest } from "@cline/core";
-import type { ToolApprovalResult } from "@cline/shared";
+import type { ToolApprovalResult } from "@severin/shared";
 import type {
 	WebviewInboundMessage,
 	WebviewReasonLevel,

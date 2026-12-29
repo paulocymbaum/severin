@@ -9,7 +9,7 @@ import {
 	normalizeOAuthProvider,
 	saveLocalProviderSettings,
 } from "@cline/core";
-import { isChatCompatibleModel } from "@cline/shared";
+import { isChatCompatibleModel } from "@severin/shared";
 import type {
 	WebviewInboundMessage,
 	WebviewProviderModel,

@@ -11,7 +11,7 @@ import {
 	formatDisplayUserInput,
 	type MessageWithMetadata,
 	type ToolResultContent,
-} from "@cline/shared";
+} from "@severin/shared";
 import { ACT_MODE_CONTINUATION_PROMPT } from "../runtime/interactive/mode";
 import { buildToolTitle, mapToolKind } from "./tool-utils";
 

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { getGeneratedModelsForProvider, MODEL_COLLECTIONS_BY_PROVIDER_ID } from "@cline/llms"
-import type { CoreSpawnReason } from "@cline/shared"
+import type { CoreSpawnReason } from "@severin/shared"
 import { createFileReadExecutor } from "../../../../sdk/packages/core/src/extensions/tools/executors/file-read"
 
 export interface OAuthCredentials {
@@ -150,7 +150,7 @@ export { projectSessionMessagesForDisplay } from "../../../../sdk/packages/core/
 export { SessionSource } from "../../../../sdk/packages/core/src/types/common"
 export { CORE_BUILD_VERSION } from "../../../../sdk/packages/core/src/version"
 
-// Real file-read executor (dependency-light: node:fs/node:path + @cline/shared/storage)
+// Real file-read executor (dependency-light: node:fs/node:path + @severin/shared/storage)
 // so the workspace read override and its tests exercise the actual read semantics.
 // Only the readFile executor is provided; the heavy executors are not needed in tests.
 export function createDefaultExecutors() {

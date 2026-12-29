@@ -14,7 +14,7 @@
 	},
 	"dependencies": {
 		"@cline/core": "workspace:*",
-		"@cline/shared": "workspace:*"
+		"@severin/shared": "workspace:*"
 	},
 	"devDependencies": {
 		"@tauri-apps/cli": "^2.0.0",

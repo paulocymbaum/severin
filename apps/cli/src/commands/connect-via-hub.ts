@@ -9,7 +9,7 @@ import {
 	type ConnectorStartResult,
 	resolveClineBuildEnv,
 	type SupervisedConnectorRecord,
-} from "@cline/shared";
+} from "@severin/shared";
 import type { ConnectIo } from "../connectors/types";
 
 /**

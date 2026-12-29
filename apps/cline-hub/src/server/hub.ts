@@ -6,7 +6,7 @@ import {
 	stopLocalHubServerGracefully,
 	toHubHealthUrl,
 } from "@cline/core";
-import type { HubUINotifyPayload } from "@cline/shared";
+import type { HubUINotifyPayload } from "@severin/shared";
 import { handleSessionEvent } from "./agent-events";
 import {
 	rejectAllPendingApprovals,

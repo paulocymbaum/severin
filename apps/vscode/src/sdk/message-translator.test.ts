@@ -1,7 +1,7 @@
 import type { CoreSessionEvent } from "@cline/core"
 import { MAX_COMMAND_OUTPUT_CHARS } from "@cline/core"
 import type { Message as SdkMessage } from "@cline/llms"
-import type { AgentEvent, MessageWithMetadata } from "@cline/shared"
+import type { AgentEvent, MessageWithMetadata } from "@severin/shared"
 import { COMMAND_OUTPUT_STRING } from "@shared/combineCommandSequences"
 import type { ClineAskUseMcpServer, ClineSayTool } from "@shared/ExtensionMessage"
 import { describe, expect, it } from "vitest"

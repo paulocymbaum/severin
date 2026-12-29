@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { bunTestCommand } from '../lib/runners/typescript.mjs';
 
 test('bunTestCommand prefere o script "test"', () => {
-  const cmd = bunTestCommand({ name: '@cline/shared', scripts: { test: 'bun test', 'test:unit': 'bun test ./unit' } });
-  assert.deepEqual(cmd, { script: 'test', args: ['-F', '@cline/shared', 'test'] });
+  const cmd = bunTestCommand({ name: '@severin/shared', scripts: { test: 'bun test', 'test:unit': 'bun test ./unit' } });
+  assert.deepEqual(cmd, { script: 'test', args: ['-F', '@severin/shared', 'test'] });
 });
 
 test('bunTestCommand cai para "test:unit" quando não há "test"', () => {

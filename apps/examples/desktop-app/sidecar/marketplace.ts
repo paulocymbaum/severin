@@ -31,7 +31,7 @@ import {
 import {
 	discoverPluginModulePaths,
 	resolveClineDir,
-} from "@cline/shared/storage";
+} from "@severin/shared/storage";
 import { deleteMcpServer, readMcpServersResponse } from "./mcp";
 import type { JsonRecord } from "./types";
 

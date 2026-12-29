@@ -23,7 +23,7 @@ import {
 	setAutoUpdateEnabledGlobally,
 	setTelemetryOptOutGlobally,
 } from "@cline/core";
-import { getClineEnvironmentConfig } from "@cline/shared";
+import { getClineEnvironmentConfig } from "@severin/shared";
 import {
 	connectorChannelsPayload,
 	startConnectorChannel,

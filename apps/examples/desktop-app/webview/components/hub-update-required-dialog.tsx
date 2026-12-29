@@ -1,6 +1,6 @@
 "use client";
 
-import { describeOutdatedHubSessions } from "@cline/shared/browser";
+import { describeOutdatedHubSessions } from "@severin/shared/browser";
 import { useCallback, useEffect, useState } from "react";
 import {
 	AlertDialog,

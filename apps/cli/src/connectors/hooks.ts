@@ -3,7 +3,7 @@ import type {
 	ConnectorAuthorizationDecision,
 	ConnectorAuthorizationRequest,
 	ConnectorHookEvent,
-} from "@cline/shared";
+} from "@severin/shared";
 import { z } from "zod";
 import type { CliLoggerAdapter } from "../logging/adapter";
 

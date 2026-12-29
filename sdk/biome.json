@@ -47,7 +47,7 @@
 									"@cline/llms/*",
 									"@cline/agents/*",
 									"@cline/core/*",
-									"@cline/shared/*",
+									"@severin/shared/*",
 									"**/llms/src/**",
 									"**/agents/src/**",
 									"**/core/src/**",
@@ -68,11 +68,11 @@
 									"!@cline/core/cloud",
 									"!@cline/core/telemetry",
 									"!@cline/core/rpc",
-									"!@cline/shared/browser",
-									"!@cline/shared/node",
-									"!@cline/shared/types",
-									"!@cline/shared/storage",
-									"!@cline/shared/db"
+									"!@severin/shared/browser",
+									"!@severin/shared/node",
+									"!@severin/shared/types",
+									"!@severin/shared/storage",
+									"!@severin/shared/db"
 								],
 								"message": "Use package entrypoints for cross-package imports. Do not import from another package's internal files."
 							}

@@ -15,7 +15,7 @@ import {
 	disableCurrentDirectoryExecutableSearch,
 	ensureLoopbackProxyBypass,
 	setClineClientIdentity,
-} from "@cline/shared";
+} from "@severin/shared";
 import { prewarmWorkspaceMetadata } from "./chat-session";
 import { DESKTOP_CLIENT_CONTEXT } from "./client-context";
 import { configureConnectorCliLaunch } from "./connectors";

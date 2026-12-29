@@ -8,7 +8,7 @@ import {
 	type SessionCompactionState,
 	toProviderConfig,
 } from "@cline/core";
-import type { MessageWithMetadata } from "@cline/shared";
+import type { MessageWithMetadata } from "@severin/shared";
 import type { Config } from "../../utils/types";
 
 const FALLBACK_MANUAL_COMPACTION_MAX_INPUT_TOKENS = 64_000;

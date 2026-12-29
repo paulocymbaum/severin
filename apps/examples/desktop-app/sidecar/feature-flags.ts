@@ -20,8 +20,8 @@ import {
 	buildClinePostHogClient,
 	PostHogFeatureFlagsProvider,
 } from "@cline/core/services/feature-flags/posthog";
-import { FeatureFlag as SharedFeatureFlag } from "@cline/shared";
-import { resolveClineDataDir } from "@cline/shared/storage";
+import { FeatureFlag as SharedFeatureFlag } from "@severin/shared";
+import { resolveClineDataDir } from "@severin/shared/storage";
 import { readDesktopSettings } from "./desktop-settings";
 
 const FEATURE_FLAG_CODE_CLOUD_AGENTS = SharedFeatureFlag.CODE_CLOUD_AGENTS;

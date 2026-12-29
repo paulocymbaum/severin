@@ -4,7 +4,7 @@ import type {
 	AgentMessage,
 	AgentModel,
 	AgentToolResultPart,
-} from "@cline/shared";
+} from "@severin/shared";
 import { describe, expect, it } from "vitest";
 import { createDefaultTools } from "../../extensions/tools/definitions";
 import { createFileReadExecutor } from "../../extensions/tools/executors/file-read";

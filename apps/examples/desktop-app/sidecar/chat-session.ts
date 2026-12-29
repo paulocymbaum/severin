@@ -36,7 +36,7 @@ import {
 	type ConsecutiveMistakeLimitContext,
 	type ConsecutiveMistakeLimitDecision,
 	formatUserCommandBlock,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	deleteMaterializedAttachments,
 	discardAllTrackedAttachments,

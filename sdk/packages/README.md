@@ -9,10 +9,10 @@ This directory is the single documentation source for package-level responsibili
 
 | Package | Primary responsibility | Typical consumers | Internal deps |
 | --- | --- | --- | --- |
-| `@cline/shared` | Cross-package shared primitives (path resolution, session common types, indexing helpers) | `@cline/agents`, `@cline/core`, apps | None |
+| `@severin/shared` | Cross-package shared primitives (path resolution, session common types, indexing helpers) | `@cline/agents`, `@cline/core`, apps | None |
 | `@cline/llms` | Model catalog + provider settings schema + handler creation SDK | `@cline/agents`, `@cline/core`, apps | None |
-| `@cline/agents` | Stateless agent runtime loop (tools, hooks, extensions, teams, streaming) | `@cline/core`, apps | `@cline/llms`, `@cline/shared` |
-| `@cline/core` | Stateful runtime orchestration (runtime composition, session lifecycle/storage, local and hub runtime services, hub discovery and client helpers) | CLI/Desktop apps | `@cline/agents`, `@cline/llms`, `@cline/shared` |
+| `@cline/agents` | Stateless agent runtime loop (tools, hooks, extensions, teams, streaming) | `@cline/core`, apps | `@cline/llms`, `@severin/shared` |
+| `@cline/core` | Stateful runtime orchestration (runtime composition, session lifecycle/storage, local and hub runtime services, hub discovery and client helpers) | CLI/Desktop apps | `@cline/agents`, `@cline/llms`, `@severin/shared` |
 | `@cline/ui` | Internal framework-neutral web theme, Tailwind adapter, and optional base styles | Cline web apps | None |
 
 ## How Packages Work Together
@@ -22,7 +22,7 @@ This directory is the single documentation source for package-level responsibili
 3. `@cline/core` composes runtime behavior with persistent sessions/storage and local or hub-backed runtime services.
 4. `@cline/core` hub services orchestrate scheduled runtime execution, execution history, and schedule command handling.
 5. `@cline/core/hub` exposes discovery, the detached hub daemon, and session-oriented client APIs (`HubSessionClient`, `HubUIClient`) when hosts need a shared daemon.
-6. `@cline/shared` provides the shared contracts and path/session primitives used across the stack.
+6. `@severin/shared` provides the shared contracts and path/session primitives used across the stack.
 
 ## Practical Boundary Rules
 
@@ -31,8 +31,8 @@ This directory is the single documentation source for package-level responsibili
 - Put persistence, session lifecycle, and runtime assembly in `@cline/core`.
 - Put scheduled execution and schedule persistence in `@cline/core` hub services.
 - Put hub discovery, attach flows, and session-oriented client adapters in `@cline/core/hub`.
-- Put cross-package utility types and path/session constants in `@cline/shared`.
-- Put remote-config schemas, materialization, telemetry normalization, and blob upload primitives in `@cline/shared/remote-config`.
+- Put cross-package utility types and path/session constants in `@severin/shared`.
+- Put remote-config schemas, materialization, telemetry normalization, and blob upload primitives in `@severin/shared/remote-config`.
 - Put shared web tokens and visual foundations in `@cline/ui`; keep fonts,
   shell layout, and product-specific animation with each consuming app.
 

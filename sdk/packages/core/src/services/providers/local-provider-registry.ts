@@ -24,7 +24,7 @@ import {
 	type ProviderModel,
 	type ProviderProtocol,
 	ProviderProtocolSchema,
-} from "@cline/shared";
+} from "@severin/shared";
 import { z } from "zod";
 import { sdkDebug } from "../../logging/early-logger";
 import type {

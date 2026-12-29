@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { basename } from "node:path";
 import type { ToolPolicy } from "@cline/core";
 
-import { CLINE_DEFAULT_MODEL_ID, registerDisposable } from "@cline/shared";
+import { CLINE_DEFAULT_MODEL_ID, registerDisposable } from "@severin/shared";
 import type { Command } from "commander";
 import { createDashboardCommand } from "./commands/dashboard-command";
 import { registerHistoryCommand } from "./commands/history-command";
@@ -156,7 +156,7 @@ export async function runCli(): Promise<void> {
 	const isFullTTY =
 		process.stdin.isTTY === true && process.stdout.isTTY === true;
 	const configDir = resolveConfigDirArg(cliArgs);
-	const { setClineDir, setHomeDir } = await import("@cline/shared/storage");
+	const { setClineDir, setHomeDir } = await import("@severin/shared/storage");
 	if (configDir) {
 		setClineDir(configDir);
 	}
@@ -224,7 +224,7 @@ export async function runCli(): Promise<void> {
 			// --config=<dir> form) is always respected before any provider
 			// settings manager is constructed against ~/.cline.
 			if (opts.config?.trim()) {
-				const { setClineDir } = await import("@cline/shared/storage");
+				const { setClineDir } = await import("@severin/shared/storage");
 				setClineDir(opts.config.trim());
 			}
 			// Honor --data-dir before constructing the provider settings manager

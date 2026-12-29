@@ -16,7 +16,7 @@ import {
 	type SkillConfig,
 	type WorkflowConfig,
 } from "@cline/core";
-import { readFileSyncStrippingUtf8Bom } from "@cline/shared/node";
+import { readFileSyncStrippingUtf8Bom } from "@severin/shared/node";
 import { Command } from "commander";
 import { getToolCatalog } from "../runtime/tools";
 import { createCliCore } from "../session/session";

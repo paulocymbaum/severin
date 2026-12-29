@@ -10,7 +10,7 @@ This repo is a WIP framework for building and orchestrating AI agents. Full refa
 
 | Package | Owns |
 |---------|------|
-| `@cline/shared` | Contracts, schemas, path helpers, hook engine, extension registry |
+| `@severin/shared` | Contracts, schemas, path helpers, hook engine, extension registry |
 | `@cline/llms` | Provider settings, model catalogs, manifests, handler creation |
 | `@cline/agents` | Stateless agent loop, tool orchestration, hook/extension runtime |
 | `@cline/core` | Stateful orchestration, session lifecycle, storage, config, telemetry, hub runtime services, hub discovery, detached daemon, and hub client adapters (`@cline/core/hub`, `@cline/core/hub/daemon-entry`) |

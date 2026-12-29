@@ -1,4 +1,4 @@
-import type { ModelModalities, ModelOperation, ModelOperationMode } from "@cline/shared"
+import type { ModelModalities, ModelOperation, ModelOperationMode } from "@severin/shared"
 import { ApiFormat } from "./proto/cline/models"
 import type { ApiHandlerSettings } from "./storage/state-keys"
 

@@ -1,5 +1,5 @@
 import type { ClineCore } from "@cline/core";
-import type { MessageWithMetadata } from "@cline/shared";
+import type { MessageWithMetadata } from "@severin/shared";
 
 export async function loadInteractiveResumeMessages(
 	sessionManager: ClineCore,

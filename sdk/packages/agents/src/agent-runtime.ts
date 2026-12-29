@@ -31,7 +31,7 @@ import type {
 	TelemetryProperties,
 	ToolApprovalResult,
 	ToolPolicy,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	captureAgentUnexpectedReasoningTokens,
 	captureSdkError,
@@ -48,7 +48,7 @@ import {
 	TASK_PROVIDER_STREAM_STARTED_EVENT,
 	TOOL_REJECTION_SUFFIX,
 	trimNonEmpty,
-} from "@cline/shared";
+} from "@severin/shared";
 import { nanoid } from "nanoid";
 
 /** A model request after turn preparation, ready to be issued (possibly more than once). */
@@ -133,7 +133,7 @@ class ContextWindowOverflowError extends Error {
 }
 
 // Local `createUID` helper. The clinee source imports this from
-// `@cline/shared` (see `packages/shared/dist/identifier.ts`), but
+// `@severin/shared` (see `packages/shared/dist/identifier.ts`), but
 // sdk-re's shared package does not expose it yet. Inlining here keeps
 // PLAN.md Step 1 scoped to `packages/agents/src/` and matches the
 // exact clinee implementation (`${prefix}_${nanoid(length)}`).

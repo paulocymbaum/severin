@@ -4,7 +4,7 @@ import {
 	type GeneratedMedia,
 	type MessageWithMetadata,
 	parseUserInputMode,
-} from "@cline/shared";
+} from "@severin/shared";
 import { ACT_MODE_CONTINUATION_PROMPT } from "../../runtime/interactive/mode";
 import { materializeGeneratedMedia } from "../../utils/generated-media";
 import { formatToolInput } from "../../utils/helpers";

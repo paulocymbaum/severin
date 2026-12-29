@@ -7,7 +7,7 @@ import {
 	isGeneratedMedia,
 	type MessageWithMetadata,
 	validateImageMedia,
-} from "@cline/shared";
+} from "@severin/shared";
 import type {
 	WebviewActionSessionSummary,
 	WebviewChatMessage,

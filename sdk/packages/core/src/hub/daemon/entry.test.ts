@@ -72,8 +72,8 @@ const {
 	};
 });
 
-vi.mock("@cline/shared", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("@cline/shared")>();
+vi.mock("@severin/shared", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@severin/shared")>();
 	return {
 		...actual,
 		initVcr: mockInitVcr,

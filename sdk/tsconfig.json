@@ -31,13 +31,13 @@
 			"@cline/llms": ["./packages/llms/src/index.ts"],
 			"@cline/llms/browser": ["./packages/llms/src/index.browser.ts"],
 			"@cline/sdk": ["./packages/sdk/src/index.ts"],
-			"@cline/shared": ["./packages/shared/src/index.ts"],
-			"@cline/shared/automation": ["./packages/shared/src/automation/index.ts"],
-			"@cline/shared/browser": ["./packages/shared/src/index.browser.ts"],
-			"@cline/shared/db": ["./packages/shared/src/db/index.ts"],
-			"@cline/shared/storage": ["./packages/shared/src/storage/index.ts"],
-			"@cline/shared/types": ["./packages/shared/src/types/index.ts"],
-			"@cline/shared/*": [
+			"@severin/shared": ["./packages/shared/src/index.ts"],
+			"@severin/shared/automation": ["./packages/shared/src/automation/index.ts"],
+			"@severin/shared/browser": ["./packages/shared/src/index.browser.ts"],
+			"@severin/shared/db": ["./packages/shared/src/db/index.ts"],
+			"@severin/shared/storage": ["./packages/shared/src/storage/index.ts"],
+			"@severin/shared/types": ["./packages/shared/src/types/index.ts"],
+			"@severin/shared/*": [
 				"./packages/shared/src/*",
 				"./packages/shared/src/*/index.ts"
 			]

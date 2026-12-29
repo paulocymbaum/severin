@@ -1,15 +1,15 @@
-# [experimental] @cline/shared
+# [experimental] @severin/shared
 
 Package-level docs are centralized:
 
 - Overview: [`packages/README.md`](../README.md)
 - Architecture and interactions: [`ARCHITECTURE.md`](./ARCHITECTURE.md)
 
-`@cline/shared` owns shared cross-package primitives (session common types/utilities).
+`@severin/shared` owns shared cross-package primitives (session common types/utilities).
 
 Node-only filesystem path resolvers live under the storage subpath export:
 
-- `@cline/shared/storage`
+- `@severin/shared/storage`
 - examples: `resolveClineDataDir`, `resolveDbDataDir`, `resolveSessionDataDir`, `resolveTeamDataDir`
 
 It also exports cross-client logging contracts, including `BasicLogger`, so

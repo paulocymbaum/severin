@@ -6,7 +6,7 @@ import {
 import {
 	createClineTelemetryServiceConfig,
 	createClineTelemetryServiceMetadata,
-} from "@cline/shared";
+} from "@severin/shared";
 
 export interface VscodeTelemetryOptions {
 	extensionVersion: string;

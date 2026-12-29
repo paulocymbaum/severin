@@ -6,7 +6,7 @@ import {
 	ProviderSettingsManager,
 	SqliteSessionStore,
 } from "@cline/core";
-import { CLINE_DEFAULT_MODEL_ID } from "@cline/shared";
+import { CLINE_DEFAULT_MODEL_ID } from "@severin/shared";
 import type { Thread } from "chat";
 import {
 	ensureOAuthProviderApiKey,

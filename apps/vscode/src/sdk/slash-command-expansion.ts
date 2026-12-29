@@ -27,7 +27,7 @@ function canonicalWorkflowName(value: string): string {
 }
 
 /**
- * Verbatim port of @cline/shared's private `sanitizeSegment`
+ * Verbatim port of @severin/shared's private `sanitizeSegment`
  * (src/remote-config/materializer.ts), which names the files that remote
  * workflows materialize to — lower-cased, disallowed character runs collapsed
  * to `-`, capped at 80 characters. Keep in sync with the original.

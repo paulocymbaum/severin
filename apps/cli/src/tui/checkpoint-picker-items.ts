@@ -1,7 +1,7 @@
 import type { CheckpointEntry } from "@cline/core";
 import { getUserRunSpan } from "@cline/core";
-import type { Message } from "@cline/shared";
-import { formatDisplayUserInput, truncateStr } from "@cline/shared";
+import type { Message } from "@severin/shared";
+import { formatDisplayUserInput, truncateStr } from "@severin/shared";
 import type { CheckpointPickerItem } from "./components/dialogs/checkpoint-picker";
 
 /** Highest checkpoint recorded at or before `runCount`. */

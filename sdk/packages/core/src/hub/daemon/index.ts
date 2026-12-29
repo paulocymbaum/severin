@@ -14,7 +14,7 @@ import {
 	isHubDaemonProcess,
 	resolveClineBuildEnv,
 	withResolvedClineBuildEnv,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	queryHubSessionActivity,
 	rememberRecoverableLocalHubUrl,

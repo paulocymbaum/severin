@@ -16,7 +16,7 @@ import {
 	type HubUINotifyPayload,
 	isBunEmbeddedModulePath,
 	type SessionRecord,
-} from "@cline/shared";
+} from "@severin/shared";
 import { configureMenubarConnectorCliLaunch } from "./connector-cli-launch";
 
 interface TrackedClient {

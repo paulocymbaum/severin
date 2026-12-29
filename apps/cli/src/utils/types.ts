@@ -8,7 +8,7 @@ import type {
 	SessionManifest,
 	ToolPolicy,
 } from "@cline/core";
-import type { Message } from "@cline/shared";
+import type { Message } from "@severin/shared";
 
 export type CliOutputMode = "text" | "json";
 export type CliAgentMode = AgentMode;

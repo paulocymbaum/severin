@@ -5,7 +5,7 @@ import type {
 	HubEventEnvelope,
 	MessageWithMetadata,
 	ToolApprovalResult,
-} from "@cline/shared";
+} from "@severin/shared";
 import { NodeHubClient } from "../hub/client/index";
 import { isSessionNotFoundError } from "../runtime/host/runtime-host";
 import {

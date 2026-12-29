@@ -12,11 +12,11 @@ import type {
 	ToolApprovalRequest,
 	ToolApprovalResult,
 	WorkspaceInfo,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	buildClineSystemPrompt,
 	hasRuntimeConfigExtension,
-} from "@cline/shared";
+} from "@severin/shared";
 import { version as corePackageVersion } from "../../package.json";
 import {
 	type AgentPluginPackageDiagnostic,

@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
 import { promisify } from "node:util"
 import type { ClineCoreStartInput, ITelemetryService, TelemetryProperties } from "@cline/core"
-import type { AgentRuntimeEvent } from "@cline/shared"
+import type { AgentRuntimeEvent } from "@severin/shared"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { readGitSnapshot, sanitizeGitRemote, VscodeGitTelemetry, VscodeGitTelemetryManager } from "./git-telemetry"
 

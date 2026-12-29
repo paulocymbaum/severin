@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import * as LlmsModels from "@cline/llms";
-import { ReasoningLevelSchema } from "@cline/shared";
-import { resolveClineDataDir } from "@cline/shared/storage";
+import { ReasoningLevelSchema } from "@severin/shared";
+import { resolveClineDataDir } from "@severin/shared/storage";
 import {
 	emptyStoredProviderSettings,
 	type ProviderSettings,

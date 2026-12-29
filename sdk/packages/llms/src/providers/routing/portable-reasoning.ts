@@ -2,7 +2,7 @@ import type {
 	GatewayProviderContext,
 	GatewayStreamRequest,
 	ReasoningEffort,
-} from "@cline/shared";
+} from "@severin/shared";
 import type { CallSettings } from "ai";
 import {
 	getModelReasoningControls,

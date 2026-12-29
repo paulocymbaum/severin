@@ -11,7 +11,7 @@ import type {
 	ITelemetryService,
 	JsonValue,
 	ToolApprovalRequest,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	captureSdkError,
 	createSessionId,
@@ -24,7 +24,7 @@ import {
 	HUB_USER_INSTRUCTIONS_SNAPSHOT_CAPABILITY,
 	isGeneratedMedia,
 	isHubToolExecutorName,
-} from "@cline/shared";
+} from "@severin/shared";
 import { version as corePackageVersion } from "../../../package.json";
 import type { HookEventPayload } from "../../hooks";
 import type { RuntimeCapabilities } from "../../runtime/capabilities";

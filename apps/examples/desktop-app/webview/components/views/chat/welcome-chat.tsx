@@ -1,7 +1,7 @@
 "use client";
 
-import type { AgendaTaskRecord } from "@cline/shared";
-import { getClineEnvironmentConfig } from "@cline/shared/browser";
+import type { AgendaTaskRecord } from "@severin/shared";
+import { getClineEnvironmentConfig } from "@severin/shared/browser";
 import {
 	AgentConversationLayout,
 	type AgentQuickAction,

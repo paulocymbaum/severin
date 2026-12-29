@@ -5,7 +5,7 @@
  */
 
 // Zod Utilities
-export { validateWithZod, zodToJsonSchema } from "@cline/shared";
+export { validateWithZod, zodToJsonSchema } from "@severin/shared";
 export {
 	createPlanModeCommandGuardExtension,
 	PLAN_MODE_COMMAND_GUARD_EXTENSION_NAME,
@@ -136,7 +136,7 @@ export type {
 // Convenience: Create Tools with Built-in Executors
 // =============================================================================
 
-import { type AgentTool, getDefaultShell } from "@cline/shared";
+import { type AgentTool, getDefaultShell } from "@severin/shared";
 import { createDefaultTools } from "./definitions";
 import {
 	createDefaultExecutors,

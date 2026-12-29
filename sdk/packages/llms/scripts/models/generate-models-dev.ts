@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import type { ModelInfo } from "@cline/shared";
+import type { ModelInfo } from "@severin/shared";
 import {
 	fetchModelsDevCatalog,
 	fetchModelsDevProviderModels,

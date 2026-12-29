@@ -19,7 +19,7 @@ import {
 	type ToolApprovalResult,
 	type UserInstructionConfigService,
 } from "@cline/core";
-import type { MessageWithMetadata } from "@cline/shared";
+import type { MessageWithMetadata } from "@severin/shared";
 import { createCliCore } from "../../session/session";
 import { submitAndExitInTerminal } from "../../utils/approval";
 import type {

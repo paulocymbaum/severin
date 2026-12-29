@@ -19,12 +19,12 @@ import {
 	isChatWorkspacePath,
 	TeamMessageType,
 	type TeamRunRecord,
-} from "@cline/shared";
+} from "@severin/shared";
 import {
 	resolveChatWorkspacePath,
 	setClineDir,
 	setHomeDir,
-} from "@cline/shared/storage";
+} from "@severin/shared/storage";
 import simpleGit from "simple-git";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TeamEvent } from "../../extensions/tools/team";

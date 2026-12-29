@@ -1,9 +1,9 @@
-/** @deprecated Import from `@cline/shared`; kept for compatibility. */
+/** @deprecated Import from `@severin/shared`; kept for compatibility. */
 export {
 	CLINE_DEFAULT_MODEL_ID,
 	type ProviderLocalCli,
 	resolveProviderLocalCli,
-} from "@cline/shared";
+} from "@severin/shared";
 export type {
 	GetModelsForProviderOptions,
 	ModelCollection,

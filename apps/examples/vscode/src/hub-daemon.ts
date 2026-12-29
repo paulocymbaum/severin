@@ -10,7 +10,7 @@ import {
 	createClineTelemetryServiceConfig,
 	createClineTelemetryServiceMetadata,
 	type TelemetryMetadata,
-} from "@cline/shared";
+} from "@severin/shared";
 
 type DetachedHubDaemonConfig = {
 	workspaceRoot: string;

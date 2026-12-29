@@ -8,7 +8,7 @@ import type {
 	GatewayProviderRegistration,
 	GatewayResolvedModel,
 	GatewayResolvedProviderConfig,
-} from "@cline/shared";
+} from "@severin/shared";
 
 interface ProviderRecord {
 	manifest: GatewayProviderManifest;

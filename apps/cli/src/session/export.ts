@@ -5,7 +5,7 @@ import {
 	type MessageWithMetadata,
 	type ToolResultContent,
 	type ToolUseContent,
-} from "@cline/shared";
+} from "@severin/shared";
 import { formatStructuredCommand } from "../utils/helpers";
 
 export interface ConversationHistory {

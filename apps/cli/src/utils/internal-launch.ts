@@ -4,7 +4,7 @@ import {
 	augmentNodeCommandForDebug,
 	type ClineDebugRole,
 	isBunEmbeddedModulePath,
-} from "@cline/shared";
+} from "@severin/shared";
 
 export interface ResolveCliLaunchSpecOptions {
 	execPath?: string;

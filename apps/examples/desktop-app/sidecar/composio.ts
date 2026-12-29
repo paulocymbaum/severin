@@ -11,8 +11,8 @@ import {
 	isClineAccountFeatureEnabled,
 	resolveComposioToolsStatePath,
 } from "@cline/core";
-import { type BasicLogger, FeatureFlag } from "@cline/shared";
-import { resolveClineDir } from "@cline/shared/storage";
+import { type BasicLogger, FeatureFlag } from "@severin/shared";
+import { resolveClineDir } from "@severin/shared/storage";
 import {
 	COMPOSIO_RECOMMENDED_TOOLKITS,
 	type ComposioCatalogResponse,

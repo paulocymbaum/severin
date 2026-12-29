@@ -1,4 +1,4 @@
-import type { BasicLogger, ITelemetryService } from "@cline/shared";
+import type { BasicLogger, ITelemetryService } from "@severin/shared";
 import {
 	ClineCoreAutomationController,
 	createClineCoreAutomationExtensionContext,

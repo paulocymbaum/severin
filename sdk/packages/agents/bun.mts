@@ -2,7 +2,7 @@
 export {};
 
 // Externalize third-party runtime deps plus the provider/runtime layer that
-// the Agent facade loads dynamically. `@cline/shared` stays bundled.
+// the Agent facade loads dynamically. `@severin/shared` stays bundled.
 const external = ["@cline/llms", "nanoid"];
 const sourcemap = Bun.env.CLINE_SOURCEMAPS === "1" ? "linked" : "none";
 // minify: true keeps identifier mangling active even when sourcemaps are enabled.

@@ -3,7 +3,7 @@ import type {
 	ProviderListItem,
 	ProviderModel,
 } from "@cline/core";
-import type { GeneratedMedia } from "@cline/shared";
+import type { GeneratedMedia } from "@severin/shared";
 
 export type WebviewUsage = {
 	inputTokens?: number;

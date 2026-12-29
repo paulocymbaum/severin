@@ -1,7 +1,7 @@
 import {
 	isMcpTimeoutConfigured,
 	resolveMcpTimeoutSeconds,
-} from "@cline/shared";
+} from "@severin/shared";
 import type {
 	McpConnectionStatus,
 	McpManager,

@@ -89,7 +89,7 @@ model list and advertised streaming tags; unavailable or malformed responses fai
 discovery rather than restoring stale bundled models. Voice selection saves and
 both batch and streaming execution revalidate through the same service.
 
-`isTranscriptionModel` from `@cline/shared` (also exported for browsers) accepts
+`isTranscriptionModel` from `@severin/shared` (also exported for browsers) accepts
 exact audio-only input and text-only output modalities. An explicit transcription
 label does not override additional input or output modalities. Multimodal live
 models are classified as `realtime`, which currently has no built-in transport
@@ -171,7 +171,7 @@ the host only manages SSH and forwards the authenticated hub connection.
 
 ### Provider authentication metadata for host UIs
 
-`@cline/shared` (including its browser entry point) exports `ProviderAuthInfo`,
+`@severin/shared` (including its browser entry point) exports `ProviderAuthInfo`,
 `ProviderLocalCli`, `resolveProviderLocalCli(provider)`, and
 `resolveProviderApiKeyOptional(provider)`. The resolvers accept provider data
 (`metadata.localCliCommand` with optional `docsUrl`, and `metadata.apiKeyOptional`);
